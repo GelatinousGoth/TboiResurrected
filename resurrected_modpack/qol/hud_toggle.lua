@@ -6,7 +6,7 @@ local mod = TR_Manager:RegisterMod("HUD Toggle", 1)
  local hudToggleButton = Keyboard.KEY_H
 
  local game = Game()
- local seeds = game:GetSeeds()
+ local hud = game:GetHUD()
  local hudOn = true
  
  function onUpdate()
@@ -18,10 +18,10 @@ local mod = TR_Manager:RegisterMod("HUD Toggle", 1)
      
      if pressCount == 1 then
          if hudOn ~= false then
-             seeds:AddSeedEffect(SeedEffect.SEED_NO_HUD)
+             hud:SetVisible(false)
              hudOn = false
          else
-             seeds:RemoveSeedEffect(SeedEffect.SEED_NO_HUD)
+             hud:SetVisible(true)
              hudOn = true
          end
      end	
