@@ -4,6 +4,7 @@ bombCookingMod = TR_Manager:RegisterMod("Bomb Cooking", 1, true)
 local game = Game()
 
 bombCookingMod:AddCallback(ModCallbacks.MC_POST_PEFFECT_UPDATE, function(_, p)
+	if p:GetType() == PlayerType.PLAYER_BLUEBABY_B then return end
 	if communityRemix and p:HasCollectible(communityRemix.CollectibleType.COLLECTIBLE_OVEN_MITT) then return end
 	if BossButch and p:HasCollectible(BossButch.RatBombsID) then return end
 
@@ -32,6 +33,7 @@ end)
 
 
 bombCookingMod:AddCallback(ModCallbacks.MC_POST_PLAYER_USE_BOMB, function(_, p, bomb)
+	if p:GetType() == PlayerType.PLAYER_BLUEBABY_B then return end
 	if communityRemix and p:HasCollectible(communityRemix.CollectibleType.COLLECTIBLE_OVEN_MITT) then return end
 	if BossButch and p:HasCollectible(BossButch.RatBombsID) then return end
 
@@ -47,6 +49,7 @@ end)
 bombCookingMod:AddCallback(ModCallbacks.MC_INPUT_ACTION, function(_, e, hook, action)
 	if e and e.Type == 1 then
 		local p = e:ToPlayer()
+		if p:GetType() == PlayerType.PLAYER_BLUEBABY_B then return end
 		if communityRemix and p:HasCollectible(communityRemix.CollectibleType.COLLECTIBLE_OVEN_MITT) then return end
 		if BossButch and p:HasCollectible(BossButch.RatBombsID) then return end
 		local d = p:GetData()
