@@ -90,7 +90,7 @@ function mod:sacrificeRoomClear(gridIndex, roomShape)
         --print("for works")
         local roomType = neighborDesc.Data.Type
         if (roomType == RoomType.ROOM_BOSS) or (room:GetType() == RoomType.ROOM_BOSS) then
-        if didRunThisFloor == false then 
+        if didRunThisFloor == false then
         didRunThisFloor = true
         --print(didRunThisFloor)
         return sacrificeCondition(true) 
@@ -107,7 +107,34 @@ mod:AddCallback(ModCallbacks.MC_PRE_SPAWN_CLEAN_AWARD, mod.sacrificeRoomClear)
 function mod:sacRoomSoftlock()
     if didRunThisFloor == true then return end
     if Game():GetRoom():GetType() == RoomType.ROOM_SACRIFICE then
+        if didRunThisFloor then return end
         sacrificeCondition(true)
+        didRunThisFloor = true
     end
 end
 mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, mod.sacRoomSoftlock)
+
+
+mod:AddCallback(ModCallbacks.MC_POST_START_GREED_WAVE, function(_)
+    local wave = game:GetLevel().GreedModeWave
+    if didRunThisFloor then return end
+    if game.Difficulty == Difficulty.DIFFICULTY_GREED then
+        if wave == 8 then
+            mod:AddCallback(ModCallbacks.MC_POST_UPDATE, mod.greedModeSac)
+        end
+    elseif game.Difficulty == Difficulty.DIFFICULTY_GREEDIER then
+        if wave == 9 then
+            mod:AddCallback(ModCallbacks.MC_POST_UPDATE, mod.greedModeSac)
+        end
+    end
+end)
+
+function mod:greedModeSac()
+    local room = game:GetRoom()
+    if didRunThisFloor then mod:RemoveCallback(ModCallbacks.MC_POST_UPDATE, mod.greedModeSac) return end
+    if room:IsClear() then
+        sacrificeCondition(true)
+        didRunThisFloor = true
+        mod:RemoveCallback(ModCallbacks.MC_POST_UPDATE, mod.greedModeSac)
+    end
+end
