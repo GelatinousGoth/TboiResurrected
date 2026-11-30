@@ -120,10 +120,12 @@ mod:AddCallback(ModCallbacks.MC_POST_START_GREED_WAVE, function(_)
     if didRunThisFloor then return end
     if game.Difficulty == Difficulty.DIFFICULTY_GREED then
         if wave == 8 then
+            if didRunThisFloor then return end
             mod:AddCallback(ModCallbacks.MC_POST_UPDATE, mod.greedModeSac)
         end
     elseif game.Difficulty == Difficulty.DIFFICULTY_GREEDIER then
         if wave == 9 then
+            if didRunThisFloor then return end
             mod:AddCallback(ModCallbacks.MC_POST_UPDATE, mod.greedModeSac)
         end
     end
@@ -131,7 +133,6 @@ end)
 
 function mod:greedModeSac()
     local room = game:GetRoom()
-    if didRunThisFloor then mod:RemoveCallback(ModCallbacks.MC_POST_UPDATE, mod.greedModeSac) return end
     if room:IsClear() then
         sacrificeCondition(true)
         didRunThisFloor = true
