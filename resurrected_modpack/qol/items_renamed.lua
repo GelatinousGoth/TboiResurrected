@@ -69,6 +69,7 @@ function mod:InitItemsRenamed()
         local epiphanyItems = {
             {Epiphany.Item.ZIP_BOMBS.ID, "Sequence Bombs", "Recursive blast +5 bombs"},
             {Epiphany.Item.PLASMA_BALL.ID, "Tesla Coil", "Conductive tears"},
+			{Epiphany.Item.D5.ID, "D0", "Reroll trinkets"},
         }
         for _, itemInfo in ipairs(epiphanyItems) do
             table.insert(items, itemInfo)
