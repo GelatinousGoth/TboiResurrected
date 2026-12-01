@@ -1,0 +1,214 @@
+<AnimatedActor>
+    <Info CreatedBy="robot" CreatedOn="21/03/2022 01:20:02" Fps="30" Version="109"/>
+    <Content>
+        <Spritesheets>
+            <Spritesheet Id="0" Path="glass_dice.png"/>
+        </Spritesheets>
+        <Layers>
+            <Layer Id="0" Name="body" SpritesheetId="0"/>
+        </Layers>
+        <Nulls/>
+        <Events>
+            <Event Id="0" Name="DropSound"/>
+        </Events>
+    </Content>
+    <Animations DefaultAnimation="Idle">
+        <Animation Name="Collect" FrameNum="16" Loop="false">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="16" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="2" YPosition="2" Delay="1" Visible="true" XScale="70" YScale="130" RedOffset="50" GreenOffset="50" BlueOffset="50" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="4" Delay="1" Visible="true" XScale="142" YScale="58" RedOffset="100" GreenOffset="100" BlueOffset="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="3" Delay="1" Visible="true" XScale="200" YScale="40" RedOffset="150" GreenOffset="150" BlueOffset="150" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="1" Visible="true" XScale="300" YScale="30" RedOffset="200" GreenOffset="200" BlueOffset="200" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="-1" YPosition="1" Delay="1" Visible="true" XScale="400" YScale="10" RedOffset="255" GreenOffset="255" BlueOffset="255" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="14" YPosition="16" Delay="10" Visible="false" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+        <Animation Name="Appear" FrameNum="35" Loop="false">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="35" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="1" Visible="false" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="1" Visible="false" XScale="84" YScale="116" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="1" Visible="false" XScale="68" YScale="132" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="1" Visible="false" XScale="51.999996" YScale="148" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="1" Visible="false" XScale="36" YScale="164" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="1" Visible="true" XScale="20" YScale="180" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="2" Delay="1" Visible="true" XScale="25" YScale="190" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="2" YPosition="2" Delay="1" Visible="true" XScale="30" YScale="200" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="-10" Delay="1" Visible="true" XScale="74" YScale="141" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="-22" Delay="1" Visible="true" XScale="118" YScale="82" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0.5" YPosition="-17" Delay="1" Visible="true" XScale="103" YScale="97" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="-12" Delay="1" Visible="true" XScale="88" YScale="112" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0.5" YPosition="-14" Delay="1" Visible="true" XScale="94" YScale="106" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="-16" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="-15.666666" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="-15.333333" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="-15" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0.33333334" YPosition="-14.333332" Delay="1" Visible="true" XScale="98" YScale="102" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0.66666669" YPosition="-13.666666" Delay="1" Visible="true" XScale="96" YScale="104" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="-13" Delay="1" Visible="true" XScale="94" YScale="106" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="-12.5" Delay="1" Visible="true" XScale="91" YScale="109" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="-12" Delay="1" Visible="true" XScale="88" YScale="112" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="-7" Delay="1" Visible="true" XScale="74" YScale="136" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="-2" Delay="1" Visible="true" XScale="60" YScale="160" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0.5" YPosition="2" Delay="1" Visible="true" XScale="110" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="6" Delay="1" Visible="true" XScale="160" YScale="40" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0.5" YPosition="4" Delay="1" Visible="true" XScale="115" YScale="85" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="2" Delay="1" Visible="true" XScale="70" YScale="130" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="2" Delay="1" Visible="true" XScale="79" YScale="121" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="2" Delay="1" Visible="true" XScale="88" YScale="112" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0.5" YPosition="2" Delay="1" Visible="true" XScale="94" YScale="106" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="4" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers>
+                <Trigger EventId="0" AtFrame="26"/>
+            </Triggers>
+        </Animation>
+        <Animation Name="Idle" FrameNum="1" Loop="false">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="16" YPivot="25" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="3" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+        <Animation Name="HUD" FrameNum="1" Loop="false">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="16" YPivot="16" XCrop="160" YCrop="64" Width="32" Height="32" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+        <Animation Name="HUDSmall" FrameNum="1" Loop="false">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="8" YPivot="8" XCrop="160" YCrop="128" Width="16" Height="16" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+    </Animations>
+    <SourceDocument>
+        <Info CreatedBy="robot" CreatedOn="21/03/2022 01:20:02" Fps="30" Version="109"/>
+        <Content>
+            <Spritesheets>
+                <Spritesheet Id="0" Path="glass_dice.png"/>
+            </Spritesheets>
+            <Layers>
+                <Layer Id="0" Name="body" SpritesheetId="0"/>
+            </Layers>
+            <Nulls/>
+            <Events>
+                <Event Id="0" Name="DropSound"/>
+            </Events>
+        </Content>
+        <Animations DefaultAnimation="Idle">
+            <Animation Name="Collect" FrameNum="16" Loop="false">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="16" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="2" YPosition="2" Delay="1" Visible="true" XScale="70" YScale="130" SkewX="0" SkewY="0" RedOffset="50" GreenOffset="50" BlueOffset="50" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="4" Delay="1" Visible="true" XScale="142" YScale="58" SkewX="0" SkewY="0" RedOffset="100" GreenOffset="100" BlueOffset="100" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="3" Delay="1" Visible="true" XScale="200" YScale="40" SkewX="0" SkewY="0" RedOffset="150" GreenOffset="150" BlueOffset="150" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="1" Visible="true" XScale="300" YScale="30" SkewX="0" SkewY="0" RedOffset="200" GreenOffset="200" BlueOffset="200" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="-1" YPosition="1" Delay="1" Visible="true" XScale="400" YScale="10" SkewX="0" SkewY="0" RedOffset="255" GreenOffset="255" BlueOffset="255" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="14" YPosition="16" Delay="10" Visible="false" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+            <Animation Name="Appear" FrameNum="35" Loop="false">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="35" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="5" Visible="false" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="2" Visible="true" XScale="20" YScale="180" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="2" YPosition="2" Delay="2" Visible="true" XScale="30" YScale="200" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="-22" Delay="2" Visible="true" XScale="118" YScale="82" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="-12" Delay="2" Visible="true" XScale="88" YScale="112" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="-16" Delay="3" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="-15" Delay="3" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="-13" Delay="2" Visible="true" XScale="94" YScale="106" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="-12" Delay="2" Visible="true" XScale="88" YScale="112" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="-2" Delay="2" Visible="true" XScale="60" YScale="160" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="6" Delay="2" Visible="true" XScale="160" YScale="40" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="2" Delay="2" Visible="true" XScale="70" YScale="130" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="1" YPosition="2" Delay="2" Visible="true" XScale="88" YScale="112" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="16" YPivot="24" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="2" Delay="4" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers>
+                    <Trigger EventId="0" AtFrame="26"/>
+                </Triggers>
+            </Animation>
+            <Animation Name="Idle" FrameNum="1" Loop="false">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="16" YPivot="25" XCrop="160" YCrop="0" Width="32" Height="32" XPosition="0" YPosition="3" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+            <Animation Name="HUD" FrameNum="1" Loop="false">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="16" YPivot="16" XCrop="160" YCrop="64" Width="32" Height="32" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+            <Animation Name="HUDSmall" FrameNum="1" Loop="false">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="8" YPivot="8" XCrop="160" YCrop="128" Width="16" Height="16" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+        </Animations>
+    </SourceDocument>
+</AnimatedActor>
