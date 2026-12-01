@@ -105,7 +105,67 @@
 	<entity anm2path="items/cards/luckyduckback.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="LuckyDuckBack" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1506">
     <preload-snd id="8" />
     </entity>
+
+	<entity anm2path="items/cards/glasd6back.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="GlassD6" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1507">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/glassd4back.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="GlassD4" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1508">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/glassd8back.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="GlassD8" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1509">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/glassd100back.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="GlassD100" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1510">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/glassd10back.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="GlassD10" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1511">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/glassd20back.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="GlassD20" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1512">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/glassd12back.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="GlassD12" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1513">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/glassspindownback.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="GlassSpindown" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1514">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/glassazuritespindownback.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="GlassAzuriteSpindown" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1515">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/glassd2back.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="GlassD2" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1516">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/glassd5back.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="GlassD5" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1517">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/glassd3back.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="GlassD3" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1518">
+    <preload-snd id="8" />
+    </entity>
 	
+	<entity anm2path="items/cards/d10shardback.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="D10Shard" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1519">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/eternalshardback.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="EternalShard" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1520">
+    <preload-snd id="8" />
+    </entity>
+
+	<entity anm2path="items/cards/d18shardback.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="3" collisionRadius="12" friction="1" id="5" name="D8Shard" numGridCollisionPoints="24" shadowSize="16" stageHP="0" variant="300" subtype="1521">
+    <preload-snd id="8" />
+    </entity>
+
 	<entity anm2path="009.410_spike_projectile.anm2" baseHP="0" boss="0" champion="0" collisionDamage="0" collisionMass="8" collisionRadius="5" friction="1" id="9" name="Spike Projectile" numGridCollisionPoints="8" shadowSize="5" stageHP="0" variant="410">
         <gibs amount="0" blood="0" bone="0" eye="0" gut="0" large="0" />
     </entity>

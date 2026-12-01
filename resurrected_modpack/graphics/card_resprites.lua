@@ -13,6 +13,21 @@ local StoneSlabCardBack = Isaac.GetEntitySubTypeByName("StoneSlabCardBack")
 local ExpressoCardBack = Isaac.GetEntitySubTypeByName("ExpressoCardBack")
 local LuckyDuckBack = Isaac.GetEntitySubTypeByName("LuckyDuckCardBack")
 local PushPopBack = Isaac.GetEntitySubTypeByName("PushPopCardBack")
+local GlassD6Back = Isaac.GetEntitySubTypeByName("GlassD6")
+local GlassD4Back = Isaac.GetEntitySubTypeByName("GlassD4")
+local GlassD8Back = Isaac.GetEntitySubTypeByName("GlassD8")
+local GlassD100Back = Isaac.GetEntitySubTypeByName("GlassD100")
+local GlassD10Back = Isaac.GetEntitySubTypeByName("GlassD10")
+local GlassD20Back = Isaac.GetEntitySubTypeByName("GlassD20")
+local GlassD12Back = Isaac.GetEntitySubTypeByName("GlassD12")
+local GlassSpindownBack = Isaac.GetEntitySubTypeByName("GlassSpindown")
+local GlassAzuriteSpindownBack = Isaac.GetEntitySubTypeByName("GlassAzuriteSpindown")
+local GlassD2Back = Isaac.GetEntitySubTypeByName("GlassD2")
+local GlassD5Back = Isaac.GetEntitySubTypeByName("GlassD5")
+local GlassD3Back = Isaac.GetEntitySubTypeByName("GlassD3")
+local D10ShardBack = Isaac.GetEntitySubTypeByName("D10Shard")
+local EternalShardBack = Isaac.GetEntitySubTypeByName("EternalShard")
+local D8ShardBack = Isaac.GetEntitySubTypeByName("D8Shard")
 
 ---@type table<integer, string>
 local cardFronts = {}
@@ -21,6 +36,7 @@ local cardBacks = {}
 
 local animationNames = {} --Internal Use Only, do not edit
 
+--wtf is this indentation
 function mod:InitCardResprites()
     cardBacks[Card.CARD_QUEEN_OF_HEARTS] = BusinessCardBack
 
@@ -32,8 +48,22 @@ cardBacks[FiendFolio.ITEM.CARD.REVERSE_KING_OF_PENTACLES] = StoneSlabCardBack
 cardBacks[FiendFolio.ITEM.CARD.YELLOW_CAR] = ExpressoCardBack
 cardBacks[FiendFolio.ITEM.CARD.LUCKY_DUCK] = LuckyDuckBack
 cardBacks[FiendFolio.ITEM.CARD.HORSE_PUSHPOP] = PushPopBack
+cardBacks[FiendFolio.ITEM.CARD.GLASS_D6] = GlassD6Back
+cardBacks[FiendFolio.ITEM.CARD.GLASS_D4] = GlassD4Back
+cardBacks[FiendFolio.ITEM.CARD.GLASS_D8] = GlassD8Back
+cardBacks[FiendFolio.ITEM.CARD.GLASS_D100] = GlassD100Back
+cardBacks[FiendFolio.ITEM.CARD.GLASS_D10] = GlassD10Back
+cardBacks[FiendFolio.ITEM.CARD.GLASS_D20] = GlassD20Back
+cardBacks[FiendFolio.ITEM.CARD.GLASS_D12] = GlassD12Back
+cardBacks[FiendFolio.ITEM.CARD.GLASS_SPINDOWN] = GlassSpindownBack
+cardBacks[FiendFolio.ITEM.CARD.GLASS_AZURITE_SPINDOWN] = GlassAzuriteSpindownBack
+cardBacks[FiendFolio.ITEM.CARD.GLASS_D2] = GlassD2Back
+cardBacks[FiendFolio.ITEM.CARD.GLASS_D5] = GlassD5Back
+cardBacks[FiendFolio.ITEM.CARD.GLASS_D3] = GlassD3Back
+cardBacks[FiendFolio.ITEM.CARD.D10_SHARD] = D10ShardBack
+cardBacks[FiendFolio.ITEM.CARD.ETERNAL_SHARD] = EternalShardBack
+cardBacks[FiendFolio.ITEM.CARD.D8_SHARD] = D8ShardBack
 
-    cardFronts[FiendFolio.ITEM.CARD.GLASS_AZURITE_SPINDOWN] = "gfx/alt_fiend_folio_cards.png"
 cardFronts[FiendFolio.ITEM.CARD.THREE_OF_HEARTS] = "gfx/alt_fiend_folio_cards.png"
 cardFronts[FiendFolio.ITEM.CARD.THREE_OF_SPADES] = "gfx/alt_fiend_folio_cards.png"
 cardFronts[FiendFolio.ITEM.CARD.THREE_OF_DIAMONDS] = "gfx/alt_fiend_folio_cards.png"
@@ -49,6 +79,21 @@ cardFronts[FiendFolio.ITEM.CARD.KING_OF_CLUBS] = "gfx/alt_fiend_folio_cards.png"
 cardFronts[FiendFolio.ITEM.CARD.REVERSE_KING_OF_PENTACLES] = "gfx/alt_fiend_folio_cards_2.png"
 cardFronts[FiendFolio.ITEM.CARD.YELLOW_CAR] = "gfx/alt_fiend_folio_cards.png"
 cardFronts[FiendFolio.ITEM.CARD.LUCKY_DUCK] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.GLASS_D6] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.GLASS_D4] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.GLASS_D8] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.GLASS_D100] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.GLASS_D10] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.GLASS_D20] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.GLASS_D12] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.GLASS_SPINDOWN] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.GLASS_AZURITE_SPINDOWN] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.GLASS_D2] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.GLASS_D5] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.GLASS_D3] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.D10_SHARD] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.ETERNAL_SHARD] = "gfx/alt_fiend_folio_cards.png"
+cardFronts[FiendFolio.ITEM.CARD.D8_SHARD] = "gfx/alt_fiend_folio_cards.png"
 end
 
     for card, cardBack in pairs(cardBacks) do
