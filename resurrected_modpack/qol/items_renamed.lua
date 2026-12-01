@@ -21,6 +21,7 @@ function mod:InitItemsRenamed()
 		{CollectibleType.COLLECTIBLE_SMALL_ROCK, "Small Rock", "Dmg Up? I can't remember"},
 		{CollectibleType.COLLECTIBLE_BRITTLE_BONES, "Vitamin Deficiency", "Brittle Bones..."},
 		{CollectibleType.COLLECTIBLE_BROWN_NUGGET, "Seed Packet", "Protect Your Lawn!"},
+		{CollectibleType.COLLECTIBLE_COMPASS, "Moral Compass", "Tell Right from Wrong"},
     }
 
     if FiendFolio then
@@ -57,6 +58,7 @@ function mod:InitItemsRenamed()
             {FiendFolio.ITEM.COLLECTIBLE.KALUS_WICKED_PAW, "Wicked Paw", "Malignant Converter"},
             {FiendFolio.ITEM.COLLECTIBLE.KALUS_HARVESTED_NOSE, "Snout of the Harvester", "Sniffing out Treasure!"},
             {FiendFolio.ITEM.COLLECTIBLE.KALUS_HEART, "Still-Beating Heart", "Power of Rot"},
+			{FiendFolio.ITEM.COLLECTIBLE.OPHIUCHUS, "Serpens", "Snake Bearer"},
         }
         for _, itemInfo in ipairs(ffItems) do
             table.insert(items, itemInfo)
@@ -84,7 +86,7 @@ function mod:InitItemsRenamed()
 
     if Retribution then
         local retItems = {
-            --{Retribution.Item.ITEM_NAME, "Example name", "Example description"}
+            {Retribution.Item.MELATONIN, "Xanax", "Out cold..."},
         }
         for _, itemInfo in ipairs(retItems) do
             table.insert(items, itemInfo)
@@ -144,7 +146,7 @@ function mod:InitItemsRenamed()
 
     if Retribution then
         local retTrinkets = {
-            --{Retribution.Trinket.TRINKET_NAME, "Example name", "Example description"}
+            {Retribution.Trinket.SALT_LICK, "Raw Morsel", "Shot speed down"},
         }
         for _, trinketInfo in ipairs(retTrinkets) do
             table.insert(trinkets, trinketInfo)
