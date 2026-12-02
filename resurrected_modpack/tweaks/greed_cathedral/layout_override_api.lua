@@ -1,5 +1,7 @@
 --A custom-made API by me (Jaemspio) for the purpose of changing waves on the "Catherdal"
 
+
+
 local mod = gcath
 local game = Game()
 local waveCount = 0
@@ -14,6 +16,7 @@ local function reset()
 end
 mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, reset)
 mod:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, reset)
+
 
 function l:createLayout(name, weight) --Weight does nothing currently, but I'll add it some day
   if not name then error("[LayoutAPI] No specified name for wave!", 2) end
@@ -68,7 +71,7 @@ end
 function l:getBossLayoutsNum()
   return #bossLayouts
 end
-
+--Isaac.GetEntityTypeByName("Deadman Danny From Deadlock")
 local function spawnNewWave()
   local room = Game():GetRoom()
   local rng = RNG()
@@ -85,9 +88,15 @@ local function spawnNewWave()
 	for _, enemy in pairs(rand.Enemies) do
 	  local gridEntity = room:GetGridEntity(enemy.Grid)
 	  if gridEntity then gridEntity:Destroy(true) end
-	  local em = Isaac.Spawn(enemy.Type, enemy.Var, enemy.SubT, room:GetGridPosition(enemy.Grid), Vector.Zero, nil)
-	  em:GetData().dontRemove = true
-	  em:AddEntityFlags(EntityFlag.FLAG_AMBUSH)
+	  local eff = Isaac.Spawn(EntityType.ENTITY_EFFECT, EffectVariant.TARGET, 0, room:GetGridPosition(enemy.Grid), Vector.Zero, nil)
+	  local effs = eff:GetSprite()
+	  effs:Load("gfx/1000.203_spawn pentagram.anm2", true)
+	  effs:Play("Summon")
+	  effs:Update()
+	  local data = eff:GetData()
+	  data.dontRemove = true
+	  data.enemy = {enemy.Type, enemy.Var, enemy.SubT, room:GetGridPosition(enemy.Grid)}
+	  data.waveTimer = game:GetRoom():GetGreedWaveTimer()
 	end
   end
 end
@@ -99,7 +108,7 @@ local function spawnBossWave(nightmare)
   if #bossLayouts > 0 then
 	::start2::
 	local rand = bossLayouts[rng:RandomInt(#bossLayouts) + 1]
-	for _, lay in pairs(doneBossLayouts) do
+	for _, lay in ipairs(doneBossLayouts) do
 	  if lay == rand.Name then
 		goto start2
 	  end
@@ -107,12 +116,18 @@ local function spawnBossWave(nightmare)
 	table.insert(doneBossLayouts, rand.Name)
 	if rand.Nightmare and not nightmare then goto start2 end
 	if not rand.Nightmare and nightmare then goto start2 end
-	for _, enemy in pairs(rand.Enemies) do
+	for _, enemy in ipairs(rand.Enemies) do
 	  local gridEntity = room:GetGridEntity(enemy.Grid)
 	  if gridEntity then gridEntity:Destroy(true) end
-	  local em = Isaac.Spawn(enemy.Type, enemy.Var, enemy.SubT, room:GetGridPosition(enemy.Grid), Vector.Zero, nil)
-	  em:GetData().dontRemove = true
-	  em:AddEntityFlags(EntityFlag.FLAG_AMBUSH)
+	  local eff = Isaac.Spawn(EntityType.ENTITY_EFFECT, EffectVariant.TARGET, 0, room:GetGridPosition(enemy.Grid), Vector.Zero, nil)
+	  local effs = eff:GetSprite()
+	  effs:Load("gfx/1000.203_spawn pentagram.anm2", true)
+	  effs:Play("Boss Summon")
+	  effs:Update()
+	  local data = eff:GetData()
+	  data.dontRemove = true
+	  data.enemy = {enemy.Type, enemy.Var, enemy.SubT, room:GetGridPosition(enemy.Grid)}
+	  data.waveTimer = game:GetRoom():GetGreedWaveTimer()
 	end
   end
 end
@@ -151,12 +166,37 @@ end)
 
 mod:AddCallback(ModCallbacks.MC_NPC_UPDATE, function(_, npc)
   if not game:IsGreedMode() then return end
+  if isBlacklist(npc) then return end
   local data = npc:GetData()
   if data.toRemove and npc.FrameCount >= 2 then --It's been 2 frames, we're good
 	data.toRemove = false
 	npc.Visible = true
   end
 end)
+
+mod:AddCallback(ModCallbacks.MC_POST_ENTITY_REMOVE, function (_, entity)
+  if not game:IsGreedMode() then return end
+
+  local effect = entity:ToEffect()
+  if not effect then return end -- fuck you vs code
+  if not effect.Variant == EffectVariant.TARGET then return end
+
+  local data = effect:GetData()
+  if not data.dontRemove then return end
+
+  local em = Isaac.Spawn(data.enemy[1], data.enemy[2], data.enemy[3], data.enemy[4], Vector.Zero, nil)
+  em:GetData().dontRemove = true
+  em:AddEntityFlags(EntityFlag.FLAG_AMBUSH)
+
+end, EntityType.ENTITY_EFFECT)
+
+mod:AddCallback(ModCallbacks.MC_POST_EFFECT_UPDATE, function (_, eff)
+  local data = eff:GetData()
+  if not data.dontRemove then return end
+  game:GetRoom():SetGreedWaveTimer(data.waveTimer)
+  if eff:GetSprite():IsPlaying() then return end
+  eff:Remove()
+end, EffectVariant.TARGET)
 
 mod:AddCallback(ModCallbacks.MC_POST_NPC_INIT, function(_, npc) --Here npcs will await approval. If 2 frames go by and a new wave hasn't started, they will spawn like normal. Otherwises, they will be removed
   local level = game:GetLevel()
@@ -169,5 +209,16 @@ mod:AddCallback(ModCallbacks.MC_POST_NPC_INIT, function(_, npc) --Here npcs will
 	npc.Visible = false
   end
 end)
+
+mod:AddCallback(ModCallbacks.MC_POST_EFFECT_INIT, function(_, effect) -- Pentagram effects get removed ON SIGHT.
+  local level = game:GetLevel()
+  if not game:IsGreedMode() or level:GetStage() ~= 5 or level:GetStageType() ~= 1 then return end
+  if game:GetRoom():GetRoomShape() ~= 4 then return end
+  local data = effect:GetData()
+  if not data.dontRemove then
+	data.toRemove = true
+	effect.Visible = false
+  end
+end, EffectVariant.SPAWN_PENTAGRAM)
 
 return l

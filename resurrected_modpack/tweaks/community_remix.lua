@@ -334,6 +334,12 @@ do -- gamemodes
 		end
 	end)
 
+	TRCommunityRemix:AddCallback(ModCallbacks.MC_USE_ITEM, function(_, _, _, player)
+		if DifficultyManager.GetDifficulty() ~= "Insane" then return end
+		if player:GetPlayerType() ~= PlayerType.PLAYER_LAZARUS_B then return end
+		TRCommunityRemix.newHearts = player:GetMaxHearts()
+	end, CollectibleType.COLLECTIBLE_FLIP)
+
 
 	TRCommunityRemix:AddCallback(ModCallbacks.MC_POST_COMPLETION_EVENT, function(_, mark)
 		if mark ~= CompletionType.MOMS_HEART then return end
