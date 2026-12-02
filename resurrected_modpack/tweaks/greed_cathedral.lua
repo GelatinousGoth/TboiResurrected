@@ -3,12 +3,10 @@ local TR_Manager = require("resurrected_modpack.manager")
 
 local mod = TR_Manager:RegisterMod("Greed Cathedral", 1)
 gcath = mod
-local json = require("json")
 local this = {}
 local game = Game()
 local music = MusicManager()
 local layoutAPI = include('resurrected_modpack.tweaks.greed_cathedral.layout_override_api')
-local timer = 0
 
 this.cath = false
 
@@ -94,7 +92,7 @@ function this:onNewLevel()
   if not game:IsGreedMode() then return nil end
   if this.cath == true then
 	this.cath = false
-	if gplan then gplan.SkipNextFloor() end -- what is gplan
+	if gplan then gplan.SkipNextFloor() end
 	Isaac.ExecuteCommand("stage 5a")
   end
 end

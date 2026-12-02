@@ -1,5 +1,5 @@
 --A custom-made API by me (Jaemspio) for the purpose of changing waves on the "Catherdal"
-
+--And adapted into Rep+ (with the power of Repentogon) by Xxlucia07xX
 
 
 local mod = gcath
