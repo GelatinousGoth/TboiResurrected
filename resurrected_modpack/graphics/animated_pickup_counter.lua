@@ -1023,11 +1023,18 @@ mod:AddCallback(ModCallbacks.MC_HUD_UPDATE, function()
 end)
 
 ---@param bomb EntityBomb
-mod:AddCallback(ModCallbacks.MC_POST_PLAYER_USE_BOMB, function(_, player, bomb)
+mod:AddPriorityCallback(ModCallbacks.MC_POST_PLAYER_USE_BOMB, CallbackPriority.LATE, function(_, player, bomb)
     if player and player:HasGoldenBomb() then
         if bomb and not bomb.IsFetus then
             mod.TriedPlaceBomb = true
         end
+    end
+    if FiendFolio and FiendFolio:GetEntityData(player).ffsavedata and
+    FiendFolio:GetEntityData(player).ffsavedata.FFCopperBombsStored and
+    FiendFolio:GetEntityData(player).ffsavedata.FFCopperBombsStored > 0 then
+        mod.sprs.Bomb.Color.A = 0
+    else
+        mod.sprs.Bomb.Color.A = 1
     end
 end)
 
@@ -1079,3 +1086,13 @@ function mod:goldenCoinNewLevel()
     mod:SaveData("0")
 end
 mod:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, mod.goldenCoinNewLevel)
+
+mod:AddCallback(ModCallbacks.MC_POST_PICKUP_COLLISION, function(_, pickup, collider, low)
+    if FiendFolio and FiendFolio:GetEntityData(collider).ffsavedata and
+    FiendFolio:GetEntityData(collider).ffsavedata.FFCopperBombsStored and
+    FiendFolio:GetEntityData(collider).ffsavedata.FFCopperBombsStored > 0 then
+        mod.sprs.Bomb.Color.A = 0
+    else
+        mod.sprs.Bomb.Color.A = 1
+    end
+end)
