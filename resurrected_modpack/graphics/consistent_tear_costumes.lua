@@ -82,6 +82,9 @@ function mod:GetCostumePrefix(p)
   if characterBased then
     prefix = characterBased
   else
+    if p:HasCollectible(CollectibleType.COLLECTIBLE_EVES_MASCARA) then
+      prefix = "costumes_tears_black"
+    end
     if p:HasCollectible(CollectibleType.COLLECTIBLE_STIGMATA) then
       prefix = "costumes_tears_redb"
     end
@@ -120,7 +123,7 @@ mod.ItemCostumes = {
 [213] = {pngPath = "costume_213_lostcontact"},
 [224] = {pngPath = "costume_224_crickets body"},
 [228] = {pngPath = "moms perfume"},
-[248] = {pngPath = "costume_248_hivemind", extraCostume = {anm2Path = "248_hive mind", pngPath = "costume_hive mind (body)"}},
+--[248] = {pngPath = "costume_248_hivemind", extraCostume = {anm2Path = "248_hive mind", pngPath = "costume_hive mind (body)"}}, --Isn't even using the spritesheet with tear color
 [258] = {pngPath = "costume_258_missingno"},
 [299] = {pngPath = "costume_235_taurus", hasSkinAlt = true},
 [304] = {pngPath = "costume_304_libra_head", hasSkinAlt = true, extraCostume = {anm2Path = "304_libra", pngPath = "costume_304_libra_body", hasSkinAlt = true}},
@@ -128,7 +131,7 @@ mod.ItemCostumes = {
 [307] = {pngPath = "costume_307_capricorn"},
 --[308] = {pngPath = "costume_308_aquarius", isBody = true}, --Trail from aquarius never becomes red! Oh well.
 [309] = {pngPath = "costume_309_pisces_head", hasSkinAlt = true, extraCostume = {anm2Path = "309_pisces", pngPath = "costume_309_pisces_body", hasSkinAlt = true}},
-[317] = {pngPath = "costume_305_scorpio", hasSkinAlt = true},
+[317] = {pngPath = "costume_305_scorpio", hasSkinAlt = true, extraCostume = {anm2Path = "317_mysteriousliquid"}},
 [341] = {pngPath = "Costume_341_TornPhoto", hasSkinAlt = true},
 [342] = {pngPath = "costume_342_bluecap", hasSkinAlt = true},
 [368] = {pngPath = "Costume_368_Epiphora"},
@@ -158,10 +161,42 @@ mod.ItemCostumes = {
 }
 
 mod.NullCostumes = {
-[NullItemID.ID_OVERDOSE] = {pngPath = "x_overdose", hasSkinAlt = true}
+--[NullItemID.ID_WIZARD] = {pngPath = "ruawizard", hasSkinAlt = true},
+--[NullItemID.ID_BABY] = {pngPath = "Transformation_Baby", hasSkinAlt = true},
+[NullItemID.ID_OVERDOSE] = {pngPath = "x_overdose", hasSkinAlt = true},
+--[NullItemID.ID_SPIDERBABY] = {pngPath = "Transformation_Spider", hasSkinAlt = true},
+--[NullItemID.ID_REVERSE_DEVIL] = {pngPath = "Costume_179_Fate", hasSkinAlt = true},
+--[NullItemID.ID_HORSE_PUBERTY] = {pngPath = "n_mega_foundpills", hasSkinAlt = true}
+}
+
+mod.CardToItem = {
+[Card.CARD_MAGICIAN] = CollectibleType.COLLECTIBLE_TELEPATHY_BOOK,
+[Card.CARD_EMPRESS] = CollectibleType.COLLECTIBLE_WHORE_OF_BABYLON,
+[Card.CARD_CHARIOT] = CollectibleType.COLLECTIBLE_MY_LITTLE_UNICORN,
+[Card.CARD_DEVIL] = CollectibleType.COLLECTIBLE_BOOK_OF_BELIAL
+}
+
+mod.CardToNull = {
+[Card.CARD_REVERSE_EMPRESS] = NullItemID.ID_REVERSE_EMPRESS,
+[Card.CARD_REVERSE_CHARIOT] = NullItemID.ID_REVERSE_CHARIOT,
+[Card.CARD_REVERSE_HANGED_MAN] = NullItemID.ID_REVERSE_HANGED_MAN,
+[Card.CARD_REVERSE_DEVIL] = NullItemID.ID_REVERSE_DEVIL,
+[Card.CARD_REVERSE_SUN] = NullItemID.ID_REVERSE_SUN 
 }
 
 mod.PillToNull = {
+[PillEffect.PILLEFFECT_I_FOUND_PILLS] = NullItemID.ID_I_FOUND_PILLS,
+[PillEffect.PILLEFFECT_WIZARD] = NullItemID.ID_WIZARD,
+[PillEffect.PILLEFFECT_ADDICTED] = NullItemID.ID_OVERDOSE
+}
+
+mod.PillToItem = {
+[PillEffect.PILLEFFECT_QUESTIONMARK] = CollectibleType.COLLECTIBLE_BLUE_CAP
+}
+
+mod.HorsePillToNull = {
+[PillEffect.PILLEFFECT_I_FOUND_PILLS] = NullItemID.ID_I_FOUND_HORSE_PILLS,
+[PillEffect.PILLEFFECT_WIZARD] = NullItemID.ID_WIZARD,
 [PillEffect.PILLEFFECT_ADDICTED] = NullItemID.ID_OVERDOSE
 }
 
@@ -187,14 +222,17 @@ function mod:ReplaceItemCostume(p, id, isNull)
   p:ReplaceCostumeSprite(config, path, 0)
   
   if costumeData.extraCostume then
-    local extraCostume = Isaac.GetCostumeIdByPath("gfx/characters/bugfix/" .. costumeData.extraCostume.anm2Path .. ".anm2")
-    p:AddNullCostume(extraCostume)
-    local extraPath = prefix .. costumeData.extraCostume.pngPath
-    if costumeData.extraCostume.hasSkinAlt then
-      extraPath = extraPath .. mod.SkinColorToPostfix[p:GetBodyColor()]
+    local extraCostumeId = Isaac.GetCostumeIdByPath("gfx/characters/bugfix/" .. costumeData.extraCostume.anm2Path .. ".anm2")
+    p:AddNullCostume(extraCostumeId)
+    
+    if costumeData.extraCostume.pngPath then
+      local extraPath = prefix .. costumeData.extraCostume.pngPath
+      if costumeData.extraCostume.hasSkinAlt then
+        extraPath = extraPath .. mod.SkinColorToPostfix[p:GetBodyColor()]
+      end
+      extraPath = extraPath .. ".png"
+      p:ReplaceCostumeSprite(itemConfig:GetNullItem(extraCostumeId), extraPath, 0)
     end
-    extraPath = extraPath .. ".png"
-    p:ReplaceCostumeSprite(itemConfig:GetNullItem(extraCostume), extraPath, 0)
     
     local d = p:GetData()
     if not d.ConsistentTearsExtra then d.ConsistentTearsExtra = {} end
@@ -210,24 +248,85 @@ function mod:UpdateCostumes(p)
   end
 
   local extraCostumes = p:GetData().ConsistentTearsExtra or {}
+  local deleted = false
   for key = #extraCostumes, 1, -1 do
     if not p:HasCollectible(extraCostumes[key], true) then
-      local costume = mod.ItemCostumes[extraCostumes[key]].extraCostume
-      p:TryRemoveNullCostume("bugfix" .. costume.anm2Path .. ".anm2")
+      local costumeData = mod.ItemCostumes[extraCostumes[key]]
+      local extraCostumeId = Isaac.GetCostumeIdByPath("gfx/characters/bugfix/" .. costumeData.extraCostume.anm2Path .. ".anm2")
+      p:TryRemoveNullCostume(extraCostumeId)
       table.remove(p:GetData().ConsistentTearsExtra, key)
+      deleted = true
+    end
+  end
+
+  if deleted then
+    local prefix = mod:GetCostumePrefix(p)
+    for key = #extraCostumes, 1, -1 do
+      if p:HasCollectible(extraCostumes[key], true) then
+        local costumeData = mod.ItemCostumes[extraCostumes[key]]
+        local extraCostumeId = Isaac.GetCostumeIdByPath("gfx/characters/bugfix/" .. costumeData.extraCostume.anm2Path .. ".anm2")
+        p:AddNullCostume(extraCostumeId)
+
+        if costumeData.extraCostume.pngPath then
+          local extraPath = prefix .. costumeData.extraCostume.pngPath
+          if costumeData.extraCostume.hasSkinAlt then
+            extraPath = extraPath .. mod.SkinColorToPostfix[p:GetBodyColor()]
+          end
+          extraPath = extraPath .. ".png"
+          p:ReplaceCostumeSprite(itemConfig:GetNullItem(extraCostumeId), extraPath, 0)
+        end
+      end
     end
   end
 end
 
 mod:AddCallback(ModCallbacks.MC_POST_PEFFECT_UPDATE, function(_, p)
   local collectibleCount = p:GetCollectibleCount()
+  local playerType = p:GetPlayerType()
+  
   local oldCount = p:GetData().ConsistentTearsCollectibleCount or 0
-  if collectibleCount ~= oldCount then
+  local oldType = p:GetData().ConsistentTearsPlayerType or -1
+  
+  if collectibleCount ~= oldCount or playerType ~= oldType then
     local prefix = mod:GetCostumePrefix(p)
     if prefix then
       mod:UpdateCostumes(p)
     end
     p:GetData().ConsistentTearsCollectibleCount = collectibleCount
+    p:GetData().ConsistentTearsPlayerType = playerType
+  end
+end)
+
+mod:AddCallback(ModCallbacks.MC_USE_CARD, function(_, card, p)
+  local prefix = mod:GetCostumePrefix(p)
+  if prefix then
+    local item = mod.CardToItem[card]
+    local null = mod.CardToNull[card]
+    
+    if item and mod.ItemCostumes[item] then
+      mod:ScheduleForUpdate(function() mod:ReplaceItemCostume(p, item) end)
+    end
+    
+    if null and mod.NullCostumes[null] then
+      mod:ScheduleForUpdate(function() mod:ReplaceItemCostume(p, null, true) end)
+    end
+  end
+end)
+
+mod:AddCallback(ModCallbacks.MC_USE_PILL, function(_, pill, p, useFlags)
+  --local isHorsePill = (pillColor & PillColor.PILL_GIANT_FLAG) == PillColor.PILL_GIANT_FLAG
+  local prefix = mod:GetCostumePrefix(p)
+  if prefix then
+    local item = mod.PillToItem[pill]
+    local null = mod.PillToNull[pill]
+
+    if item and mod.ItemCostumes[item] then
+      mod:ScheduleForUpdate(function() mod:ReplaceItemCostume(p, item) end)
+    end
+
+    if null and mod.NullCostumes[null] then
+      mod:ScheduleForUpdate(function() mod:ReplaceItemCostume(p, null, true) end)
+    end
   end
 end)
 
@@ -237,27 +336,6 @@ mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function(_)
     local prefix = mod:GetCostumePrefix(p)
     if prefix then
       mod:UpdateCostumes(p)
-    end
-  end
-end)
-
-mod:AddCallback(ModCallbacks.MC_USE_ITEM, function(_, item, rng, p)
-  local prefix = mod:GetCostumePrefix(p)
-  if prefix then
-    if mod.ItemCostumes[item] then mod:ScheduleForUpdate(function() mod:ReplaceItemCostume(p, item) end) end
-    if item == CollectibleType.COLLECTIBLE_CLICKER then
-      mod:UpdateCostumes(p)
-    end
-  end
-end)
-
-mod:AddCallback(ModCallbacks.MC_USE_PILL, function(_, pill, p, useFlags, pillColor)
-  local isHorsePill = (pillColor & PillColor.PILL_GIANT_FLAG) == PillColor.PILL_GIANT_FLAG
-  local prefix = mod:GetCostumePrefix(p)
-  if prefix then
-    local null = mod.PillToNull[pill]
-    if null and mod.NullCostumes[null] then
-      mod:ScheduleForUpdate(function() mod:ReplaceItemCostume(p, null, true) end)
     end
   end
 end)
