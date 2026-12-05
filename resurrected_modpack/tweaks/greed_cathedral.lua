@@ -105,9 +105,29 @@ function this:onPlayerUpdate(player)
   if room:GetType() == RoomType.ROOM_GREED_EXIT and player:GetSprite():IsPlaying("LightTravel") then
 	this.cath = true
   end
+  --lord help me
   if music:GetCurrentMusicID() == Music.MUSIC_SHEOL and level:GetStage() == 5 and level:GetStageType() == 1 then
 	music:Play(Music.MUSIC_CATHEDRAL, 0)
 	music:UpdateVolume()
   end
+  if RoomConfig.GetStage(StbType.SHEOL):GetMusic() == Music.MUSIC_SHEOL and level:GetStage() == 5 and level:GetStageType() == 1 then
+	RoomConfig.GetStage(StbType.SHEOL):SetMusic(Music.MUSIC_CATHEDRAL)
+  else
+	RoomConfig.GetStage(StbType.SHEOL):SetMusic(Music.MUSIC_SHEOL)
+  end
 end
 mod:AddCallback(ModCallbacks.MC_POST_PLAYER_UPDATE, this.onPlayerUpdate)
+
+function this:ReplaceNightmare()
+	local pathprogress = "gfx/ui/stage/progress"
+	local pathground = "gfx/ui/boss/bossspot_10_cathedral.png"
+	--gracias jsg, xd
+	if this.cath == true then
+		NightmareScene.GetProgressBarSprite():ReplaceSpritesheet(0, pathprogress.. "_cath.png", true)
+		NightmareScene.GetBackgroundSprite():ReplaceSpritesheet(3, pathground, true)
+
+	else
+		NightmareScene.GetProgressBarSprite():ReplaceSpritesheet(0, pathprogress.. ".png", true)
+	end
+end
+mod:AddCallback(ModCallbacks.MC_POST_NIGHTMARE_SCENE_SHOW, this.ReplaceNightmare)
