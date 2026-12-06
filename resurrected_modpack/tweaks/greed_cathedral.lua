@@ -88,6 +88,33 @@ function this:onNewRoom()
 end
 mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, this.onNewRoom)
 
+
+--thx pixelplz, sorry for magic numbers
+function this:PreventFFReplacementBG(type, var, subt, pos, vel, spawner, seed)
+	if FiendFolio and type == 150 and var == 1000 then
+		return {EntityType.ENTITY_EFFECT, StageAPI.E.DeleteMeEffect.V, 0, seed}
+	end
+end
+
+function this:PreventFFPoops(pos)
+	Isaac.GridSpawn(GridEntityType.GRID_POOP, GridPoopVariant.HOLY, game:GetRoom():GetGridPosition(pos), true)
+end
+
+function this:PreventFFReplacementCursedPoop(type, var, subt, pos, vel, spawner, seed)
+	if FiendFolio and type == FiendFolio.FFID.Grid and var == 1026 then
+		this:PreventFFPoops(pos)
+		return {EntityType.ENTITY_EFFECT, StageAPI.E.DeleteMeEffect.V, 0, seed}
+	end
+end
+
+function this:PreventFFReplacementEvilPoop(type, var, subt, pos, vel, spawner, seed)
+	if FiendFolio and type == FiendFolio.FFID.Poop and var == 1037 then
+		this:PreventFFPoops(pos)
+		return {EntityType.ENTITY_EFFECT, StageAPI.E.DeleteMeEffect.V, 0, seed}
+	end
+end
+
+
 function this:onNewLevel()
   if not game:IsGreedMode() then return nil end
   if this.cath == true then
@@ -125,9 +152,15 @@ function this:ReplaceNightmare()
 	if this.cath == true then
 		NightmareScene.GetProgressBarSprite():ReplaceSpritesheet(0, pathprogress.. "_cath.png", true)
 		NightmareScene.GetBackgroundSprite():ReplaceSpritesheet(3, pathground, true)
+		mod:AddPriorityCallback(ModCallbacks.MC_PRE_ROOM_ENTITY_SPAWN, -math.huge, this.PreventFFReplacementBG)
+		mod:AddPriorityCallback(ModCallbacks.MC_PRE_ROOM_ENTITY_SPAWN, -math.huge, this.PreventFFReplacementCursedPoop)
+		mod:AddPriorityCallback(ModCallbacks.MC_PRE_ROOM_ENTITY_SPAWN, -math.huge, this.PreventFFReplacementEvilPoop)
 
 	else
 		NightmareScene.GetProgressBarSprite():ReplaceSpritesheet(0, pathprogress.. ".png", true)
+		mod:RemoveCallback(ModCallbacks.MC_PRE_ROOM_ENTITY_SPAWN, this.PreventFFReplacementBG)
+		mod:RemoveCallback(ModCallbacks.MC_PRE_ROOM_ENTITY_SPAWN, this.PreventFFReplacementCursedPoop)
+		mod:RemoveCallback(ModCallbacks.MC_PRE_ROOM_ENTITY_SPAWN, this.PreventFFReplacementEvilPoop)
 	end
 end
 mod:AddCallback(ModCallbacks.MC_POST_NIGHTMARE_SCENE_SHOW, this.ReplaceNightmare)
