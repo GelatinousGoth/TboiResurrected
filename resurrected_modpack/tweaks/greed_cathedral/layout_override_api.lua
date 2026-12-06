@@ -71,7 +71,10 @@ end
 function l:getBossLayoutsNum()
   return #bossLayouts
 end
---Isaac.GetEntityTypeByName("Deadman Danny From Deadlock")
+
+local deadman = Isaac.GetEntityTypeByName("Deadman Danny From Deadlock")
+local deadvan = Isaac.GetEntityVariantByName("Deadman Danny From Deadlock")
+
 local function spawnNewWave()
   local room = Game():GetRoom()
   local rng = RNG()
@@ -96,7 +99,6 @@ local function spawnNewWave()
 	  local data = eff:GetData()
 	  data.dontRemove = true
 	  data.enemy = {enemy.Type, enemy.Var, enemy.SubT, room:GetGridPosition(enemy.Grid)}
-	  data.waveTimer = game:GetRoom():GetGreedWaveTimer()
 	end
   end
 end
@@ -131,6 +133,34 @@ local function spawnBossWave(nightmare)
 	end
   end
 end
+local function isBlacklist(npc)
+  return npc.Type == 960 or npc.Type == 33 or npc.Type == deadman --For fireplaces and wardrobes and deadmans
+end
+
+--this shouldn't've taken as much time as it did to do 
+local function preventDoorOpen()
+  local entity = Isaac.Spawn(deadman, deadvan, 0, Vector.Zero, Vector.Zero, nil)
+  entity:GetData().dontRemove = true
+end
+
+mod:AddCallback(ModCallbacks.MC_NPC_UPDATE, function(_, entity)
+  if entity.FrameCount == 32 then
+  entity:Remove()
+  else
+  entity.EntityCollisionClass = EntityCollisionClass.ENTCOLL_NONE
+  entity:AddEntityFlags(
+    EntityFlag.FLAG_NO_STATUS_EFFECTS |
+    EntityFlag.FLAG_NO_TARGET |
+    EntityFlag.FLAG_DONT_OVERWRITE |
+    EntityFlag.FLAG_NO_REWARD |
+    EntityFlag.FLAG_NO_PLAYER_CONTROL |
+    EntityFlag.FLAG_NO_QUERY |
+    EntityFlag.FLAG_HIDE_HP_BAR
+  )
+  entity:ClearEntityFlags(EntityFlag.FLAG_APPEAR)
+  entity.Visible = false
+  end
+end, deadman)
 
 mod:AddCallback(ModCallbacks.MC_POST_UPDATE, function()
   local room = game:GetRoom()
@@ -148,16 +178,14 @@ mod:AddCallback(ModCallbacks.MC_POST_UPDATE, function()
 	  end
 	end
 	if did and waveCount >= Game():GetGreedBossWaveNum() then
+	  preventDoorOpen()
 	  spawnBossWave(waveCount == Game():GetGreedWavesNum())
 	elseif did then
+	  preventDoorOpen()
 	  spawnNewWave()
 	end
   end
 end)
-
-local function isBlacklist(npc)
-  return npc.Type == 960 or npc.Type == 33 --For fireplaces and wardrobes
-end
 
 mod:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, function()
   doneLayouts = {}
@@ -193,7 +221,6 @@ end, EntityType.ENTITY_EFFECT)
 mod:AddCallback(ModCallbacks.MC_POST_EFFECT_UPDATE, function (_, eff)
   local data = eff:GetData()
   if not data.dontRemove then return end
-  game:GetRoom():SetGreedWaveTimer(data.waveTimer)
   if eff:GetSprite():IsPlaying() then return end
   eff:Remove()
 end, EffectVariant.TARGET)
