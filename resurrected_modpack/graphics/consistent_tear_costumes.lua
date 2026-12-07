@@ -130,7 +130,7 @@ mod.ItemCostumes = {
 [305] = {pngPath = "costume_305_scorpio", hasSkinAlt = true},
 [307] = {pngPath = "costume_307_capricorn"},
 --[308] = {pngPath = "costume_308_aquarius", isBody = true}, --Trail from aquarius never becomes red! Oh well.
-[309] = {pngPath = "costume_309_pisces_head", hasSkinAlt = true, extraCostume = {anm2Path = "309_pisces", pngPath = "costume_309_pisces_body", hasSkinAlt = true}},
+--[309] = {pngPath = "costume_309_pisces_head", hasSkinAlt = true, extraCostume = {anm2Path = "309_pisces", pngPath = "costume_309_pisces_body", hasSkinAlt = true}},
 [317] = {pngPath = "costume_305_scorpio", hasSkinAlt = true, extraCostume = {anm2Path = "317_mysteriousliquid"}},
 [341] = {pngPath = "Costume_341_TornPhoto", hasSkinAlt = true},
 [342] = {pngPath = "costume_342_bluecap", hasSkinAlt = true},
@@ -239,7 +239,9 @@ function mod:ReplaceItemCostume(p, id, isNull)
     table.insert(d.ConsistentTearsExtra, id)
   end
 end
-
+mod:AddCallback(ModCallbacks.MC_PRE_PLAYER_ADD_COSTUME, function(_, itemConfig, player, itemStateOnly)
+  print(itemConfig.Costume.Anm2Path)
+end)
 function mod:UpdateCostumes(p)
   for key, costume in pairs(mod.ItemCostumes) do
     if p:HasCollectible(key, true) then
