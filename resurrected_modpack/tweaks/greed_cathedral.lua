@@ -79,7 +79,7 @@ function this:onNewRoom()
 	  if door and door.TargetRoomType ~= RoomType.ROOM_SUPERSECRET then
 		local doorSprite = room:GetDoor(i):GetSprite()
 		for i = 0, doorSprite:GetLayerCount() do
-		  doorSprite:ReplaceSpritesheet(i, "gfx/door_cathedraldoor.png")
+		  doorSprite:ReplaceSpritesheet(i, "gfx/grid/door_22_cathedraldoor.png")
 		end
 		doorSprite:LoadGraphics()
 	  end
