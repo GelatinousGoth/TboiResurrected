@@ -115,6 +115,7 @@ TR_Manager:LoadMod("resurrected_modpack.tweaks.more_special_rooms_in_greed")
 TR_Manager:LoadMod("resurrected_modpack.tweaks.greed_cathedral")
 TR_Manager:LoadMod("resurrected_modpack.tweaks.monstro_suckers")
 TR_Manager:LoadMod("resurrected_modpack.tweaks.red_chest_payout_tweak")
+TR_Manager:LoadMod("resurrected_modpack.tweaks.izzy_dances")
 
 TR_Manager:LoadMod("resurrected_modpack.qol.hanging_dream_catcher")
 TR_Manager:LoadMod("resurrected_modpack.qol.hud_toggle")
