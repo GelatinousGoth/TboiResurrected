@@ -239,9 +239,6 @@ function mod:ReplaceItemCostume(p, id, isNull)
     table.insert(d.ConsistentTearsExtra, id)
   end
 end
-mod:AddCallback(ModCallbacks.MC_PRE_PLAYER_ADD_COSTUME, function(_, itemConfig, player, itemStateOnly)
-  print(itemConfig.Costume.Anm2Path)
-end)
 function mod:UpdateCostumes(p)
   for key, costume in pairs(mod.ItemCostumes) do
     if p:HasCollectible(key, true) then
