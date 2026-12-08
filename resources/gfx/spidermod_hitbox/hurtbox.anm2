@@ -1,0 +1,54 @@
+<AnimatedActor>
+    <Info CreatedBy="SENZEE" CreatedOn="9/8/2026" Fps="30" Version="1"/>
+    <Content>
+        <Spritesheets>
+            <Spritesheet Id="0" Path="hurtbox.png"/>
+        </Spritesheets>
+        <Layers>
+            <Layer Id="0" Name="hurtbox" SpritesheetId="0"/>
+        </Layers>
+        <Nulls/>
+        <Events/>
+    </Content>
+    <Animations DefaultAnimation="idle">
+        <Animation Name="idle" FrameNum="1" Loop="false">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="8" YPivot="8" XCrop="0" YCrop="0" Width="16" Height="16" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+    </Animations>
+    <SourceDocument>
+        <Info CreatedBy="SENZEE" CreatedOn="9/8/2026" Fps="30" Version="1"/>
+        <Content>
+            <Spritesheets>
+                <Spritesheet Id="0" Path="hurtbox.png"/>
+            </Spritesheets>
+            <Layers>
+                <Layer Id="0" Name="hurtbox" SpritesheetId="0"/>
+            </Layers>
+            <Nulls/>
+            <Events/>
+        </Content>
+        <Animations DefaultAnimation="idle">
+            <Animation Name="idle" FrameNum="1" Loop="false">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="8" YPivot="8" XCrop="0" YCrop="0" Width="16" Height="16" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+        </Animations>
+    </SourceDocument>
+</AnimatedActor>
