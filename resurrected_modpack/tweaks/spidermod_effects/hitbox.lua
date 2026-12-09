@@ -21,9 +21,9 @@ local DEFAULTS = {
     EnableEnemyHurtbox = true,
     EnableLaserHurtbox = true,
     HideInvisibleHurtboxes = true,
-    HurtboxOpacity = 40,
+    HurtboxOpacity = 70,
     HurtboxScale = 100,
-    HurtboxColorR = 1,
+    HurtboxColorR = 1.25,
     HurtboxColorG = 1,
     HurtboxColorB = 1,
     HurtboxDynamicHue = true,
@@ -40,7 +40,7 @@ local DEFAULTS = {
     HitboxColorR = 100,
     HitboxColorG = 100,
     HitboxColorB = 100,
-    HitboxColorA = 50,
+    HitboxColorA = 55,
     HitboxScale = 100,
     GrazeZoneScale = 60,
     ShowGrazeZone = true,
@@ -1288,7 +1288,7 @@ local function GetHurtboxColors(hue)
         r = cfg.HurtboxColorR --/ 100
         g = cfg.HurtboxColorG --/ 100
         b = cfg.HurtboxColorB --/ 100
-        a = 40
+        a = 55
     --end
     --[[if cfg.HurtboxSolid then
         r = math.min(1, r * SOLID_COLOR_BOOST)
