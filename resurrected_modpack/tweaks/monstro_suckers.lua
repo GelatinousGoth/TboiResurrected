@@ -24,3 +24,24 @@ mod:AddCallback(ModCallbacks.MC_POST_NPC_INIT, function(_, npc)
     end
 
 end)
+
+local brimVariants = {
+    [LaserVariant.THICK_RED] = true,
+    [LaserVariant.THIN_RED] = true,
+    [LaserVariant.BRIM_TECH] = true,
+    [LaserVariant.THICKER_RED] = true,
+    [LaserVariant.THICKER_BRIM_TECH] = true,
+    [LaserVariant.GIANT_BRIM_TECH] = true,
+}
+---@param extraSrc EntityRef
+mod:AddCallback(ModCallbacks.MC_ENTITY_TAKE_DMG, function(_, entity, amount, damageFlags, source, countdownFrames, extraSrc)
+    local npc = entity:ToNPC()
+
+    if not npc then return end
+    if not extraSrc then return end
+
+    if extraSrc.Entity.Type == EntityType.ENTITY_LASER and brimVariants[extraSrc.Entity.Variant] then
+        local newAmount = amount/2
+        return {Damage = newAmount, DamageFlags = damageFlags, DamageCountdown = countdownFrames}
+    end
+end, EntityType.ENTITY_MONSTRO2)
