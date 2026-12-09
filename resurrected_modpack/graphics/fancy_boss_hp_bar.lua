@@ -46,6 +46,21 @@ local function ApplyGreedModeSpritesheet()
 		end
 		FancyBossBar.bossBarsSprites["big"]:LoadGraphics()
 		FancyBossBar.bossBarsSprites["small"]:LoadGraphics()
+	else
+		FancyBossBar.bossBarsSprites["big"]:ReplaceSpritesheet(0, "gfx/ui/ui_bosshealthbar.png")
+		FancyBossBar.bossBarsSprites["small"]:ReplaceSpritesheet(0, "gfx/ui/ui_bosshealthbar_mini.png")
+		FancyBossBar.bossBarsSprites["big"]:ReplaceSpritesheet(1, "gfx/ui/ui_bosshealthbar.png")
+		FancyBossBar.bossBarsSprites["small"]:ReplaceSpritesheet(1, "gfx/ui/ui_bosshealthbar_mini.png")
+		FancyBossBar.bossBarsSprites["big"]:ReplaceSpritesheet(2, "gfx/ui/ui_bosshealthbarskull.png")
+		FancyBossBar.bossBarsSprites["small"]:ReplaceSpritesheet(2, "gfx/ui/ui_bosshealthbarskull_mini.png")
+		FancyBossBar.bossBarsSprites["big"]:ReplaceSpritesheet(3, "gfx/ui/ui_bosshealthbar.png")
+		FancyBossBar.bossBarsSprites["small"]:ReplaceSpritesheet(3, "gfx/ui/ui_bosshealthbar_mini.png")
+		for i = 4, 10 do
+			FancyBossBar.bossBarsSprites["big"]:ReplaceSpritesheet(i, "gfx/ui/ui_bosshealthbarskull.png")
+			FancyBossBar.bossBarsSprites["small"]:ReplaceSpritesheet(i, "gfx/ui/ui_bosshealthbarskull_mini.png")
+		end
+		FancyBossBar.bossBarsSprites["big"]:LoadGraphics()
+		FancyBossBar.bossBarsSprites["small"]:LoadGraphics()
 	end
 
 end
