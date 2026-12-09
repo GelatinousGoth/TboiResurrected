@@ -529,7 +529,7 @@ function TR_Manager:EnableMod(modId)
     end
 
     for _, callback in ipairs(modData.Callbacks) do
-        TboiRekindled:AddPriorityCallback(callback.Callback, callback.Priority, callback.Function, callback.Param)
+        Isaac.AddPriorityCallback(modData.Mod, callback.Callback, callback.Priority, callback.Function, callback.Param)
     end
 
     if type(modData.Mod.post_enable_mod) == "function" then
