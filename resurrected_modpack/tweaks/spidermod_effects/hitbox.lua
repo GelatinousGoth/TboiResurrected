@@ -2025,7 +2025,7 @@ end
 -- ============================================
 -- HUD
 -- ============================================
-local function RenderGrazeCounter()
+--[[local function RenderGrazeCounter()
     if not cfg.ShowGrazeCounter then return end
 
     local shouldShow = cfg.GrazeCounterAlwaysVisible
@@ -2041,7 +2041,7 @@ local function RenderGrazeCounter()
     local x = (Isaac.GetScreenWidth() - textWidth) / 2
     local y = Isaac.GetScreenHeight() * GRAZE_COUNTER_Y_RATIO
     Isaac.RenderScaledText(text, x, y, scale, scale, 1.0, 1.0, 1.0, GRAZE_COUNTER_ALPHA)
-end
+end ]]--
 
 -- ============================================
 -- MCM PREVIEW
@@ -2522,7 +2522,7 @@ function mod.OnRender(_)
     if hitboxActive then
         RenderEnemyHurtboxes()
     end
-    RenderGrazeCounter()
+    --RenderGrazeCounter()
 end
 
 
