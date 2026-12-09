@@ -212,9 +212,7 @@ local function add_mod_to_dss(modId)
             return modData.Enabled and 1 or 2
         end,
         store = function (var)
-        end,
-        func = function(button)
-            if button.setting == 1 then
+            if var == 1 then
                 TR_Manager:EnableMod(modId)
             else
                 TR_Manager:DisableMod(modId)
@@ -255,7 +253,7 @@ local function add_mod_callback(manager, mod, callbackId, priority, fn, param)
     local callbackEntry = {
         Mod = mod,
         Callback = callbackId,
-        Priority = param,
+        Priority = priority,
         Function = fn,
         Param = param,
     }
