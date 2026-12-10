@@ -531,7 +531,7 @@ local function IsDangerousEntity(entity, dogmaPhase2)
         if spawner and (spawner:ToPlayer() or spawner:ToFamiliar()) then return false end
         return true
     end
-    if eType == EntityType.ENTITY_LASER then
+    --[[if eType == EntityType.ENTITY_LASER then
         local laser = entity:ToLaser()
         if laser then
             if laser:HasEntityFlags(EntityFlag.FLAG_FRIENDLY) then return false end
@@ -539,7 +539,7 @@ local function IsDangerousEntity(entity, dogmaPhase2)
             if spawner and (spawner:ToPlayer() or spawner:ToFamiliar()) then return false end
         end
         return true
-    end
+    end]]--
     if eType == EntityType.ENTITY_DOGMA then
         local variant = entity.Variant
         if variant == DOGMA_PHASE2_VARIANT then return true end
@@ -663,14 +663,14 @@ local ROCK_WAVE_VARIANTS = {
 -- entities2.xml). Damaging creep can report CollisionDamage 0 (green), so being in this
 -- table is what matters, not cd. Black/white creep only slow the player (no damage), so
 -- they are NOT in this list and never show.
-local CREEP_HAZARD_VARIANTS = {
+--[[local CREEP_HAZARD_VARIANTS = {
     [EffectVariant.CREEP_RED] = true,
     [EffectVariant.CREEP_GREEN] = true,
     [EffectVariant.CREEP_YELLOW] = true,
     [EffectVariant.CREEP_STATIC] = true,
     [EffectVariant.CREEP_LIQUID_POOP] = true,
     [EffectVariant.SMOKE_CLOUD] = true, -- poison gas
-}
+}]]--
 
 -- Routing super-set: EVERY floor creep / lingering gas (enemy, player and non-damaging
 -- variants) is an environmental hazard, never a "plain attack". The boss-room catch-all in
@@ -678,7 +678,7 @@ local CREEP_HAZARD_VARIANTS = {
 -- player's own creep pools (PLAYER_CREEP_*, cd>0 per entities2.xml) and enemy gas would
 -- leak hurtboxes into boss rooms with Hazard Detect OFF. Channel them here FIRST so they
 -- can only ever render through IsHazardousEntity (which excludes player/friendly ones).
-local CREEP_OR_GAS_VARIANTS = {}
+--[[local CREEP_OR_GAS_VARIANTS = {}
 for variant in pairs(CREEP_HAZARD_VARIANTS) do
     CREEP_OR_GAS_VARIANTS[variant] = true
 end
@@ -702,7 +702,7 @@ for _, variant in ipairs({
     EffectVariant.PLAYER_CREEP_YELLOW,
 }) do
     CREEP_OR_GAS_VARIANTS[variant] = true
-end
+end]]--
 
 -- A burning fire keeps playing its animation; an extinguished fire has stopped and
 -- sits on a "NoFire*" animation (played once on room entry, which caused the 1-frame
@@ -953,13 +953,13 @@ local function GetDangerousEntitiesInRadius(position, radius)
         -- through IsDangerousEntity or IsAttackEffectEntity (whose boss-room catch-all
         -- would otherwise show them with hazards OFF, including the player's own friendly
         -- creep pools, which report cd>0 in the XML).
-        local isCreep = entity.Type == EntityType.ENTITY_EFFECT
-            and CREEP_OR_GAS_VARIANTS[entity.Variant] == true
-        if isCreep then
+        --local isCreep = entity.Type == EntityType.ENTITY_EFFECT
+        --    and CREEP_OR_GAS_VARIANTS[entity.Variant] == true
+        --[[if isCreep then
             if cfg.EnableHazardDetection and IsHazardousEntity(entity) then
                 result[#result + 1] = entry
-            end
-        elseif IsDangerousEntity(entity, dogmaPhase2) then
+            end]]--
+        if IsDangerousEntity(entity, dogmaPhase2) then
             result[#result + 1] = entry
         elseif IsAttackEffectEntity(entity) then
             result[#result + 1] = entry
@@ -1931,12 +1931,12 @@ local function RenderEnemyHurtboxes()
                     local entity = entry.entity
                     local key = GetEntityKey(entity)
                     local skip = false
-                    if entity.Type == EntityType.ENTITY_LASER then
+                    --[[if entity.Type == EntityType.ENTITY_LASER then
                         -- Laser/brimstone indicators are by far the most expensive (dozens
                         -- of dots per beam), so they get their own toggle. Rendering only:
                         -- lasers stay in dangerCache, grazing and activation are unchanged.
                         skip = not cfg.EnableLaserHurtbox
-                    end
+                    end]]--
                     if not skip and cfg.HideInvisibleHurtboxes and entity:ToNPC() ~= nil then
                         -- Enemies that are invisible right now (Nulls fading in/out) must
                         -- not leak their position through a hurtbox. NPCs only: lasers,
@@ -2358,15 +2358,17 @@ end]]--
 -- CALLBACKS
 -- ============================================
 function mod.OnGameStart(_, continued)
+
+    if not PlayerManager.AnyoneHasCollectible(CollectibleType.COLLECTIBLE_SPIDER_MOD, true) then return end
     --LoadConfig()
     isGameStarted = true
-    if not continued then
-        grazeCounter = 0
-    end
+    --if not continued then
+    --    grazeCounter = 0
+    --end
     playerOpacities = {}
     hurtboxOpacities = {}
     hurtboxPositions = {}
-    grazeCooldowns = {}
+    --grazeCooldowns = {}
     dangerCache = {}
     hazardGridCache = {}
     dangerCacheFrame = -999
@@ -2376,7 +2378,7 @@ function mod.OnGameStart(_, continued)
     waveMotionCache = {}
     hitboxAngle = 0
     grazeAngle = 0
-    grazeFlash = {}
+    --grazeFlash = {}
     --SetupMCM()
 
     mod:AddCallback(ModCallbacks.MC_POST_UPDATE, mod.OnUpdate)
@@ -2387,26 +2389,28 @@ function mod.OnGameStart(_, continued)
 end
 
 mod:AddCallback(ModCallbacks.MC_POST_ADD_COLLECTIBLE, mod.OnGameStart, CollectibleType.COLLECTIBLE_SPIDER_MOD)
+mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, mod.OnGameStart)
 
 function mod.OnGameExit(_)
     --SaveConfig()
     isGameStarted = false
     cachedHitboxSprite = nil
-    cachedGrazeSprite = nil
+    --cachedGrazeSprite = nil
     cachedHurtboxSprite = nil
     cachedHitboxSkins = {}
-    cachedGrazeSkins = {}
+    --cachedGrazeSkins = {}
 end
 
 
 function mod.OnItemRemoval(_)
+    if PlayerManager.AnyoneHasCollectible(CollectibleType.COLLECTIBLE_SPIDER_MOD, true) then return end
     --SaveConfig()
     isGameStarted = false
     cachedHitboxSprite = nil
-    cachedGrazeSprite = nil
+    --cachedGrazeSprite = nil
     cachedHurtboxSprite = nil
     cachedHitboxSkins = {}
-    cachedGrazeSkins = {}
+    --cachedGrazeSkins = {}
     mod:RemoveCallback(ModCallbacks.MC_POST_UPDATE, mod.OnUpdate)
     mod:RemoveCallback(ModCallbacks.MC_POST_RENDER, mod.OnRender)
     mod:RemoveCallback(ModCallbacks.MC_POST_NEW_ROOM, mod.OnNewRoom)
