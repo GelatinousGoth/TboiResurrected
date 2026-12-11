@@ -24,6 +24,7 @@ function mod:CheckForTyping()
 end
 
 function mod:onNewRoom()
+    mod.LetterStatus = 1
     local level = Game():GetLevel()
     if level:GetStage() ~= LevelStage.STAGE1_1 then return end
     if level:GetStartingRoomIndex() == level:GetCurrentRoomIndex() then
