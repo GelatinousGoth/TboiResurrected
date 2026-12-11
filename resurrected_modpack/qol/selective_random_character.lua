@@ -6,6 +6,34 @@ local json = require("json")
 
 -- this code is messy don't mind me
 
+SkipRender = false
+
+local function getSelectedPlayerType()
+	local playerType = CharacterMenu.GetSelectedCharacterPlayerType()
+    if Epiphany then
+        local MENU = Epiphany.MENU        
+        if MENU and MENU:GetCurrentMenu() == MENU.ID.TARNISHED then
+            if playerType then
+                if Epiphany.table_tainted_to_tarnished[playerType] then
+                    return Epiphany.table_tainted_to_tarnished[playerType]
+                elseif playerType >= PlayerType.NUM_PLAYER_TYPES then
+                    local door_id = MENU:TryGetLegacyDoorID(playerType)
+                    if door_id and Epiphany.table_aside_type_id[door_id] then
+                        return Epiphany.table_aside_type_id[door_id]
+                    else
+                        if not Epiphany:IsTarnishedAndUnlocked(playerType) then
+                            return -1
+                        end
+                    end
+                elseif playerType < PlayerType.NUM_PLAYER_TYPES then
+                    return -1
+                end
+            end
+        end
+    end
+	return playerType
+end
+
 local function copyColor(color)
     local colorize = color:GetColorize()
 
@@ -14,18 +42,12 @@ local function copyColor(color)
                             colorize.R, colorize.G, colorize.B, colorize.A)
 
     return newColor
-
 end
 
 local STEP = 0.05
 
 local savedAlphas = {}
 
----@param playerType PlayerType
----@param sprite Sprite
----@param pos Vector
----@param scale number
----@param color Color
 mod:AddCallback(ModCallbacks.MC_PRE_RENDER_CHARACTER_SELECT_PORTRAIT, function(_, playerType, sprite, pos, scale, color)
     local pType = tostring(playerType)
     local selectedAndQmark = CharacterMenu.GetSelectedCharacterPlayerType() == nil and SelectedChars[pType]
@@ -58,11 +80,99 @@ mod:AddCallback(ModCallbacks.MC_PRE_RENDER_CHARACTER_SELECT_PORTRAIT, function(_
     sprite.Color = color 
 end)
 
-if mod:HasData() then
-    SelectedChars = json.decode(mod:LoadData())
-else
-    SelectedChars = {}
+mod:AddCallback(ModCallbacks.MC_POST_RENDER_CHARACTER_SELECT_PORTRAIT, function(_, playerType, sprite, pos, scale, color)
+    local pType = tostring(playerType)
+    local selectedAndQmark = CharacterMenu.GetSelectedCharacterPlayerType() == nil and SelectedChars[pType]
+    if not Epiphany then return end
+    if not (savedAlphas[pType] or selectedAndQmark) then return end
+    if Epiphany.MENU and Epiphany.MENU:GetCurrentMenu() == Epiphany.MENU.ID.TARNISHED then
+        local sprite = Epiphany.MENU.portrait_sprite[playerType]
+        local color = copyColor(sprite.Color)
+
+        local offset = Vector(1, 0) * scale
+
+        local outlineOpacity = 0
+
+        if savedAlphas[pType] then
+            outlineOpacity = savedAlphas[pType] - STEP
+
+            if outlineOpacity < STEP then
+                savedAlphas[pType] = nil
+            else
+                savedAlphas[pType] = outlineOpacity
+            end
+        elseif selectedAndQmark then outlineOpacity = 1
+        end
+
+        sprite.Color = Color(0, 0, 0, outlineOpacity, .75)
+
+        for i = 0, 3 do
+            sprite:Render(pos + offset:Rotated(i * 90))
+        end
+
+        sprite.Color = color
+
+        sprite:Render(pos)
+    end
+    
+end)
+
+local function refreshSelectedChars()
+    if mod:HasData() then
+        SelectedChars = json.decode(mod:LoadData())
+        local charsToAdd = {}
+        for i,j in pairs(SelectedChars) do
+            local id = i
+            local exists = j[1]
+            local name = j[2]
+        
+            if not name then
+                SelectedChars[i] = nil
+            else
+                local config = EntityConfig.GetPlayer(id)
+                if (not config) or (name ~= config:GetName()) or (exists == false) then
+                    local configCheckID = 0
+                    local newConfig = EntityConfig.GetPlayer(configCheckID)
+                    while newConfig ~= nil do
+                        if newConfig:GetName() == name then
+                            table.insert(charsToAdd, {tostring(configCheckID), SelectedChars[i], id})
+                            goto replacementFound
+                        end
+        
+                        configCheckID = configCheckID + 1
+                        newConfig = EntityConfig.GetPlayer(configCheckID)
+                    end
+    
+                    SelectedChars[i][1] = false
+                end
+                ::replacementFound::
+            end
+        end
+        for _,i in ipairs(charsToAdd) do
+            local prevID = i[3]
+            if SelectedChars[prevID] then
+                SelectedChars[prevID] = nil
+            end
+        end
+        for _,i in ipairs(charsToAdd) do
+            local id = i[1]
+            local data = i[2]
+            SelectedChars[id] = data
+            SelectedChars[id][1] = true
+        end
+    else
+        SelectedChars = {}
+    end
 end
+
+mod:AddCallback(ModCallbacks.MC_POST_SAVESLOT_LOAD, function(_, saveSlot, isSaveSlotSelected, rawSlot)
+    if mod:HasData() then
+        refreshSelectedChars()
+        mod:SaveData(json.encode(SelectedChars))
+    else
+        SelectedChars = {}
+    end
+end)
 
 CharSprites = {}
 
@@ -124,19 +234,23 @@ local function loadSpriteForChar(playerType)
     end
     local sprite = Sprite()
     local playerCfg = EntityConfig.GetPlayer(playerType)
-    local portraitSpriteModded = playerCfg:GetModdedMenuPortraitSprite()
-    if portraitSpriteModded then
-        sprite:Load(portraitSpriteModded:GetFilename(), true)
-        sprite:Play(playerCfg:GetName(), true)
-    else
-        if playerCfg:IsTainted() then
-            sprite:Load("gfx/ui/main menu/characterportraitsalt.anm2", true)
+    if playerCfg then
+        local portraitSpriteModded = playerCfg:GetModdedMenuPortraitSprite()
+        if portraitSpriteModded then
+            sprite:Load(portraitSpriteModded:GetFilename(), true)
+            sprite:Play(playerCfg:GetName(), true)
         else
-            sprite:Load("gfx/ui/main menu/characterportraits.anm2", true)
+            if playerCfg:IsTainted() then
+                sprite:Load("gfx/ui/main menu/characterportraitsalt.anm2", true)
+            else
+                sprite:Load("gfx/ui/main menu/characterportraits.anm2", true)
+            end
+            sprite:Play(portraitAnims[playerType] or "01_Isaac", true)
         end
-        sprite:Play(portraitAnims[playerType] or "01_Isaac", true)
+        CharSprites[playerType] = sprite
+    else
+        return false
     end
-    CharSprites[playerType] = sprite
 end
 
 local bgPaper = Sprite("gfx/ui/random_char_ui.anm2", true)
@@ -161,7 +275,6 @@ local sfx = SFXManager()
 local wasOnCharMenu = false
 mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function(_)
 
-    local shouldPaperShow = CharacterMenu.GetSelectedCharacterID() == 0
     local isOnCharMenu = MenuManager.GetActiveMenu() == MainMenuType.CHARACTER
     if isOnCharMenu then
         if Input.IsButtonTriggered(Keyboard.KEY_G, 0) or Input.IsButtonTriggered(RSTICK_PRESS, 1) then
@@ -174,29 +287,41 @@ mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function(_)
             mod:SaveData(json.encode(SelectedChars))
         end
         
-        local playerTypeNum = CharacterMenu.GetSelectedCharacterPlayerType()
+        local playerTypeNum = getSelectedPlayerType()
         if playerTypeNum and (Input.IsActionTriggered(ButtonAction.ACTION_DROP, 0) or Input.IsActionTriggered(ButtonAction.ACTION_DROP, 1)) then
             local playerType = tostring(playerTypeNum) -- to string to force encoding as dict
-            if playerType then
+            if CharacterMenu.GetIsCharacterUnlocked() and playerType and playerType ~= -1 and playerType ~= "-1" then
                 if SelectedChars[playerType] then
+                    savedAlphas[playerType] = 1
                     SelectedChars[playerType] = nil
                     CharSprites[playerType] = nil
                     sfx:Play(SoundEffect.SOUND_CHARACTER_SELECT_LEFT, nil, nil, nil, .85)
                 else
-                    savedAlphas[playerType] = 1
-                    SelectedChars[playerType] = true
-                    loadSpriteForChar(playerTypeNum)
-                    sfx:Play(SoundEffect.SOUND_CHARACTER_SELECT_RIGHT, nil, nil, nil, .85)
+                    local config = EntityConfig.GetPlayer(playerTypeNum)
+                    if config then
+                        savedAlphas[playerType] = 1
+                        SelectedChars[playerType] = {true, config:GetName()}
+                        loadSpriteForChar(playerTypeNum)
+                        sfx:Play(SoundEffect.SOUND_CHARACTER_SELECT_RIGHT, nil, nil, nil, .85)
+                    end
                 end
     
                 mod:SaveData(json.encode(SelectedChars))
+            else
+                sfx:Play(SoundEffect.SOUND_BOSS2INTRO_ERRORBUZZ)
             end
         end
     end
     
     local sprites = {}
+    if not RefreshDone then
+        RefreshDone = true
+        refreshSelectedChars()
+    end
     for playerType,data in pairs(SelectedChars) do
-        table.insert(sprites, {0, 0, playerType})
+        if data[1] == true then
+            table.insert(sprites, {0, 0, playerType})
+        end
     end
     table.sort(sprites, function(var1,var2)
         var1 = tonumber(var1)
@@ -239,6 +364,7 @@ mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function(_)
     
     local isFinished = bgPaper:IsFinished() or anim == ""
 
+    local shouldPaperShow = CharacterMenu.GetSelectedCharacterID() == 0 and #sprites > 0
 
     if isFinished then
         if not TeamMenuSecret then
@@ -277,7 +403,7 @@ mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function(_)
         end
     end
 
-    ctrlWidget:Render(circleCenterPos + Vector(385, -71))
+    ctrlWidget:Render(circleCenterPos + Vector(-30, -67))
 
     bgPaper:Render(circleCenterPos + Vector(46, 20))
 
@@ -295,7 +421,7 @@ mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function(_)
         local playerType = data[3]
         local playerTypeNum = tonumber(playerType)
         
-        if playerType and not isSpriteLoadedForChar(playerTypeNum) then
+        if playerType and (SelectedChars[playerType] and SelectedChars[playerType][1] == true) and not isSpriteLoadedForChar(playerTypeNum) then
             loadSpriteForChar(playerTypeNum)
         end
 
@@ -398,10 +524,12 @@ mod:AddCallback(ModCallbacks.MC_POST_PLAYER_INIT, function(_, player)
         end
         if TeamMenuSecret then
             SkipInit = true
-            for playerType, _ in pairs(SelectedChars) do
-                local playerTypeNum = tonumber(playerType)
-                if playerTypeNum and player:GetPlayerType() ~= playerTypeNum then
-                    player:InitTwin(playerTypeNum)
+            for playerType, data in pairs(SelectedChars) do
+                if data[1] == true then
+                    local playerTypeNum = tonumber(playerType)
+                    if playerTypeNum and player:GetPlayerType() ~= playerTypeNum then
+                        player:InitTwin(playerTypeNum)
+                    end
                 end
             end
             SkipInit = nil
