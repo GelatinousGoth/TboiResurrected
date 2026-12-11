@@ -123,6 +123,7 @@ local function refreshSelectedChars()
         local charsToAdd = {}
         for i,j in pairs(SelectedChars) do
             local id = i
+            if type(j) ~= "table" then j = {} end
             local exists = j[1]
             local name = j[2]
         
