@@ -12,7 +12,7 @@ local CIRCLE_DASHED_THRESHOLD = 3.0
 
 local DEFAULTS = {
     ActivationMode = 0,
-    DetectionRange = 90,
+    DetectionRange = 70,
     ActivationRange = 60,
     ToggleMode = true,
     ToggleKey = Keyboard.KEY_TAB,
@@ -40,7 +40,7 @@ local DEFAULTS = {
     HitboxColorR = 100,
     HitboxColorG = 100,
     HitboxColorB = 100,
-    HitboxColorA = 55,
+    HitboxColorA = 75,
     HitboxScale = 100,
     GrazeZoneScale = 60,
     ShowGrazeZone = true,
@@ -1288,7 +1288,7 @@ local function GetHurtboxColors(hue)
         r = cfg.HurtboxColorR --/ 100
         g = cfg.HurtboxColorG --/ 100
         b = cfg.HurtboxColorB --/ 100
-        a = 55
+        a = 80
     --end
     --[[if cfg.HurtboxSolid then
         r = math.min(1, r * SOLID_COLOR_BOOST)
