@@ -1,7 +1,5 @@
 local TR_Manager = require("resurrected_modpack.manager")
 local mod = TR_Manager:RegisterMod("Items Drop On Death", 1)
-local TR_Manager = require("resurrected_modpack.manager")
-local mod = TR_Manager:RegisterMod("Items Drop On Death", 1)
 local game = Game()
 local floatingItemsByPlayer = {}
 local shouldRender = false
@@ -24,6 +22,28 @@ local ITEM_ANIMATION_UPDATE_INTERVAL = 2
 
 local willReviveNext = {}
 
+local innateItems = {
+    [PlayerType.PLAYER_CAIN] = {CollectibleType.COLLECTIBLE_LUCKY_FOOT},
+    [PlayerType.PLAYER_EVE] = {CollectibleType.COLLECTIBLE_DEAD_BIRD, CollectibleType.COLLECTIBLE_WHORE_OF_BABYLON},
+    [PlayerType.PLAYER_SAMSON] = {CollectibleType.COLLECTIBLE_BLOODY_LUST},
+    [PlayerType.PLAYER_THELOST] = {CollectibleType.COLLECTIBLE_HOLY_MANTLE},
+    [PlayerType.PLAYER_LILITH] = {CollectibleType.COLLECTIBLE_INCUBUS, CollectibleType.COLLECTIBLE_CAMBION_CONCEPTION},
+    [PlayerType.PLAYER_SAMSON_B] = {CollectibleType.COLLECTIBLE_BERSERK},
+    [PlayerType.PLAYER_AZAZEL_B] = {CollectibleType.COLLECTIBLE_HEMOPTYSIS},
+    [PlayerType.PLAYER_AZAZEL_B] = {CollectibleType.COLLECTIBLE_GELLO}
+}
+local lookupItems = {}
+
+function mod:buildLookupTable()
+    for player, items in pairs(innateItems) do
+        if not lookupItems[player] then lookupItems[player] = {} end
+        for _, v in ipairs(items) do
+            lookupItems[player][v] = true
+        end
+    end
+end
+mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, mod.buildLookupTable)
+
 function mod:TrueDeath(player, willRevive)
     local alivePlayers = 0
     for i = 0, Game():GetNumPlayers() - 1 do
@@ -45,7 +65,13 @@ local function getPlayerCollectibles(player)
         local config = itemConfig:GetCollectible(id)
         if config and config.ID and player:HasCollectible(config.ID) then
         if config.Type == ItemType.ITEM_FAMILIAR then goto continue end
-            table.insert(items, config.ID)
+        local ptype = player:GetPlayerType()
+        if innateItems[ptype] and lookupItems[ptype][config.ID] then
+            for _, item in ipairs(innateItems[ptype]) do
+                if player:GetCollectibleNum(item) <= 1 then goto continue end
+            end
+        end
+        table.insert(items, config.ID)
         ::continue::
         end
     end
