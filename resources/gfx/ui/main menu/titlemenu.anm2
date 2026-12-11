@@ -1,57 +1,512 @@
 <AnimatedActor>
-	<Info CreatedBy="trtv" CreatedOn="16/06/2021 20:50:36" Version="4" Fps="30"/>
-	<Content>
-		<Spritesheets>
-			<Spritesheet Path="TitleMenu.png" Id="0"/>
-			<Spritesheet Path="logo.png" Id="1"/>
-		</Spritesheets>
-		<Layers>
-			<Layer Name="Background" Id="0" SpritesheetId="0"/>
-			<Layer Name="Drawing" Id="1" SpritesheetId="0"/>
-			<Layer Name="Logo" Id="2" SpritesheetId="1"/>
-			<Layer Name="LogoShadow" Id="3" SpritesheetId="1"/>
-			<Layer Name="" Id="4" SpritesheetId="0"/>
-		</Layers>
-		<Nulls/>
-		<Events/>
-	</Content>
-	<Animations DefaultAnimation="Idle">
-		<Animation Name="Idle" FrameNum="40" Loop="true">
-			<RootAnimation>
-				<Frame XPosition="0" YPosition="0" XScale="100" YScale="100" Delay="40" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
-			</RootAnimation>
-			<LayerAnimations>
-				<LayerAnimation LayerId="0" Visible="true">
-					<Frame XPosition="0" YPosition="0" XPivot="0" YPivot="0" XCrop="0" YCrop="0" Width="480" Height="272" XScale="100" YScale="100" Delay="1" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
-				</LayerAnimation>
-				<LayerAnimation LayerId="4" Visible="true">
-					<Frame XPosition="182" YPosition="100" XPivot="16" YPivot="16" XCrop="271" YCrop="307" Width="151" Height="189" XScale="100" YScale="100" Delay="40" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
-				</LayerAnimation>
-				<LayerAnimation LayerId="1" Visible="true">
-					<Frame XPosition="239" YPosition="175" XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XScale="100" YScale="100" Delay="5" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
-					<Frame XPosition="239" YPosition="174" XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XScale="100" YScale="100" Delay="5" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
-					<Frame XPosition="239" YPosition="173" XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XScale="100" YScale="100" Delay="5" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
-					<Frame XPosition="239" YPosition="173" XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XScale="100" YScale="100" Delay="5" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
-					<Frame XPosition="239" YPosition="174" XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XScale="100" YScale="100" Delay="5" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
-					<Frame XPosition="239" YPosition="175" XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XScale="100" YScale="100" Delay="5" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
-					<Frame XPosition="239" YPosition="176" XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XScale="100" YScale="100" Delay="5" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
-					<Frame XPosition="239" YPosition="176" XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XScale="100" YScale="100" Delay="5" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="false"/>
-				</LayerAnimation>
-				<LayerAnimation LayerId="3" Visible="true">
-					<Frame XPosition="230" YPosition="0" XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XScale="100" YScale="100" Delay="40" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="true"/>
-				</LayerAnimation>
-				<LayerAnimation LayerId="2" Visible="true">
-					<Frame XPosition="230" YPosition="0" XPivot="230" YPivot="4" XCrop="0" YCrop="0" Width="480" Height="160" XScale="100" YScale="100" Delay="7" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="true"/>
-					<Frame XPosition="230" YPosition="0" XPivot="230" YPivot="4" XCrop="0" YCrop="0" Width="480" Height="160" XScale="100" YScale="100" Delay="6" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="true"/>
-					<Frame XPosition="230" YPosition="1" XPivot="230" YPivot="4" XCrop="0" YCrop="0" Width="480" Height="160" XScale="100" YScale="100" Delay="7" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="true"/>
-					<Frame XPosition="230" YPosition="2" XPivot="230" YPivot="4" XCrop="0" YCrop="0" Width="480" Height="160" XScale="100" YScale="100" Delay="7" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="true"/>
-					<Frame XPosition="230" YPosition="1" XPivot="230" YPivot="4" XCrop="0" YCrop="0" Width="480" Height="160" XScale="100" YScale="100" Delay="6" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="true"/>
-					<Frame XPosition="230" YPosition="0" XPivot="230" YPivot="4" XCrop="0" YCrop="0" Width="480" Height="160" XScale="100" YScale="100" Delay="6" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="true"/>
-					<Frame XPosition="230" YPosition="0" XPivot="230" YPivot="4" XCrop="0" YCrop="0" Width="480" Height="160" XScale="100" YScale="100" Delay="1" Visible="true" RedTint="255" GreenTint="255" BlueTint="255" AlphaTint="255" RedOffset="0" GreenOffset="0" BlueOffset="0" Rotation="0" Interpolated="true"/>
-				</LayerAnimation>
-			</LayerAnimations>
-			<NullAnimations/>
-			<Triggers/>
-		</Animation>
-	</Animations>
+    <Info CreatedBy="trtv" CreatedOn="16/06/2021 20:50:36" Fps="30" Version="4"/>
+    <Content>
+        <Spritesheets>
+            <Spritesheet Id="0" Path="TitleMenu.png"/>
+            <Spritesheet Id="1" Path="logo.png"/>
+        </Spritesheets>
+        <Layers>
+            <Layer Id="0" Name="Background" SpritesheetId="0"/>
+            <Layer Id="1" Name="Drawing" SpritesheetId="0"/>
+            <Layer Id="2" Name="Logo" SpritesheetId="1"/>
+            <Layer Id="3" Name="LogoShadow" SpritesheetId="1"/>
+            <Layer Id="4" Name="" SpritesheetId="0"/>
+        </Layers>
+        <Nulls/>
+        <Events/>
+    </Content>
+    <Animations DefaultAnimation="Idle">
+        <Animation Name="Idle" FrameNum="160" Loop="true">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="40" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="0" YPivot="0" XCrop="0" YCrop="0" Width="480" Height="272" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+                <LayerAnimation LayerId="4" Visible="true">
+                    <Frame XPivot="16" YPivot="16" XCrop="271" YCrop="307" Width="151" Height="189" XPosition="182" YPosition="100" Delay="40" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="16" XCrop="271" YCrop="307" Width="151" Height="189" XPosition="182" YPosition="100" Delay="40" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="16" XCrop="271" YCrop="307" Width="151" Height="189" XPosition="182" YPosition="100" Delay="40" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="16" XCrop="271" YCrop="307" Width="151" Height="189" XPosition="182" YPosition="100" Delay="40" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+                <LayerAnimation LayerId="1" Visible="true">
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+                <LayerAnimation LayerId="3" Visible="true">
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+                <LayerAnimation LayerId="2" Visible="true">
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-1" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.97500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.95000005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.92499995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.89999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.875" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.85000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.82500005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00233" YPosition="76.166649" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.79999995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.0045" YPosition="76.333305" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.77499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00655" YPosition="76.499954" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.75" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00844" YPosition="76.666611" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.72500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01018" YPosition="76.833275" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.70000005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01178" YPosition="76.999931" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.67499995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01297" YPosition="77.142784" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.64999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01402" YPosition="77.285637" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.625" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01495" YPosition="77.42849" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.60000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01578" YPosition="77.57135" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.57500005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01645" YPosition="77.714203" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.54999995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01701" YPosition="77.857063" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.52499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01746" YPosition="77.999924" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.5" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.0154" YPosition="77.857079" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.47500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01346" YPosition="77.714233" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.45000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01166" YPosition="77.571388" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.42499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00998" YPosition="77.428535" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.39999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00841" YPosition="77.28569" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.375" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00699" YPosition="77.142838" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.35000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00568" YPosition="76.999985" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.32500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00436" YPosition="76.833321" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.29999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.0032" YPosition="76.666656" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.27499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00218" YPosition="76.499992" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.25" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00131" YPosition="76.333328" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.22500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00058" YPosition="76.166664" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.20000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.17499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.14999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.125" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.10000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.075000018" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.049999982" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.024999976" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.024999976" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.049999952" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.075000048" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.10000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.125" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.14999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.17499995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99942" YPosition="76.166664" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.20000005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99869" YPosition="76.333328" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.22500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99782" YPosition="76.499992" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.25" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.9968" YPosition="76.666656" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.27499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99564" YPosition="76.833321" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.29999995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99432" YPosition="76.999985" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.32500005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99301" YPosition="77.142838" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.35000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99159" YPosition="77.28569" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.375" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99002" YPosition="77.428535" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.39999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98834" YPosition="77.571388" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.42499995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98654" YPosition="77.714233" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.45000005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.9846" YPosition="77.857079" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.47500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98254" YPosition="77.999924" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.5" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98299" YPosition="77.857063" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.52499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98355" YPosition="77.714203" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.54999995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98422" YPosition="77.57135" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.57500005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98505" YPosition="77.42849" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.60000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98598" YPosition="77.285637" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.625" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98703" YPosition="77.142784" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.64999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98822" YPosition="76.999931" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.67499995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98982" YPosition="76.833275" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.70000005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99156" YPosition="76.666611" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.72500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99345" YPosition="76.499954" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.75" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.9955" YPosition="76.333305" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.77499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99767" YPosition="76.166649" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.79999995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.82500005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.85000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.875" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.89999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.92499995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.95000005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.97500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="1" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.97500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.95000005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.92499995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.89999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.875" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.85000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.82500005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99767" YPosition="76.166649" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.79999995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.9955" YPosition="76.333305" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.77499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99345" YPosition="76.499954" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.75" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99156" YPosition="76.666611" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.72500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98982" YPosition="76.833275" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.70000005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98822" YPosition="76.999931" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.67499995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98703" YPosition="77.142784" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.64999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98598" YPosition="77.285637" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.625" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98505" YPosition="77.42849" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.60000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98422" YPosition="77.57135" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.57500005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98355" YPosition="77.714203" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.54999995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98299" YPosition="77.857063" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.52499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98254" YPosition="77.999924" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.5" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.9846" YPosition="77.857079" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.47500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98654" YPosition="77.714233" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.45000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.98834" YPosition="77.571388" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.42499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99002" YPosition="77.428535" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.39999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99159" YPosition="77.28569" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.375" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99301" YPosition="77.142838" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.35000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99432" YPosition="76.999985" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.32500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99564" YPosition="76.833321" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.29999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.9968" YPosition="76.666656" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.27499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99782" YPosition="76.499992" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.25" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99869" YPosition="76.333328" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.22500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="239.99942" YPosition="76.166664" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.20000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.17499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.14999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.125" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.10000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.075000018" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.049999982" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0.024999976" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.024999976" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.049999952" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.075000048" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.10000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.125" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.14999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.17499995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00058" YPosition="76.166664" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.20000005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00131" YPosition="76.333328" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.22500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00218" YPosition="76.499992" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.25" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.0032" YPosition="76.666656" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.27499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00436" YPosition="76.833321" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.29999995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00568" YPosition="76.999985" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.32500005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00699" YPosition="77.142838" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.35000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00841" YPosition="77.28569" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.375" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00998" YPosition="77.428535" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.39999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01166" YPosition="77.571388" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.42499995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01346" YPosition="77.714233" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.45000005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.0154" YPosition="77.857079" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.47500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01746" YPosition="77.999924" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.5" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01701" YPosition="77.857063" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.52499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01645" YPosition="77.714203" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.54999995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01578" YPosition="77.57135" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.57500005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01495" YPosition="77.42849" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.60000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01402" YPosition="77.285637" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.625" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01297" YPosition="77.142784" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.64999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01178" YPosition="76.999931" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.67499995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.01018" YPosition="76.833275" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.70000005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00844" YPosition="76.666611" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.72500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00655" YPosition="76.499954" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.75" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.0045" YPosition="76.333305" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.77499998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240.00233" YPosition="76.166649" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.79999995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.82500005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.85000002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.875" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.89999998" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.92499995" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.95000005" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-0.97500002" Interpolated="false"/>
+                    <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="-1" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+    </Animations>
+    <SourceDocument>
+        <Info CreatedBy="trtv" CreatedOn="16/06/2021 20:50:36" Fps="30" Version="4"/>
+        <Content>
+            <Spritesheets>
+                <Spritesheet Id="0" Path="TitleMenu.png"/>
+                <Spritesheet Id="1" Path="logo.png"/>
+            </Spritesheets>
+            <Layers>
+                <Layer Id="0" Name="Background" SpritesheetId="0"/>
+                <Layer Id="1" Name="Drawing" SpritesheetId="0"/>
+                <Layer Id="2" Name="Logo" SpritesheetId="1"/>
+                <Layer Id="3" Name="LogoShadow" SpritesheetId="1"/>
+                <Layer Id="4" Name="" SpritesheetId="0"/>
+            </Layers>
+            <Nulls/>
+            <Events/>
+        </Content>
+        <Animations DefaultAnimation="Idle">
+            <Animation Name="Idle" FrameNum="160" Loop="true">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="40" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="0" YPivot="0" XCrop="0" YCrop="0" Width="480" Height="272" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                    <LayerAnimation LayerId="4" Visible="true">
+                        <Frame XPivot="16" YPivot="16" XCrop="271" YCrop="307" Width="151" Height="189" XPosition="182" YPosition="100" Delay="40" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="16" YPivot="16" XCrop="271" YCrop="307" Width="151" Height="189" XPosition="182" YPosition="100" Delay="40" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="16" YPivot="16" XCrop="271" YCrop="307" Width="151" Height="189" XPosition="182" YPosition="100" Delay="40" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="16" YPivot="16" XCrop="271" YCrop="307" Width="151" Height="189" XPosition="182" YPosition="100" Delay="40" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                    <LayerAnimation LayerId="1" Visible="true">
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="173" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="174" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="175" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="88" YPivot="101" XCrop="47" YCrop="306" Width="188" Height="206" XPosition="239" YPosition="176" Delay="5" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                    <LayerAnimation LayerId="3" Visible="true">
+                        <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="40" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="40" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="40" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        <Frame XPivot="230" YPivot="6" XCrop="0" YCrop="160" Width="480" Height="160" XPosition="230" YPosition="0" Delay="40" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                    </LayerAnimation>
+                    <Group Name="New Group" IsExpanded="true" Visible="true">
+                        <RootAnimation>
+                            <Frame XPosition="240" YPosition="76" Delay="80" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="-1" Interpolated="true"/>
+                            <Frame XPosition="240" YPosition="76" Delay="80" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="1" Interpolated="true"/>
+                            <Frame XPosition="240" YPosition="76" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="-1" Interpolated="true"/>
+                        </RootAnimation>
+                        <LayerAnimation LayerId="2" Visible="true">
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="7" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="6" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="1" Delay="7" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="2" Delay="7" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="1" Delay="6" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="6" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="7" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="6" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="1" Delay="7" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="2" Delay="7" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="1" Delay="6" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="6" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="7" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="6" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="1" Delay="7" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="2" Delay="7" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="1" Delay="6" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="6" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="7" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="6" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="1" Delay="7" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="2" Delay="7" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="1" Delay="6" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="6" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                            <Frame XPivot="240" YPivot="80" XCrop="0" YCrop="0" Width="480" Height="160" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="true"/>
+                        </LayerAnimation>
+                    </Group>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+        </Animations>
+    </SourceDocument>
 </AnimatedActor>
