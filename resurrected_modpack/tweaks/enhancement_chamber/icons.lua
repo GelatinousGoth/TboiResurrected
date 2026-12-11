@@ -112,33 +112,36 @@ end
 local altarIcon
 local roomIcon
 
--- Minimap Check
-if MinimapAPI then
+function mod:MinimapLoad()
+    -- Minimap Check
+    if MinimapAPI then
 
-    roomIcon = Sprite()
-    roomIcon:Load("gfx/ui/room_icons.anm2", true)
+        roomIcon = Sprite()
+        roomIcon:Load("gfx/ui/room_icons.anm2", true)
 
-    MinimapAPI:AddIcon("sacrifice_closed_icon", roomIcon, "IconSacrificeClosed", 0)
-    MinimapAPI:AddIcon("double_trouble_icon", roomIcon, "IconDoubleTrouble", 0)
-    MinimapAPI:AddIcon("grave_icon", roomIcon, "IconGrave", 0)
-    MinimapAPI:AddIcon("dice_triggered_icon", roomIcon, "IconDiceTriggered", 0)
-    MinimapAPI:AddIcon("golden_shop_icon", roomIcon, "IconGoldenShop", 0)
-    MinimapAPI:AddIcon("junk_shop_icon", roomIcon, "IconJunkShop", 0)
+        MinimapAPI:AddIcon("sacrifice_closed_icon", roomIcon, "IconSacrificeClosed", 0)
+        MinimapAPI:AddIcon("double_trouble_icon", roomIcon, "IconDoubleTrouble", 0)
+        MinimapAPI:AddIcon("grave_icon", roomIcon, "IconGrave", 0)
+        MinimapAPI:AddIcon("dice_triggered_icon", roomIcon, "IconDiceTriggered", 0)
+        MinimapAPI:AddIcon("golden_shop_icon", roomIcon, "IconGoldenShop", 0)
+        MinimapAPI:AddIcon("junk_shop_icon", roomIcon, "IconJunkShop", 0)
 
-    function mod:IconStart()
-        self:RoomIconUpdate()
+        function mod:IconStart()
+            self:RoomIconUpdate()
+        end
+        mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, mod.IconStart)
+
+        function mod:IconRoom()
+            local level = game:GetLevel()
+            local room = level:GetCurrentRoom()
+            if room:IsFirstVisit() then self:RoomIconUpdate() end
+        end
+        mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, mod.IconRoom)
+
+        function mod:IconLevel()
+            self:RoomIconUpdate()
+        end
+        mod:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, mod.IconLevel)
     end
-    mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, mod.IconStart)
-
-    function mod:IconRoom()
-        local level = game:GetLevel()
-        local room = level:GetCurrentRoom()
-        if room:IsFirstVisit() then self:RoomIconUpdate() end
-    end
-    mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, mod.IconRoom)
-
-    function mod:IconLevel()
-        self:RoomIconUpdate()
-    end
-    mod:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, mod.IconLevel)
 end
+mod:AddCallback(ModCallbacks.MC_POST_MODS_LOADED, mod.MinimapLoad)
