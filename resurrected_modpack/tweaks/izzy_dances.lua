@@ -2,7 +2,7 @@ local TR_Manager = require("resurrected_modpack.manager")
 local mod = TR_Manager:RegisterMod("Izzy Dances", 1)
 local izVar = Isaac.GetEntityVariantByName("izzyisakoi")
 local string = {[1] = Keyboard.KEY_I, [2] = Keyboard.KEY_Z, [3] = Keyboard.KEY_Z, [4] = Keyboard.KEY_Y}
-local TIME_ON_SCREEN = 2 --seconds
+local TIME_ON_SCREEN = 3.5 --seconds
 mod.LetterStatus = 1
 
 local function spawnIz()
@@ -43,6 +43,7 @@ function mod:onNpcUpdate(npc)
     end
 
     if npc.FrameCount > 30*TIME_ON_SCREEN then
+        Isaac.Spawn(EntityType.ENTITY_EFFECT, EffectVariant.POOF01, 0, npc.Position, Vector.Zero, nil)
         npc:Remove()
         mod:RemoveCallback(ModCallbacks.MC_NPC_UPDATE, mod.onNpcUpdate)
     end
