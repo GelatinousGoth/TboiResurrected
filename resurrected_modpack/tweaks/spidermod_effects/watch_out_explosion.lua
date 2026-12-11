@@ -15,6 +15,7 @@ function mod:WarnUpdate(warn)
     local bombRef = warn:GetData().WOE.Ref
     local bomb = bombRef.Entity:ToBomb()
     if bomb:IsDead() then warn:Remove() warn.State = 1 end
+    if bomb:GetSprite():GetAnimation() == "Defuse" then warn:Remove() warn.State = 1 end -- for FF's copper bombs
     warn.Position = bomb.Position
 end
 
