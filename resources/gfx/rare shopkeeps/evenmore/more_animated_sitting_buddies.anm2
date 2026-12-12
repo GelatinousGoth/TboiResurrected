@@ -1,0 +1,196 @@
+<AnimatedActor>
+    <Info CreatedBy="robot" CreatedOn="10/29/2022 10:00:10 PM" Fps="30" Version="124"/>
+    <Content>
+        <Spritesheets>
+            <Spritesheet Id="0" Path="even_more_buddies.png"/>
+        </Spritesheets>
+        <Layers>
+            <Layer Id="0" Name="" SpritesheetId="0"/>
+            <Layer Id="1" Name="worm" SpritesheetId="0"/>
+        </Layers>
+        <Nulls/>
+        <Events/>
+    </Content>
+    <Animations DefaultAnimation="Uncommon 1">
+        <Animation Name="Uncommon 1" FrameNum="2" Loop="true">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="32" YPivot="45" XCrop="0" YCrop="272" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="45" XCrop="64" YCrop="272" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+        <Animation Name="Uncommon 2" FrameNum="2" Loop="true">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="32" YPivot="45" XCrop="256" YCrop="272" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="45" XCrop="320" YCrop="272" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+        <Animation Name="Uncommon 3" FrameNum="2" Loop="true">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="32" YPivot="45" XCrop="0" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="45" XCrop="64" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+        <Animation Name="Rare 1" FrameNum="54" Loop="true">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="32" YPivot="45" XCrop="256" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="45" XCrop="320" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="45" XCrop="256" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="45" XCrop="320" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="45" XCrop="256" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="46" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+        <Animation Name="Nickel Uncommon 1" FrameNum="2" Loop="true">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="32" YPivot="45" XCrop="128" YCrop="272" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="45" XCrop="192" YCrop="272" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+        <Animation Name="unused 1" FrameNum="12" Loop="true">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="12" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="16" YPivot="28" XCrop="144" YCrop="352" Width="32" Height="32" XPosition="0" YPosition="0" Delay="8" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="28" XCrop="176" YCrop="352" Width="32" Height="32" XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="16" YPivot="28" XCrop="208" YCrop="352" Width="32" Height="32" XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+    </Animations>
+    <SourceDocument>
+        <Info CreatedBy="robot" CreatedOn="10/29/2022 10:00:10 PM" Fps="30" Version="124"/>
+        <Content>
+            <Spritesheets>
+                <Spritesheet Id="0" Path="even_more_buddies.png"/>
+            </Spritesheets>
+            <Layers>
+                <Layer Id="0" Name="" SpritesheetId="0"/>
+                <Layer Id="1" Name="worm" SpritesheetId="0"/>
+            </Layers>
+            <Nulls/>
+            <Events/>
+        </Content>
+        <Animations DefaultAnimation="Uncommon 1">
+            <Animation Name="Uncommon 1" FrameNum="2" Loop="true">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="32" YPivot="45" XCrop="0" YCrop="272" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="45" XCrop="64" YCrop="272" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+            <Animation Name="Uncommon 2" FrameNum="2" Loop="true">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="32" YPivot="45" XCrop="256" YCrop="272" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="45" XCrop="320" YCrop="272" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+            <Animation Name="Uncommon 3" FrameNum="2" Loop="true">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="32" YPivot="45" XCrop="0" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="45" XCrop="64" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+            <Animation Name="Rare 1" FrameNum="54" Loop="true">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="32" YPivot="45" XCrop="256" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="45" XCrop="320" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="45" XCrop="256" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="45" XCrop="320" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="45" XCrop="256" YCrop="336" Width="64" Height="64" XPosition="0" YPosition="0" Delay="46" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+            <Animation Name="Nickel Uncommon 1" FrameNum="2" Loop="true">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="32" YPivot="45" XCrop="128" YCrop="272" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="45" XCrop="192" YCrop="272" Width="64" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+            <Animation Name="unused 1" FrameNum="12" Loop="true">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="12" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="16" YPivot="28" XCrop="144" YCrop="352" Width="32" Height="32" XPosition="0" YPosition="0" Delay="8" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="16" YPivot="28" XCrop="176" YCrop="352" Width="32" Height="32" XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="16" YPivot="28" XCrop="208" YCrop="352" Width="32" Height="32" XPosition="0" YPosition="0" Delay="2" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+        </Animations>
+    </SourceDocument>
+</AnimatedActor>
