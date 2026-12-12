@@ -7,6 +7,7 @@ local json = require("json")
 -- this code is messy don't mind me
 
 SkipRender = false
+mod.RunStreak = {}
 
 local function getSelectedPlayerType()
 	local playerType = CharacterMenu.GetSelectedCharacterPlayerType()
@@ -163,8 +164,11 @@ local function refreshSelectedChars()
         end
     else
         SelectedChars = {}
+        mod.RunStreak = {}
     end
 end
+
+local runStreakLogger = TR_Manager:RegisterMod("Random char streak logger", 1)
 
 mod:AddCallback(ModCallbacks.MC_POST_SAVESLOT_LOAD, function(_, saveSlot, isSaveSlotSelected, rawSlot)
     if mod:HasData() then
@@ -172,6 +176,11 @@ mod:AddCallback(ModCallbacks.MC_POST_SAVESLOT_LOAD, function(_, saveSlot, isSave
         mod:SaveData(json.encode(SelectedChars))
     else
         SelectedChars = {}
+    end
+    if runStreakLogger:HasData() then
+        mod.RunStreak = json.decode(runStreakLogger:LoadData())
+    else
+        mod.RunStreak = {}
     end
 end)
 
@@ -259,6 +268,15 @@ local bgPaper = Sprite("gfx/ui/random_char_ui.anm2", true)
 local ctrlWidget = Sprite("gfx/ui/random_char_widget.anm2", true)
 ctrlWidget:Play("Idle")
 
+local streakSprite = Sprite()
+streakSprite:Load("gfx/ui/random_streak.anm2", true)
+streakSprite:Play("Idle")
+
+local streakNum = Font()
+streakNum:Load("font/teammeatfont12.fnt")
+local streakCOLOR = KColor(84 / 255, 84 / 255, 84 / 255, 1)
+
+
 function Lerp(vec1, vec2, percent)
     return vec1 * (1 - percent) + vec2 * percent
 end
@@ -274,6 +292,27 @@ local RSTICK_PRESS = 13
 local sfx = SFXManager()
 
 local wasOnCharMenu = false
+
+mod:AddPriorityCallback(ModCallbacks.MC_MAIN_MENU_RENDER, CallbackPriority.LATE, function(_)
+
+    local offsetFromVecZero = (MenuManager.GetViewPosition())
+    local circleCenterPos = offsetFromVecZero + Vector(72,1000)
+
+    if not mod.RunStreak.Num then mod.RunStreak.Num = 0 end
+    if bgPaper:GetNullFrame("streak_paper") then
+        local text = tostring(mod.RunStreak.Num)
+        streakSprite.Color.A = bgPaper.Color.A
+        streakSprite.Offset = Vector(bgPaper:GetNullFrame("streak_paper"):GetPos().X -10, bgPaper:GetNullFrame("streak_paper"):GetPos().Y)
+        streakSprite.Scale = bgPaper:GetNullFrame("streak_paper"):GetScale()
+        --print(streakSprite.Offset)
+        local X, Y = circleCenterPos.X + streakSprite.Offset.X, circleCenterPos.Y + streakSprite.Offset.Y
+        local offsetX, offsetY = 78, 28
+        streakNum:DrawString(text, X + offsetX, Y + offsetY, streakCOLOR, 1, true)
+    else
+        streakSprite.Color.A = 0
+    end
+end)
+
 mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function(_)
 
     local isOnCharMenu = MenuManager.GetActiveMenu() == MainMenuType.CHARACTER
@@ -404,9 +443,17 @@ mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function(_)
         end
     end
 
+    if bgPaper:IsFinished("Disappear") then
+        bgPaper.Color.A = 0
+    else
+        bgPaper.Color.A = 1
+    end
+
     ctrlWidget:Render(circleCenterPos + Vector(-30, -67))
 
     bgPaper:Render(circleCenterPos + Vector(46, 20))
+
+    streakSprite:Render(circleCenterPos + Vector(46, 20))
 
     local backScale = .33
 
@@ -514,9 +561,11 @@ end)
 
 CharsSpawned = false
 mod:AddCallback(ModCallbacks.MC_POST_PLAYER_INIT, function(_, player)
+    mod.RunStreak.RandomStreakStarted = false
     if not SkipInit then
         CharSprites = {}
         if NewPlayerIndex then
+            mod.RunStreak.RandomStreakStarted = true
             player:SetControllerIndex(NewPlayerIndex, true)
             local twin = player:GetOtherTwin()
             if twin then
@@ -536,5 +585,31 @@ mod:AddCallback(ModCallbacks.MC_POST_PLAYER_INIT, function(_, player)
             SkipInit = nil
         end
         NewPlayerIndex = nil
+    end
+end)
+
+mod:AddCallback(ModCallbacks.MC_POST_GAME_END, function(_, isGameOver)
+    if isGameOver then
+        if mod.RunStreak.RandomStreakStarted == true then
+            if mod.RunStreak.Num < 0 then
+                mod.RunStreak.Num = mod.RunStreak.Num - 1
+            else
+                mod.RunStreak.Num = 0
+            end
+        end
+    end
+    if mod.RunStreak.RandomStreakStarted == true then
+        if mod.RunStreak.Num then
+            mod.RunStreak.Num = mod.RunStreak.Num + 1
+        else
+            mod.RunStreak.Num = 1
+        end
+        runStreakLogger:SaveData(json.encode(mod.RunStreak))
+    end
+end)
+
+mod:AddCallback(ModCallbacks.MC_PRE_GAME_EXIT, function(_, shouldSave)
+    if mod.RunStreak then
+        runStreakLogger:SaveData(json.encode(mod.RunStreak))
     end
 end)
