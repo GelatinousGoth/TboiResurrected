@@ -302,9 +302,8 @@ mod:AddPriorityCallback(ModCallbacks.MC_MAIN_MENU_RENDER, CallbackPriority.LATE,
     if bgPaper:GetNullFrame("streak_paper") then
         local text = tostring(mod.RunStreak.Num)
         streakSprite.Color.A = bgPaper.Color.A
-        streakSprite.Offset = Vector(bgPaper:GetNullFrame("streak_paper"):GetPos().X -10, bgPaper:GetNullFrame("streak_paper"):GetPos().Y)
+        streakSprite.Offset = Vector(bgPaper:GetNullFrame("streak_paper"):GetPos().X -35, bgPaper:GetNullFrame("streak_paper"):GetPos().Y -9)
         streakSprite.Scale = bgPaper:GetNullFrame("streak_paper"):GetScale()
-        --print(streakSprite.Offset)
         local X, Y = circleCenterPos.X + streakSprite.Offset.X, circleCenterPos.Y + streakSprite.Offset.Y
         local offsetX, offsetY = 78, 28
         streakNum:DrawString(text, X + offsetX, Y + offsetY, streakCOLOR, 1, true)
@@ -410,6 +409,7 @@ mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function(_)
         if not TeamMenuSecret then
             if shouldPaperShow then
                 if (anim == "") or (anim == "Disappear") or (anim == "Disappear2") then
+                    
                     bgPaper:Play("Appear")
                     sfx:Play(SoundEffect.SOUND_PAPER_IN)
                 end
@@ -449,7 +449,7 @@ mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function(_)
         bgPaper.Color.A = 1
     end
 
-    ctrlWidget:Render(circleCenterPos + Vector(-30, -67))
+    ctrlWidget:Render(circleCenterPos + Vector(385, -71))
 
     bgPaper:Render(circleCenterPos + Vector(46, 20))
 
@@ -492,7 +492,7 @@ mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function(_)
 
                 sprite.Scale = Vector.One * spriteScale * (depthScale) * paperScale
 
-                posOffset.X = posOffset.X * depthScale * 2
+                posOffset.X = (posOffset.X * depthScale * 2) -1 --offset X value by one to the left
                 posOffset.Y = posOffset.Y * depthScale
 
                 sprite:Render(circleCenterPos + posOffset + paperPos)
