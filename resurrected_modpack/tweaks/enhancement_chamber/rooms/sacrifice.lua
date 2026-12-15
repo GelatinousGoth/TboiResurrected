@@ -54,7 +54,10 @@ function mod:sacrificeDoorRender(door)
     local room = level:GetCurrentRoom()
 
     -- Sacrifice Room Door
-    if (room:GetType() == RoomType.ROOM_DEFAULT and door.TargetRoomType == RoomType.ROOM_SACRIFICE) or (room:GetType() == RoomType.ROOM_SACRIFICE and door.TargetRoomType == RoomType.ROOM_DEFAULT) then
+    if (room:GetType() == RoomType.ROOM_DEFAULT and door.TargetRoomType == RoomType.ROOM_SACRIFICE) or
+    (room:GetType() == RoomType.ROOM_SACRIFICE and door.TargetRoomType == RoomType.ROOM_DEFAULT) or
+    (room:GetType() == RoomType.ROOM_SHOP and door.TargetRoomType == RoomType.ROOM_SACRIFICE) or -- greed mode check 
+    (room:GetType() == RoomType.ROOM_SACRIFICE and door.TargetRoomType == RoomType.ROOM_SHOP) then
         if level:GetStateFlag(LevelStateFlag.STATE_GREED_MONSTRO_SPAWNED) then
             local sprite = door:GetSprite()
             if sprite:GetFilename() ~= "gfx/sacrifice_door.anm2" then
