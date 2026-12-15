@@ -972,62 +972,64 @@ function mod:onLuckCache(player)
 end
 mod:AddCallback(ModCallbacks.MC_EVALUATE_CACHE, mod.onLuckCache, CacheFlag.CACHE_LUCK)
 
-if EID then
+mod:AddCallback(ModCallbacks.MC_POST_MODS_LOADED, function (_)
+    if EID then
 
-local heartRoomDesc = "Sacrifice 1 {{Heart}} container for a 50% chance at spawning 1 {{Collectible}}"
-local heartRoomDescCoin = "# {{Player14}} 100% chance to spawn 1 {{Collectible}}"
-local heartRoomDescNone = "# {{Player10}} Attempting to sacrifice will kill you"
-local sheepRoomDesc = "Sacrifice 1 {{Collectible".. CollectibleType.COLLECTIBLE_BROTHER_BOBBY .. "}} to instantly teleport to the {{DevilRoom}}{{AngelRoom}} room"
-local crownRoomDesc = "Sacrifice 1 {{Collectible}} to get two random stat ups {{ArrowUp}} # Heals 3 {{Heart}} and grants 1 {{SoulHeart}} on sacrifice"
-local deadSheepRoomDesc = "Instantly teleport to the {{DevilRoom}}{{AngelRoom}} room for free"
+    local heartRoomDesc = "Sacrifice 1 {{Heart}} container for a 50% chance at spawning 1 {{Collectible}}"
+    local heartRoomDescCoin = "# {{Player14}} 100% chance to spawn 1 {{Collectible}}"
+    local heartRoomDescNone = "# {{Player10}} Attempting to sacrifice will kill you"
+    local sheepRoomDesc = "Sacrifice 1 {{Collectible".. CollectibleType.COLLECTIBLE_BROTHER_BOBBY .. "}} to instantly teleport to the {{DevilRoom}}{{AngelRoom}} room"
+    local crownRoomDesc = "Sacrifice 1 {{Collectible}} to get two random stat ups {{ArrowUp}} # Heals 3 {{Heart}} and grants 1 {{SoulHeart}} on sacrifice"
+    local deadSheepRoomDesc = "Instantly teleport to the {{DevilRoom}}{{AngelRoom}} room for free"
 
-local function customSacrificeRoomCondition(descObj)
-    if descObj.ObjType == -999
-    and descObj.ObjVariant == 8
-    then
-        return true
-    end
-end
-
-local function customSacrificeRoomCallback(descObj)
-    local sacRoom = getSacRoomVariant()
-
-    if sacRoom == SAC_ROOM_VARIANTS.HEART then
-        descObj.Name = "Heart Sacrifice Room"
-        descObj.Description = heartRoomDesc
-
-        local appendedCoin = false
-        local appendedNone = false
-
-        for _, player in ipairs(PlayerManager.GetPlayers()) do
-            local hpType = player:GetHealthType()
-
-            if hpType == HealthType.COIN
-            and not appendedCoin
-            then
-                descObj.Description = descObj.Description .. heartRoomDescCoin
-                appendedCoin = true
-            elseif hpType == HealthType.NO_HEALTH
-            and not appendedNone
-            then
-                descObj.Description = descObj.Description .. heartRoomDescNone
-                appendedNone = true
-            end
+    local function customSacrificeRoomCondition(descObj)
+        if descObj.ObjType == -999
+        and descObj.ObjVariant == 8
+        then
+            return true
         end
-    elseif sacRoom == SAC_ROOM_VARIANTS.SHEEP then
-        descObj.Name = "Sheep Sacrifice Room"
-        descObj.Description = sheepRoomDesc
-    elseif sacRoom == SAC_ROOM_VARIANTS.CROWN then
-        descObj.Name = "Crown Sacrifice Room"
-        descObj.Description = crownRoomDesc
-    elseif sacRoom == SAC_ROOM_VARIANTS.SHEEP_DEAD then
-        descObj.Name = "Sheep Sacrifice Room"
-        descObj.Description = deadSheepRoomDesc
     end
 
-    return descObj
-end
+    local function customSacrificeRoomCallback(descObj)
+        local sacRoom = getSacRoomVariant()
 
-EID:addDescriptionModifier("Custom Sac Room Modifier", customSacrificeRoomCondition, customSacrificeRoomCallback)
+        if sacRoom == SAC_ROOM_VARIANTS.HEART then
+            descObj.Name = "Heart Sacrifice Room"
+            descObj.Description = heartRoomDesc
 
-end
+            local appendedCoin = false
+            local appendedNone = false
+
+            for _, player in ipairs(PlayerManager.GetPlayers()) do
+                local hpType = player:GetHealthType()
+
+                if hpType == HealthType.COIN
+                and not appendedCoin
+                then
+                    descObj.Description = descObj.Description .. heartRoomDescCoin
+                    appendedCoin = true
+                elseif hpType == HealthType.NO_HEALTH
+                and not appendedNone
+                then
+                    descObj.Description = descObj.Description .. heartRoomDescNone
+                    appendedNone = true
+                end
+            end
+        elseif sacRoom == SAC_ROOM_VARIANTS.SHEEP then
+            descObj.Name = "Sheep Sacrifice Room"
+            descObj.Description = sheepRoomDesc
+        elseif sacRoom == SAC_ROOM_VARIANTS.CROWN then
+            descObj.Name = "Crown Sacrifice Room"
+            descObj.Description = crownRoomDesc
+        elseif sacRoom == SAC_ROOM_VARIANTS.SHEEP_DEAD then
+            descObj.Name = "Sheep Sacrifice Room"
+            descObj.Description = deadSheepRoomDesc
+        end
+
+        return descObj
+    end
+
+    EID:addDescriptionModifier("Custom Sac Room Modifier", customSacrificeRoomCondition, customSacrificeRoomCallback)
+
+    end
+end)
