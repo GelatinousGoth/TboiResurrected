@@ -296,13 +296,24 @@ local wasOnCharMenu = false
 mod:AddPriorityCallback(ModCallbacks.MC_MAIN_MENU_RENDER, CallbackPriority.LATE, function(_)
 
     --theres a better way to do this but it doesnt really matter
-    if not bgPaper then
-        CharacterMenu.GetBigCharPageSprite():GetLayer(21):SetVisible(true)
-    elseif bgPaper:IsPlaying("Appear") or bgPaper:IsFinished("Appear") then
-        CharacterMenu.GetBigCharPageSprite():GetLayer(21):SetVisible(false)
+    if CharacterMenu.GetSelectedCharacterMenu() == 0 then
+        if not bgPaper then
+            CharacterMenu.GetBigCharPageSprite():GetLayer(21):SetVisible(true)
+        elseif bgPaper:IsPlaying("Appear") or bgPaper:IsFinished("Appear") then
+            CharacterMenu.GetBigCharPageSprite():GetLayer(21):SetVisible(false)
+        else
+            CharacterMenu.GetBigCharPageSprite():GetLayer(21):SetVisible(true)
+        end
     else
-        CharacterMenu.GetBigCharPageSprite():GetLayer(21):SetVisible(true)
+        if not bgPaper then
+            CharacterMenu.GetBigCharPageSprite():GetLayer(14):SetVisible(true)
+        elseif bgPaper:IsPlaying("Appear") or bgPaper:IsFinished("Appear") then
+            CharacterMenu.GetBigCharPageSprite():GetLayer(14):SetVisible(false)
+        else
+            CharacterMenu.GetBigCharPageSprite():GetLayer(14):SetVisible(true)
+        end
     end
+
     local offsetFromVecZero = (MenuManager.GetViewPosition())
     local circleCenterPos = offsetFromVecZero + Vector(72,1000)
 
