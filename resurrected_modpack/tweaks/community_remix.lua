@@ -244,7 +244,6 @@ do -- gamemodes
 		end
 	end)
 
-
 	TRCommunityRemix:AddCallback("DIFFLIB_MC_POST_ADD_REBIRTH_DIFFICULTIES", function(_)
 		if DifficultyManager then
 			if DifficultyManager.GetDifficultyIdByName("Insane") then
@@ -256,10 +255,8 @@ do -- gamemodes
 		end
 	end)
 
-
 	TRCommunityRemix:AddCallback(ModCallbacks.MC_PRE_PICKUP_COLLISION, function(_, pi, e)
 		if DifficultyManager.GetDifficulty() == "Insane" then
-            
 			if e and e.Type == EntityType.ENTITY_PLAYER and pi.Variant == 40 and pi.SubType == 1 and pi.Price <= 0 then
 				if rng:RandomInt(1, 10) == 1 then
 					Isaac.Spawn(EntityType.ENTITY_EFFECT, EffectVariant.POOF01, -1, pi.Position, Vector.Zero, pi)
@@ -271,7 +268,7 @@ do -- gamemodes
 			end
 		end
 	end)
-	
+
 	TRCommunityRemix:AddCallback(ModCallbacks.MC_PLAYER_GET_HEART_LIMIT, function(_, p, amnt, keeper)
 		if DifficultyManager.GetDifficulty() == "Insane" and not keeper then
 			if amnt > 12 then
@@ -285,13 +282,12 @@ do -- gamemodes
 	local maxHearts = 0
 	TRCommunityRemix.newHearts = 0
 	local heartAdded = false
-	
-	TRCommunityRemix:AddCallback(ModCallbacks.MC_POST_PLAYER_INIT, function(_, p)
+
+	TRCommunityRemix:AddCallback(ModCallbacks.MC_PLAYER_INIT_POST_LEVEL_INIT_STATS, function(_, p)
 		if DifficultyManager.GetDifficulty() == "Insane" then
 			TRCommunityRemix.newHearts = p:GetMaxHearts()
 		end
 	end)
-
 
 	TRCommunityRemix:AddCallback(ModCallbacks.MC_POST_PICKUP_UPDATE, function(_, p)
 		if DifficultyManager.GetDifficulty() == "Insane" then
@@ -300,8 +296,16 @@ do -- gamemodes
 			heartAdded = true
 			p.State = 2
 		end
-	end, 10)
+	end, 10) -- why did past lucia add magic numbers. What an idiot
 
+	local lazFlipped = false
+	TRCommunityRemix:AddCallback(ModCallbacks.MC_PRE_USE_ITEM, function(_, _, _, p, useflags, activeslot)
+	    if DifficultyManager.GetDifficulty() == "Insane" then
+	    	if p:GetPlayerType() == PlayerType.PLAYER_LAZARUS_B or p:GetPlayerType() == PlayerType.PLAYER_LAZARUS2_B then
+				lazFlipped = true
+			end
+		end
+	end, CollectibleType.COLLECTIBLE_FLIP)
 
 	TRCommunityRemix:AddCallback(ModCallbacks.MC_POST_PEFFECT_UPDATE, function(_, p)
 		if DifficultyManager.GetDifficulty() == "Insane" then
@@ -312,6 +316,7 @@ do -- gamemodes
 			else
 				Isaac.CreateTimer(function()
 					if heartAdded then TRCommunityRemix.newHearts = p:GetMaxHearts() return end
+					if lazFlipped then TRCommunityRemix.newHearts = p:GetMaxHearts() return end
 					if maxHearts < TRCommunityRemix.newHearts then TRCommunityRemix.newHearts = p:GetMaxHearts() return end
 					maxHearts = p:GetMaxHearts() - TRCommunityRemix.newHearts
 					p:AddMaxHearts(-maxHearts)
@@ -322,24 +327,21 @@ do -- gamemodes
 		end
 	end)
 
-
 	TRCommunityRemix:AddCallback(ModCallbacks.MC_POST_UPDATE, function(_)
 		if DifficultyManager.GetDifficulty() == "Insane" then
-
 			if heartAdded then
 				Isaac.CreateTimer(function()
 				heartAdded = false
-			end, 2, 1, true)
+				end, 2, 1, true)
+			end
+
+			if lazFlipped then
+				Isaac.CreateTimer(function()
+				lazFlipped = false
+				end, 3, 1, true)
 			end
 		end
 	end)
-
-	TRCommunityRemix:AddCallback(ModCallbacks.MC_USE_ITEM, function(_, _, _, player)
-		if DifficultyManager.GetDifficulty() ~= "Insane" then return end
-		if player:GetPlayerType() ~= PlayerType.PLAYER_LAZARUS_B then return end
-		TRCommunityRemix.newHearts = player:GetMaxHearts()
-	end, CollectibleType.COLLECTIBLE_FLIP)
-
 
 	TRCommunityRemix:AddCallback(ModCallbacks.MC_POST_COMPLETION_EVENT, function(_, mark)
 		if mark ~= CompletionType.MOMS_HEART then return end
