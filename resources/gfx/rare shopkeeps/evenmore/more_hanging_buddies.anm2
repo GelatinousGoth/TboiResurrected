@@ -12,14 +12,14 @@
         <Nulls/>
         <Events/>
     </Content>
-    <Animations DefaultAnimation="Uncommon 1">
+    <Animations DefaultAnimation="Common 1">
         <Animation Name="Common 1" FrameNum="1" Loop="false">
             <RootAnimation>
                 <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="256" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -31,7 +31,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="512" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="256" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -43,7 +43,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="0" YCrop="736" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="0" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -55,19 +55,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="64" YCrop="736" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
-                </LayerAnimation>
-            </LayerAnimations>
-            <NullAnimations/>
-            <Triggers/>
-        </Animation>
-        <Animation Name="Common 5" FrameNum="1" Loop="false">
-            <RootAnimation>
-                <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
-            </RootAnimation>
-            <LayerAnimations>
-                <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="736" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="256" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -91,7 +79,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="146" XCrop="384" YCrop="420" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="256" YCrop="416" Width="64" Height="139" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -103,7 +91,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="512" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="384" YCrop="416" Width="64" Height="140" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -115,7 +103,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="384" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="512" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -127,7 +115,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="640" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -139,7 +127,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="170" XCrop="896" YCrop="576" Width="64" Height="156" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="384" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -151,7 +139,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="736" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="64" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -163,7 +151,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="736" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -175,7 +163,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="149" XCrop="0" YCrop="896" Width="64" Height="154" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -187,7 +175,19 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="896" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="384" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+        <Animation Name="Uncommon 11" FrameNum="1" Loop="false">
+            <RootAnimation>
+                <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="32" YPivot="134" XCrop="448" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -199,7 +199,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="0" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -211,7 +211,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="147" XCrop="768" YCrop="419" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="512" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -223,7 +223,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="132" XCrop="896" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -235,7 +235,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="0" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="149" XCrop="0" YCrop="896" Width="64" Height="153" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -247,7 +247,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="136" XCrop="64" YCrop="907" Width="64" Height="138" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -259,7 +259,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="256" YCrop="736" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="896" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -271,7 +271,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="147" XCrop="64" YCrop="896" Width="64" Height="154" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="896" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -283,7 +283,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="896" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="255" YCrop="896" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -295,19 +295,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="256" YCrop="896" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
-                </LayerAnimation>
-            </LayerAnimations>
-            <NullAnimations/>
-            <Triggers/>
-        </Animation>
-        <Animation Name="Rare 10" FrameNum="1" Loop="false">
-            <RootAnimation>
-                <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
-            </RootAnimation>
-            <LayerAnimations>
-                <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="896" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="911" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -319,7 +307,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -331,7 +319,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="576" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -355,7 +343,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="146" XCrop="448" YCrop="420" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="416" Width="64" Height="139" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -367,7 +355,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="576" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="448" YCrop="416" Width="64" Height="140" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -379,7 +367,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="448" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="576" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -391,7 +379,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="704" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -403,7 +391,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="170" XCrop="960" YCrop="576" Width="64" Height="156" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="448" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -415,7 +403,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="64" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -427,43 +415,7 @@
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="147" XCrop="832" YCrop="419" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
-                </LayerAnimation>
-            </LayerAnimations>
-            <NullAnimations/>
-            <Triggers/>
-        </Animation>
-        <Animation Name="Nickel Rare 3" FrameNum="1" Loop="false">
-            <RootAnimation>
-                <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
-            </RootAnimation>
-            <LayerAnimations>
-                <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="132" XCrop="960" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
-                </LayerAnimation>
-            </LayerAnimations>
-            <NullAnimations/>
-            <Triggers/>
-        </Animation>
-        <Animation Name="Nickel Rare 4" FrameNum="1" Loop="false">
-            <RootAnimation>
-                <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
-            </RootAnimation>
-            <LayerAnimations>
-                <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="64" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
-                </LayerAnimation>
-            </LayerAnimations>
-            <NullAnimations/>
-            <Triggers/>
-        </Animation>
-        <Animation Name="Nickel Rare 5" FrameNum="1" Loop="false">
-            <RootAnimation>
-                <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
-            </RootAnimation>
-            <LayerAnimations>
-                <LayerAnimation LayerId="0" Visible="true">
-                    <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                    <Frame XPivot="32" YPivot="150" XCrop="576" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
                 </LayerAnimation>
             </LayerAnimations>
             <NullAnimations/>
@@ -484,14 +436,14 @@
             <Nulls/>
             <Events/>
         </Content>
-        <Animations DefaultAnimation="Uncommon 1">
+        <Animations DefaultAnimation="Common 1">
             <Animation Name="Common 1" FrameNum="1" Loop="false">
                 <RootAnimation>
                     <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="256" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -503,7 +455,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="512" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="256" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -515,7 +467,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="0" YCrop="736" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="0" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -527,19 +479,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="64" YCrop="736" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
-                    </LayerAnimation>
-                </LayerAnimations>
-                <NullAnimations/>
-                <Triggers/>
-            </Animation>
-            <Animation Name="Common 5" FrameNum="1" Loop="false">
-                <RootAnimation>
-                    <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
-                </RootAnimation>
-                <LayerAnimations>
-                    <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="736" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="256" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -563,7 +503,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="146" XCrop="384" YCrop="420" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="256" YCrop="416" Width="64" Height="139" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -575,7 +515,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="512" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="384" YCrop="416" Width="64" Height="140" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -587,7 +527,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="384" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="512" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -599,7 +539,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="640" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -611,7 +551,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="170" XCrop="896" YCrop="576" Width="64" Height="156" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="384" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -623,7 +563,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="736" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="64" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -635,7 +575,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="736" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -647,7 +587,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="149" XCrop="0" YCrop="896" Width="64" Height="154" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -659,7 +599,19 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="896" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="384" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+            <Animation Name="Uncommon 11" FrameNum="1" Loop="false">
+                <RootAnimation>
+                    <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="32" YPivot="134" XCrop="448" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -671,7 +623,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="0" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -683,7 +635,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="147" XCrop="768" YCrop="419" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="512" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -695,7 +647,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="132" XCrop="896" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="736" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -707,7 +659,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="0" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="149" XCrop="0" YCrop="896" Width="64" Height="153" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -719,7 +671,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="136" XCrop="64" YCrop="907" Width="64" Height="138" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -731,7 +683,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="256" YCrop="736" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="896" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -743,7 +695,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="147" XCrop="64" YCrop="896" Width="64" Height="154" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="896" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -755,7 +707,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="128" YCrop="896" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="255" YCrop="896" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -767,19 +719,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="256" YCrop="896" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
-                    </LayerAnimation>
-                </LayerAnimations>
-                <NullAnimations/>
-                <Triggers/>
-            </Animation>
-            <Animation Name="Rare 10" FrameNum="1" Loop="false">
-                <RootAnimation>
-                    <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
-                </RootAnimation>
-                <LayerAnimations>
-                    <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="896" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="911" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -791,7 +731,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -803,7 +743,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="576" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -827,7 +767,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="146" XCrop="448" YCrop="420" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="320" YCrop="416" Width="64" Height="139" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -839,7 +779,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="576" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="448" YCrop="416" Width="64" Height="140" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -851,7 +791,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="448" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="576" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -863,7 +803,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="704" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -875,7 +815,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="170" XCrop="960" YCrop="576" Width="64" Height="156" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="448" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -887,7 +827,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="64" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
@@ -899,43 +839,7 @@
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="147" XCrop="832" YCrop="419" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
-                    </LayerAnimation>
-                </LayerAnimations>
-                <NullAnimations/>
-                <Triggers/>
-            </Animation>
-            <Animation Name="Nickel Rare 3" FrameNum="1" Loop="false">
-                <RootAnimation>
-                    <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
-                </RootAnimation>
-                <LayerAnimations>
-                    <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="132" XCrop="960" YCrop="416" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
-                    </LayerAnimation>
-                </LayerAnimations>
-                <NullAnimations/>
-                <Triggers/>
-            </Animation>
-            <Animation Name="Nickel Rare 4" FrameNum="1" Loop="false">
-                <RootAnimation>
-                    <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
-                </RootAnimation>
-                <LayerAnimations>
-                    <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="64" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
-                    </LayerAnimation>
-                </LayerAnimations>
-                <NullAnimations/>
-                <Triggers/>
-            </Animation>
-            <Animation Name="Nickel Rare 5" FrameNum="1" Loop="false">
-                <RootAnimation>
-                    <Frame XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
-                </RootAnimation>
-                <LayerAnimations>
-                    <LayerAnimation LayerId="0" Visible="true">
-                        <Frame XPivot="32" YPivot="150" XCrop="192" YCrop="576" Width="64" Height="136" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                        <Frame XPivot="32" YPivot="150" XCrop="576" YCrop="576" Width="64" Height="137" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                     </LayerAnimation>
                 </LayerAnimations>
                 <NullAnimations/>
