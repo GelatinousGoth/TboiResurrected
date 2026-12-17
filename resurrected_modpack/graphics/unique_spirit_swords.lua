@@ -55,8 +55,8 @@ function mod:SwordReplace(knife)
 	local pType = nil
 	if (player.Type ~= EntityType.ENTITY_FAMILIAR) then pType = player:ToPlayer():GetPlayerType() else pType = lilith:ToPlayer():GetPlayerType() end
     local sprRoot = SwordSprites[pType]
-	
-	
+
+	if not sprRoot then sprRoot = SwordSprites[PlayerType.PLAYER_ISAAC] end
     if knife.Variant == 10 and pType ~= PlayerType.PLAYER_THEFORGOTTEN then
     local sprite = knife:GetSprite()
     sprite:ReplaceSpritesheet(0, sprRoot)
