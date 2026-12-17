@@ -178,20 +178,38 @@ local function post_parrot_spawn(parrot, appear2)
 	end
 end
 
+local minPrice = {}
+local function GetMinPrice()
+	for k, v in pairs(Isaac.FindByType(EntityType.ENTITY_PICKUP)) do
+		local pickup = v:ToPickup()
+		if not pickup then goto continue end
+		if pickup.Variant ~= PickupVariant.PICKUP_COLLECTIBLE then goto continue end
+		table.insert(minPrice, pickup.Price)
+		::continue::
+	end
+	table.sort(minPrice)
+	return minPrice[1]
+end
+
 ---@param index integer
 local function spawn_parrot(index)
 	local room = g_Game:GetRoom()
 	local seed = Random()
-	seed = seed == 0 and 1 or seed
+	--seed = seed == 0 and 1 or seed
 	local position = room:FindFreePickupSpawnPosition(room:GetCenterPos())
 
-	local parrot = g_Game:Spawn(monster.type, monster.variant, position, Vector.Zero, nil, 0, seed)
-	local appear2 = not g_Game:GetRoom():IsFirstVisit() or not is_room_shop()
-	post_parrot_spawn(parrot, appear2)
+	for _, player in ipairs(PlayerManager.GetPlayers()) do
+		if player:GetNumCoins() < GetMinPrice() then goto continue end
+		local parrot = g_Game:Spawn(monster.type, monster.variant, position, Vector.Zero, nil, 0, seed)
+		local appear2 = not g_Game:GetRoom():IsFirstVisit() or not is_room_shop()
+		post_parrot_spawn(parrot, appear2)
 
-	if is_room_shop() and index > 1 then
-		get_parrot_data(parrot).replace_sprite = true
+		if is_room_shop() and index > 1 then
+			get_parrot_data(parrot).replace_sprite = true
+		end
+	    ::continue::
 	end
+
 end
 
 ---@param entity Entity
@@ -534,12 +552,26 @@ local function get_shop_parrot_count()
 	return is_room_shop() and 1 or 0
 end
 
+
+local roomsWithParrot = {}
 local function OnGlobalNewRoom()
 	if get_settings().ShopParrot == false then
 		return
 	end
 
 	local count = get_shop_parrot_count()
+	local room = g_Level:GetCurrentRoomDesc()
+	local roomPtr = GetPtrHash(room)
+	local seed = room.SpawnSeed
+	local rng = RNG(seed, 35)
+	minPrice = {}
+
+	if roomsWithParrot[roomPtr] == nil then
+		roomsWithParrot[roomPtr] = rng:RandomInt(2)
+		if roomsWithParrot[roomPtr] == 0 then return end
+	elseif roomsWithParrot[roomPtr] == 0 then
+		return
+	end
 
 	for i=1,count do
 		spawn_parrot(i)
@@ -628,16 +660,22 @@ monster.player_collide = function(self, player, collider, low)
 	OnGlobalPlayerCollision(player, collider)
 end
 
-function SaveSettings()
+local function SaveSettings()
 	local settings = get_settings()
 	save_settings(settings)
 	loadedSettings = false
 end
 
-function LoadSettings()
+local function LoadSettings()
 	get_settings()
 	loadedSettings = true
 end
+
+local function ResetRoomsWithParrots()
+	roomsWithParrot = {}
+end
+
+
 
 mod:AddCallback(ModCallbacks.MC_POST_NPC_INIT, monster.npc_init)
 mod:AddCallback(ModCallbacks.MC_NPC_UPDATE, monster.npc_update)
@@ -647,5 +685,5 @@ mod:AddCallback(ModCallbacks.MC_PRE_PLAYER_COLLISION, monster.player_collide)
 
 mod:AddCallback(ModCallbacks.MC_PRE_GAME_EXIT, SaveSettings)
 mod:AddCallback(ModCallbacks.MC_POST_SAVESLOT_LOAD, LoadSettings)
-
+mod:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, ResetRoomsWithParrots)
 --#endregion
