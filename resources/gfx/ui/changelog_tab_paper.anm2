@@ -13,7 +13,7 @@
     <Animations DefaultAnimation="Idle">
         <Animation Name="Idle" FrameNum="1" Loop="false">
             <RootAnimation>
-                <Frame XPosition="80" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                <Frame XPosition="90" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
             </RootAnimation>
             <LayerAnimations>
                 <LayerAnimation LayerId="0" Visible="true">
@@ -39,7 +39,7 @@
         <Animations DefaultAnimation="Idle">
             <Animation Name="Idle" FrameNum="1" Loop="false">
                 <RootAnimation>
-                    <Frame XPosition="80" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    <Frame XPosition="90" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
                 </RootAnimation>
                 <LayerAnimations>
                     <LayerAnimation LayerId="0" Visible="true">
