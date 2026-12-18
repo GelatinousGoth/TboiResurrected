@@ -296,7 +296,9 @@ local wasOnCharMenu = false
 mod:AddPriorityCallback(ModCallbacks.MC_MAIN_MENU_RENDER, CallbackPriority.LATE, function(_)
 
     --theres a better way to do this but it doesnt really matter
-    if CharacterMenu.GetSelectedCharacterMenu() == 0 then
+
+    if Epiphany and Epiphany.MENU and Epiphany.MENU:GetCurrentMenu() == Epiphany.MENU.ID.TARNISHED then
+    elseif CharacterMenu.GetSelectedCharacterMenu() == 0 then
         if not bgPaper then
             CharacterMenu.GetBigCharPageSprite():GetLayer(21):SetVisible(true)
         elseif bgPaper:IsPlaying("Appear") or bgPaper:IsFinished("Appear") then

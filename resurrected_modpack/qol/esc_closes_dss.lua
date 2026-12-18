@@ -5,7 +5,7 @@ function EscClosesDSS:CloseDSS()
 	if DeadSeaScrollsMenu and DeadSeaScrollsMenu:IsOpen() then
 		-- Go to the previous page
 		DeadSeaScrollsMenu:GetCoreInput().menu.back = true
-		DeadSeaScrollsMenu.Menus.Menu:Run()
+		--DeadSeaScrollsMenu.Menus.Menu:Run()
 
 		-- Close the pause menu and don't play the sound for it
 		PauseMenu.SetState(PauseMenuStates.CLOSED)

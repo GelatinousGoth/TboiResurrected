@@ -601,8 +601,11 @@ end
 
 local function updatePlayerItemList(player, itemListForPlayer, ownedCountsForPlayer,
         swallowedCountsForPlayer, pendingCountsForPlayer, temporaryCountsForPlayer, listName)
-    local collectibleCount = Game():GetHUD():GetHistoryHUD():GetCollectibles(player.Index)
-    local trinketCount = Game():GetHUD():GetHistoryHUD():GetTrinkets(player.Index)
+    local index = 0
+    if listName == "esau" then index = 1 end
+
+    local collectibleCount = Game():GetHUD():GetHistoryHUD():GetCollectibles(index)
+    local trinketCount = Game():GetHUD():GetHistoryHUD():GetTrinkets(index)
     local playerHasMomsBox = hasMomsBox(player)
     for _, item in ipairs(collectibleCount) do
         updateItemCount(player, itemListForPlayer, ownedCountsForPlayer, listName, item:GetItemID(), itemConfig:GetCollectible(item:GetItemID()))
@@ -820,6 +823,10 @@ local function renderItemIcon(entry, position, hudTop)
     local iconSprite = getIconSprite(entry)
     if not iconSprite then
         return
+    end
+
+    if entry.id == CollectibleType.COLLECTIBLE_DOGMA then
+        iconSprite:SetRenderFlags(AnimRenderFlags.STATIC)
     end
 
     local iconBottom = position.Y + getIconSize()

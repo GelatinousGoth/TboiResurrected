@@ -1,0 +1,54 @@
+<AnimatedActor>
+    <Info CreatedBy="Unknown" CreatedOn="4/17/2023 8:06:17 PM" Fps="30" Version="1"/>
+    <Content>
+        <Spritesheets>
+            <Spritesheet Id="0" Path="changelog_tab_note.png"/>
+        </Spritesheets>
+        <Layers>
+            <Layer Id="0" Name="Paper" SpritesheetId="0"/>
+        </Layers>
+        <Nulls/>
+        <Events/>
+    </Content>
+    <Animations DefaultAnimation="Idle">
+        <Animation Name="Idle" FrameNum="1" Loop="false">
+            <RootAnimation>
+                <Frame XPosition="90" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+            </RootAnimation>
+            <LayerAnimations>
+                <LayerAnimation LayerId="0" Visible="true">
+                    <Frame XPivot="0" YPivot="0" XCrop="0" YCrop="0" Width="128" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" Rotation="0" Interpolated="false"/>
+                </LayerAnimation>
+            </LayerAnimations>
+            <NullAnimations/>
+            <Triggers/>
+        </Animation>
+    </Animations>
+    <SourceDocument>
+        <Info CreatedBy="Unknown" CreatedOn="4/17/2023 8:06:17 PM" Fps="30" Version="1"/>
+        <Content>
+            <Spritesheets>
+                <Spritesheet Id="0" Path="changelog_tab_note.png"/>
+            </Spritesheets>
+            <Layers>
+                <Layer Id="0" Name="Paper" SpritesheetId="0"/>
+            </Layers>
+            <Nulls/>
+            <Events/>
+        </Content>
+        <Animations DefaultAnimation="Idle">
+            <Animation Name="Idle" FrameNum="1" Loop="false">
+                <RootAnimation>
+                    <Frame XPosition="90" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                </RootAnimation>
+                <LayerAnimations>
+                    <LayerAnimation LayerId="0" Visible="true">
+                        <Frame XPivot="0" YPivot="0" XCrop="0" YCrop="0" Width="128" Height="64" XPosition="0" YPosition="0" Delay="1" Visible="true" XScale="100" YScale="100" SkewX="0" SkewY="0" Rotation="0" Interpolated="false"/>
+                    </LayerAnimation>
+                </LayerAnimations>
+                <NullAnimations/>
+                <Triggers/>
+            </Animation>
+        </Animations>
+    </SourceDocument>
+</AnimatedActor>
