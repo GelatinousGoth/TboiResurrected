@@ -88,6 +88,7 @@ mod:AddCallback(ModCallbacks.MC_POST_RENDER_CHARACTER_SELECT_PORTRAIT, function(
     if not (savedAlphas[pType] or selectedAndQmark) then return end
     if Epiphany.MENU and Epiphany.MENU:GetCurrentMenu() == Epiphany.MENU.ID.TARNISHED then
         local sprite = Epiphany.MENU.portrait_sprite[playerType]
+        if not sprite then return end
         local color = copyColor(sprite.Color)
 
         local offset = Vector(1, 0) * scale
