@@ -2,6 +2,11 @@ local layoutAPI = gcath.GetLayoutAPI()
 
 local function deleteMe()
   gcath:RemoveCallback(ModCallbacks.MC_INPUT_ACTION, deleteMe)
+
+  if not gcath.sd then gcath.sd = {}
+  if gcath.sd.fiendWaves == nil then gcath.sd.fiendWaves = false end end
+  if not gcath.sd.fiendWaves then return end
+
   if FiendFolio then
     layoutAPI:createLayout("Watcher", 1)
     layoutAPI:addToLayout("Watcher", 50, 108, 111, 0)

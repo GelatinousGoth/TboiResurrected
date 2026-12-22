@@ -4,6 +4,7 @@
 
 local mod = gcath
 local game = Game()
+local sfx = SFXManager()
 local waveCount = 0
 local layouts = {}
 local bossLayouts = {}
@@ -157,6 +158,9 @@ local function spawnNewWave(currentWave)
 	  effs:Load("gfx/1000.203_spawn pentagram.anm2", true)
 	  effs:Play("Summon")
 	  effs:Update()
+    eff.SpriteScale = Vector.One * EntityConfig.GetEntity(enemy.Type):GetCollisionRadius() / 16
+    eff.SortingLayer = SortingLayer.SORTING_BACKGROUND
+    sfx:Play(SoundEffect.SOUND_SUMMON_PENTA)
 	  local data = eff:GetData()
 	  data.dontRemove = true
 	  data.enemy = {enemy.Type, enemy.Var, enemy.SubT, room:GetGridPosition(enemy.Grid)}
@@ -278,6 +282,7 @@ mod:AddCallback(ModCallbacks.MC_POST_ENTITY_REMOVE, function (_, entity)
   if not data.dontRemove then return end
 
   local em = Isaac.Spawn(data.enemy[1], data.enemy[2], data.enemy[3], data.enemy[4], Vector.Zero, nil)
+  sfx:Play(SoundEffect.SOUND_SUMMON_WAVE)
   em:GetData().dontRemove = true
   em:AddEntityFlags(EntityFlag.FLAG_AMBUSH)
 

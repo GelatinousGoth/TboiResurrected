@@ -7,6 +7,7 @@ local this = {}
 local game = Game()
 local music = MusicManager()
 local layoutAPI = include('resurrected_modpack.tweaks.greed_cathedral.layout_override_api')
+local json = require "json"
 
 this.cath = false
 
@@ -20,6 +21,7 @@ end
 
 include("resurrected_modpack.tweaks.greed_cathedral.waves")
 include("resurrected_modpack.tweaks.greed_cathedral.fiend waves")
+include("resurrected_modpack.tweaks.greed_cathedral.oldwaves")
 
 local function isRock(gridEntity)
   return gridEntity:GetType() == 2 or gridEntity:GetType() == 4 or gridEntity:GetType() == 5 or gridEntity:GetType() == 6 or gridEntity:GetType() == 22 or gridEntity:GetType() >= 24
@@ -56,7 +58,9 @@ local function replaceDecor(room)
 end
 
 function this:onNewRoom()
+
   local room = game:GetRoom()
+	print("setting backdrop, old backdrop:",room:GetBackdropType())
   local level = game:GetLevel()
   if not game:IsGreedMode() then return nil end
   if room:GetType() == RoomType.ROOM_GREED_EXIT and level:GetStage() == LevelStage.STAGE4_GREED and level:GetStageType() <= 2 then --Gives you a choice
@@ -116,14 +120,29 @@ end
 
 
 function this:onNewLevel()
-  if not game:IsGreedMode() then return nil end
+  local stage = RoomConfig.GetStage(StbType.SHEOL)
+  if not game:IsGreedMode() then
+	stage:SetMusic(Music.MUSIC_SHEOL)
+	stage:SetBackdrop(BackdropType.SHEOL)
+	stage:SetDisplayName("Sheol") return nil
+  end
+  local level = game:GetLevel()
   if this.cath == true then
 	this.cath = false
 	if gplan then gplan.SkipNextFloor() end
 	Isaac.ExecuteCommand("stage 5a")
   end
+  if level:GetStage() == 5 and level:GetStageType() == 1 then
+	stage:SetMusic(Music.MUSIC_CATHEDRAL)
+	stage:SetBackdrop(BackdropType.CATHEDRAL)
+	stage:SetDisplayName("Cathedral")
+  else
+	stage:SetMusic(Music.MUSIC_SHEOL)
+	stage:SetBackdrop(BackdropType.SHEOL)
+	stage:SetDisplayName("Sheol")
+  end
 end
-mod:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, this.onNewLevel)
+mod:AddPriorityCallback(ModCallbacks.MC_POST_NEW_LEVEL, -math.huge, this.onNewLevel)
 
 function this:onPlayerUpdate(player)
   local room = game:GetRoom()
@@ -137,11 +156,7 @@ function this:onPlayerUpdate(player)
 	music:Play(Music.MUSIC_CATHEDRAL, 0)
 	music:UpdateVolume()
   end
-  if RoomConfig.GetStage(StbType.SHEOL):GetMusic() == Music.MUSIC_SHEOL and level:GetStage() == 5 and level:GetStageType() == 1 then
-	RoomConfig.GetStage(StbType.SHEOL):SetMusic(Music.MUSIC_CATHEDRAL)
-  else
-	RoomConfig.GetStage(StbType.SHEOL):SetMusic(Music.MUSIC_SHEOL)
-  end
+
 end
 mod:AddCallback(ModCallbacks.MC_POST_PLAYER_UPDATE, this.onPlayerUpdate)
 
@@ -164,3 +179,56 @@ function this:ReplaceNightmare()
 	end
 end
 mod:AddCallback(ModCallbacks.MC_POST_NIGHTMARE_SCENE_SHOW, this.ReplaceNightmare)
+
+mod:AddCallback(ModCallbacks.MC_POST_SAVESLOT_LOAD, function()
+    if mod:HasData() then
+        mod.sd = json.decode(mod:LoadData())
+        if not mod.sd then mod.sd = {} end
+        local encoded = json.encode(mod.sd)
+        mod:SaveData(encoded)
+    else
+        mod.sd = {}
+        local encoded = json.encode(mod.sd)
+        mod:SaveData(encoded)
+    end
+end)
+
+
+--imgui stuff
+ImGui.AddElement('TRMenu', 'greedCathMenu', ImGuiElement.MenuItem, '\u{f51d} Greed Cathedral Options')
+ImGui.CreateWindow('greedCathWindow', 'Greed Cathedral Options')
+ImGui.LinkWindowToElement('greedCathWindow', 'greedCathMenu')
+ImGui.AddText('greedCathWindow', "The following settings will only take effect when a new run is started.", true)
+ImGui.AddElement('greedCathWindow', '', ImGuiElement.Separator)
+
+	local sliderid = 'toggleWaves'
+	ImGui.AddCombobox('greedCathWindow', sliderid, '', function(i, v)
+        local sd = mod.sd
+        sd.toggleWaves = i
+        sd.toggleWaves = sd.toggleWaves or i
+        mod:SaveData(json.encode(sd))
+    end, { "Old waves only", "New waves only", "New and old waves"}, 1, true)
+    ImGui.AddCallback(sliderid, ImGuiCallback.Render, function()
+        local sd = mod.sd
+            sd.toggleWaves = sd.toggleWaves or 2
+            ImGui.UpdateData(sliderid, ImGuiData.Value, sd.toggleWaves)
+        mod:SaveData(json.encode(sd))
+    end)
+
+	local toggleFiendWaves = 'toggleFiendWaves'
+
+	ImGui.AddCheckbox('greedCathWindow', toggleFiendWaves, 'Toggle Fiend Waves', nil, true)
+	ImGui.AddCallback(toggleFiendWaves, ImGuiCallback.Render, function()
+		local sd = mod.sd
+		if sd.fiendWaves == nil then sd.fiendWaves = true end
+		ImGui.UpdateData(toggleFiendWaves, ImGuiData.Value, sd.fiendWaves)
+	end)
+	ImGui.AddCallback(toggleFiendWaves, ImGuiCallback.Edited, function(v)
+		local sd = mod.sd
+		if sd.fiendWaves == nil then sd.fiendWaves = v end
+		sd.fiendWaves = v
+		mod:SaveData(json.encode(sd))
+	end)
+    ImGui.SetHelpmarker(toggleFiendWaves, "Toggles the old fiend waves made by Jaemspio. You might want to disable this since these waves' difficulties were added arbitrarily, and they're not up to standard with the new waves.")
+
+ImGui.AddElement('greedCathWindow', '', ImGuiElement.Separator)
