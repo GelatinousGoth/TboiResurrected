@@ -19,6 +19,7 @@ local diffLib = require("resurrected_modpack.tweaks.community_remix.difflib")(TR
 require("resurrected_modpack.tweaks.community_remix.clearawards")
 require("resurrected_modpack.tweaks.community_remix.enums")
 require("resurrected_modpack.tweaks.community_remix.patch_hearts")
+require("resurrected_modpack.tweaks.community_remix.customhealthapi.core")
 
 TRCommunityRemix.saveData = TRCommunityRemix.saveData or {}
 
@@ -279,6 +280,38 @@ do -- gamemodes
 		end
 	end)
 
+	local heart = {
+	    KEY = "TRC_BROKEN_HEART"
+	}
+	
+	CustomHealthAPI.Library.RegisterHealthContainer(heart.KEY, {
+		SortOrder = 1,
+		AddPriority = 999999,
+		RemovePriority = 999999,
+	    KindContained = CustomHealthAPI.Enums.HealthKinds.NONE,
+		AnimationFilename = "gfx/ui/CustomHealthAPI/hearts.anm2",
+		AnimationName = { "BrokenHeart" },
+		MaxHP = 2,
+		PrioritizeHealing = false,
+	    CanHaveHalfCapacity = false,
+	    ForceBleedingIfFilled = false
+	})
+
+	TRCommunityRemix:AddCallback(ModCallbacks.MC_POST_PLAYER_ADD_HEARTS, function(_, p, _, type)
+		if DifficultyManager.GetDifficulty() == "Insane" then
+			if p:GetHealthType() == HealthType.NO_HEALTH or p:GetPlayerType() == HealthType.COIN then return end
+			if type ~= AddHealthType.RED then return end
+			if p:GetMaxHearts() > 12 then p:AddMaxHearts(-(p:GetMaxHearts()-12)) end
+		end
+	end)
+
+	CustomHealthAPI.Library.AddCallback("TRCommunityRemix", CustomHealthAPI.Enums.Callbacks.PRE_HEALTH_RENDER, 0, function (player,_, idx,info)
+	    if DifficultyManager.GetDifficulty() ~= "Insane" then return end
+		if idx > 5 then
+	        info.ExtraOffset = Vector(18, 0)
+	    end
+	end)
+
 	local maxHearts = 0
 	TRCommunityRemix.newHearts = 0
 	local heartAdded = false
@@ -309,7 +342,7 @@ do -- gamemodes
 
 	TRCommunityRemix:AddCallback(ModCallbacks.MC_POST_PEFFECT_UPDATE, function(_, p)
 		if DifficultyManager.GetDifficulty() == "Insane" then
-			if Isaac.GetFrameCount() < 10*60 then return end
+			if Isaac.GetFrameCount() < 10*60 then TRCommunityRemix.newHearts = p:GetMaxHearts() return end
 			maxHearts = p:GetMaxHearts()
 			if maxHearts == TRCommunityRemix.newHearts then
 				return
@@ -320,7 +353,7 @@ do -- gamemodes
 					if maxHearts < TRCommunityRemix.newHearts then TRCommunityRemix.newHearts = p:GetMaxHearts() return end
 					maxHearts = p:GetMaxHearts() - TRCommunityRemix.newHearts
 					p:AddMaxHearts(-maxHearts)
-					p:AddBrokenHearts(maxHearts/2)
+					CustomHealthAPI.Library.AddHealth(p, heart.KEY, maxHearts/2, false, false)
 					TRCommunityRemix.newHearts = p:GetMaxHearts()
 				end, 1, 1, true)
 			end
