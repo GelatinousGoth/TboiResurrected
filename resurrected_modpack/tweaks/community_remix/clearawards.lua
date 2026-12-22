@@ -50,7 +50,7 @@ TRCommunityRemix:AddPriorityCallback(ModCallbacks.MC_PRE_SPAWN_CLEAN_AWARD, 9999
 			end
 			if DifficultyManager.GetDifficulty() == "Insane" then
 				weight[PickupVariant.PICKUP_COIN] = 0.25
-				weight[PickupVariant.PICKUP_HEART] = (0.225 * 33)/100
+				weight[PickupVariant.PICKUP_HEART] = (0.225 * 45)/100
 				weight[PickupVariant.PICKUP_BOMB] = 0.20
 				if Isaac.GetPlayer(0):GetNumKeys() > 1 then
 					weight[PickupVariant.PICKUP_KEY] = (0.075 * 7.5)/100
