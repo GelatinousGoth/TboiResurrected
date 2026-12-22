@@ -60,7 +60,6 @@ end
 function this:onNewRoom()
 
   local room = game:GetRoom()
-	print("setting backdrop, old backdrop:",room:GetBackdropType())
   local level = game:GetLevel()
   if not game:IsGreedMode() then return nil end
   if room:GetType() == RoomType.ROOM_GREED_EXIT and level:GetStage() == LevelStage.STAGE4_GREED and level:GetStageType() <= 2 then --Gives you a choice
