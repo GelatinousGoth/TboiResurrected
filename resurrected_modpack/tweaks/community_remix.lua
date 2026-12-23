@@ -299,9 +299,18 @@ do -- gamemodes
 
 	TRCommunityRemix:AddCallback(ModCallbacks.MC_POST_PLAYER_ADD_HEARTS, function(_, p, _, type)
 		if DifficultyManager.GetDifficulty() == "Insane" then
-			if p:GetHealthType() == HealthType.NO_HEALTH or p:GetPlayerType() == HealthType.COIN then return end
+			if p:GetHealthType() == HealthType.NO_HEALTH or p:GetHealthType() == HealthType.COIN then return end
 			if type ~= AddHealthType.RED then return end
 			if p:GetMaxHearts() > 12 then p:AddMaxHearts(-(p:GetMaxHearts()-12)) end
+		end
+	end)
+
+	CustomHealthAPI.Library.AddCallback("TRCommunityRemix", CustomHealthAPI.Enums.Callbacks.PRE_ADD_HEALTH, 0, function (p,key,hp)
+		if DifficultyManager.GetDifficulty() == "Insane" then
+			if p:GetHealthType() == HealthType.NO_HEALTH or p:GetHealthType() == HealthType.COIN then return end
+			if key ~= heart.KEY then return end
+			local maxHearts = (p:GetMaxHearts()/2) + p:GetBrokenHearts()
+			if maxHearts == 6 then return key, 0 end
 		end
 	end)
 
