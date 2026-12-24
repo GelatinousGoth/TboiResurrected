@@ -226,10 +226,3 @@ ImGui.AddElement('greedCathWindow', '', ImGuiElement.Separator)
     ImGui.SetHelpmarker(toggleFiendWaves, "Toggles the old fiend waves made by Jaemspio. You might want to disable this since these waves' difficulties were added arbitrarily, and they're not up to standard with the new waves.")
 
 ImGui.AddElement('greedCathWindow', '', ImGuiElement.Separator)
-
-mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, function(_, isContinued)
-	if isContinued then return end
-	include("resurrected_modpack.tweaks.greed_cathedral.waves")
-	include("resurrected_modpack.tweaks.greed_cathedral.fiend waves")
-	include("resurrected_modpack.tweaks.greed_cathedral.oldwaves")
-end)

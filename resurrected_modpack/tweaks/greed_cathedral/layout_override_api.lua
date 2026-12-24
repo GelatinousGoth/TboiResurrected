@@ -19,6 +19,17 @@ end
 mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, reset)
 mod:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, reset)
 
+mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, function(_, isContinued)
+	if isContinued then return end
+  doneLayouts = {}
+  doneBossLayouts = {}
+  layouts = {}
+  bossLayouts = {}
+	include("resurrected_modpack.tweaks.greed_cathedral.waves")
+	include("resurrected_modpack.tweaks.greed_cathedral.fiend waves")
+	include("resurrected_modpack.tweaks.greed_cathedral.oldwaves")
+end)
+
 local function printWarn(warning)
     Console.PrintWarning("[LayoutAPI] [WARN] " .. warning)
     Isaac.DebugString("[LayoutAPI] [WARN] " .. warning .. "\n")
@@ -255,10 +266,6 @@ end)
 mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED,  function(_, isContinued)
   if isContinued then return end
   buildDifficultyTables()
-  doneLayouts = {}
-  doneBossLayouts = {}
-  layouts = {}
-  bossLayouts = {}
 end)
 
 mod:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, function()
