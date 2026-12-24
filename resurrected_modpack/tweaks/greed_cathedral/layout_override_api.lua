@@ -12,7 +12,8 @@ local l = {}
 local doneLayouts = {}
 local doneBossLayouts = {}
 
-local function reset()
+local function reset(isContinued)
+  if isContinued then return end
   waveCount = 0
 end
 mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, reset)
@@ -23,8 +24,8 @@ local function printWarn(warning)
     Isaac.DebugString("[LayoutAPI] [WARN] " .. warning .. "\n")
 end
 
-local function printError(error, level)
-  error("[LayoutAPI] " .. error, level)
+local function printError(err, level)
+  error("[LayoutAPI] " .. err, level)
 end
 
 function l:createLayout(name, difficulty) --Difficulty (used to be known as Weight) DOES SOMETHING!!! YAHOOOOO!!! (lucia did this)
@@ -253,7 +254,11 @@ end)
 
 mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED,  function(_, isContinued)
   if isContinued then return end
-    buildDifficultyTables()
+  buildDifficultyTables()
+  doneLayouts = {}
+  doneBossLayouts = {}
+  layouts = {}
+  bossLayouts = {}
 end)
 
 mod:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, function()

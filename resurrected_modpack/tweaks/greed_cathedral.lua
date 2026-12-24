@@ -19,9 +19,18 @@ function mod.isGoingToCath()
   return this.cath
 end
 
-include("resurrected_modpack.tweaks.greed_cathedral.waves")
-include("resurrected_modpack.tweaks.greed_cathedral.fiend waves")
-include("resurrected_modpack.tweaks.greed_cathedral.oldwaves")
+mod:AddCallback(ModCallbacks.MC_POST_SAVESLOT_LOAD, function()
+    if mod:HasData() then
+        mod.sd = json.decode(mod:LoadData())
+        if not mod.sd then mod.sd = {} end
+        local encoded = json.encode(mod.sd)
+        mod:SaveData(encoded)
+    else
+        mod.sd = {}
+        local encoded = json.encode(mod.sd)
+        mod:SaveData(encoded)
+    end
+end)
 
 local function isRock(gridEntity)
   return gridEntity:GetType() == 2 or gridEntity:GetType() == 4 or gridEntity:GetType() == 5 or gridEntity:GetType() == 6 or gridEntity:GetType() == 22 or gridEntity:GetType() >= 24
@@ -179,20 +188,6 @@ function this:ReplaceNightmare()
 end
 mod:AddCallback(ModCallbacks.MC_POST_NIGHTMARE_SCENE_SHOW, this.ReplaceNightmare)
 
-mod:AddCallback(ModCallbacks.MC_POST_SAVESLOT_LOAD, function()
-    if mod:HasData() then
-        mod.sd = json.decode(mod:LoadData())
-        if not mod.sd then mod.sd = {} end
-        local encoded = json.encode(mod.sd)
-        mod:SaveData(encoded)
-    else
-        mod.sd = {}
-        local encoded = json.encode(mod.sd)
-        mod:SaveData(encoded)
-    end
-end)
-
-
 --imgui stuff
 ImGui.AddElement('TRMenu', 'greedCathMenu', ImGuiElement.MenuItem, '\u{f51d} Greed Cathedral Options')
 ImGui.CreateWindow('greedCathWindow', 'Greed Cathedral Options')
@@ -204,12 +199,12 @@ ImGui.AddElement('greedCathWindow', '', ImGuiElement.Separator)
 	ImGui.AddCombobox('greedCathWindow', sliderid, '', function(i, v)
         local sd = mod.sd
         sd.toggleWaves = i
-        sd.toggleWaves = sd.toggleWaves or i
+        --sd.toggleWaves = sd.toggleWaves or i
         mod:SaveData(json.encode(sd))
     end, { "Old waves only", "New waves only", "New and old waves"}, 1, true)
     ImGui.AddCallback(sliderid, ImGuiCallback.Render, function()
         local sd = mod.sd
-            sd.toggleWaves = sd.toggleWaves or 2
+            sd.toggleWaves = sd.toggleWaves or 1
             ImGui.UpdateData(sliderid, ImGuiData.Value, sd.toggleWaves)
         mod:SaveData(json.encode(sd))
     end)
@@ -231,3 +226,10 @@ ImGui.AddElement('greedCathWindow', '', ImGuiElement.Separator)
     ImGui.SetHelpmarker(toggleFiendWaves, "Toggles the old fiend waves made by Jaemspio. You might want to disable this since these waves' difficulties were added arbitrarily, and they're not up to standard with the new waves.")
 
 ImGui.AddElement('greedCathWindow', '', ImGuiElement.Separator)
+
+mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, function(_, isContinued)
+	if isContinued then return end
+	include("resurrected_modpack.tweaks.greed_cathedral.waves")
+	include("resurrected_modpack.tweaks.greed_cathedral.fiend waves")
+	include("resurrected_modpack.tweaks.greed_cathedral.oldwaves")
+end)
