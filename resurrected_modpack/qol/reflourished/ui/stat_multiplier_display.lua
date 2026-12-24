@@ -8,6 +8,7 @@ local utility = mod.Utility
 
 local playersDamageMult = {}
 local playersTearsMult = {}
+local playersTearCap = {}
 
 local oldStats = {}
 local statsChanged = {}
@@ -30,6 +31,7 @@ mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, function(_, isContinue)
         statAlpha = {}
         playersDamageMult = {}
         playersTearsMult = {}
+        playersTearCap = {}
     end
 end)
 
@@ -62,8 +64,11 @@ local StatsFont = Font()
 StatsFont:Load("font/luaminioutlined.fnt")
 ---@param mult number
 ---@param pos Vector
-local function RenderStat(mult, pos, alpha)
+local function RenderStat(mult, pos, alpha, isTearCap)
     local value = string.format("x%.2f", mult)
+    if isTearCap then
+        value = string.format("/%.2f", mult)
+    end
     pos = pos + (Options.HUDOffset * Vector(20, 12))
     pos = pos + Game().ScreenShakeOffset
 
@@ -83,9 +88,11 @@ end
 function StatMult:PlayerUpdate(player)
     if player.Parent then return end
     if Input.IsActionTriggered(ButtonAction.ACTION_MAP, player.ControllerIndex) then
-        local stats = StatMult:GetStatMultipliers(player)
-        playersDamageMult[player:GetPlayerIndex()] = stats.DamageMult
-        playersTearsMult[player:GetPlayerIndex()] = stats.TearsMult
+        local stats, tearCap = StatMult:GetStatMultipliers(player)
+        local idx = player:GetPlayerIndex()
+        playersDamageMult[idx] = stats.DamageMult
+        playersTearsMult[idx] = stats.TearsMult
+        playersTearCap[idx] = tearCap
     end
 
 end
@@ -117,15 +124,24 @@ function StatMult:RenderPlayer(player)
     local index = player:GetPlayerIndex()
     local damageMult = playersDamageMult[index]
     local tearsMult = playersTearsMult[index]
+    local tearCap = playersTearCap[index]
     local alpha = statAlpha[index] or 1
 
     local showDamageMult = IsaacReflourished:GetSettingsValue("StatMultShowDamage") == 2
     local showTearsMult = IsaacReflourished:GetSettingsValue("StatMultShowTears") == 2
+    local showTearCap = IsaacReflourished:GetSettingsValue("StatMultShowCap") == 2
     if showDamageMult and damageMult then
         RenderStat(damageMult, StatMult:GetStatRenderPos(player, statPos.DAMAGE), 0.55 * alpha)
     end
     if showTearsMult and tearsMult then
         RenderStat(tearsMult, StatMult:GetStatRenderPos(player, statPos.TEARS), 0.55 * alpha)
+    end
+    if showTearCap and tearCap then
+        local tearCapOffset = 23
+        if not showTearsMult then
+            tearCapOffset = 0
+        end
+        RenderStat(tearCap, StatMult:GetStatRenderPos(player, statPos.TEARS, tearCapOffset), 0.55 * alpha, true)
     end
 end
 
@@ -199,28 +215,47 @@ function StatMult:GetStatMultipliers(player)
     local HUGE_GROWTH_DAMAGE_UP = 7
 
     local tears = utility:toTearsPerSecond(player.MaxFireDelay)
-    local ANTIGRAV_TEARS_UP = 1
+    local LUNA_TEARS_UP = 1
+
+    local effects = player:GetEffects()
 
     ignoreOffset = true
-    player:GetEffects():AddNullEffect(NullItemID.ID_HUGE_GROWTH, false)
+    effects:AddNullEffect(NullItemID.ID_HUGE_GROWTH, false)
     player:AddCacheFlags(CacheFlag.CACHE_DAMAGE, true)
     local newDamage = player.Damage
-    player:GetEffects():RemoveNullEffect(NullItemID.ID_HUGE_GROWTH)
+    effects:RemoveNullEffect(NullItemID.ID_HUGE_GROWTH)
     player:AddCacheFlags(CacheFlag.CACHE_DAMAGE, true)
 
     player:AddNullItemEffect(NullItemID.ID_LUNA, false)
     player:AddCacheFlags(CacheFlag.CACHE_FIREDELAY, true)
     local newTears = utility:toTearsPerSecond(player.MaxFireDelay)
-    player:GetEffects():RemoveNullEffect(NullItemID.ID_LUNA)
+    effects:RemoveNullEffect(NullItemID.ID_LUNA)
     player:AddCacheFlags(CacheFlag.CACHE_FIREDELAY, true)
+
+    local highestRecordedCap = 0
+    local hangersAdded = 0
+
+    while hangersAdded < 100 do
+        hangersAdded = hangersAdded + 1
+        player:AddInnateCollectible(CollectibleType.COLLECTIBLE_WIRE_COAT_HANGER, 1, "RFTearCapTest", 1)
+        local curTears = utility:toTearsPerSecond(player.MaxFireDelay)
+        if curTears > highestRecordedCap then
+            highestRecordedCap = curTears
+        else
+            break
+        end
+    end
+    player:RemoveInnateCollectible(CollectibleType.COLLECTIBLE_WIRE_COAT_HANGER, hangersAdded, "RFTearCapTest")
+
     ignoreOffset = false
 
     local damageDiff = (newDamage - damage)
     local damageMult = damageDiff/HUGE_GROWTH_DAMAGE_UP
 
     local tearsDiff = (newTears - tears)
-    local tearsMult = tearsDiff/ANTIGRAV_TEARS_UP
-
+    local tearsMult = tearsDiff/LUNA_TEARS_UP
+    
+    -- The following multipliers apply before huge growth so they have to be added manually
     if player:GetEffects():HasCollectibleEffect(CollectibleType.COLLECTIBLE_MEGA_MUSH) then
         damageMult = damageMult * 4
     end
@@ -270,7 +305,7 @@ function StatMult:GetStatMultipliers(player)
         evalRockBottom = false
     end
 
-    return {DamageMult = damageMult, TearsMult = tearsMult}
+    return {DamageMult = damageMult, TearsMult = tearsMult}, highestRecordedCap
 
 end
 
@@ -303,9 +338,10 @@ mod:AddCallback(ModCallbacks.MC_POST_PEFFECT_UPDATE, function(_, player)
 
     if pendingMultiplierUpdate[index] and pendingMultiplierUpdate[index] == true then
         if Input.IsActionPressed(ButtonAction.ACTION_MAP, player.ControllerIndex) then
-            local stats = StatMult:GetStatMultipliers(player)
-            playersDamageMult[player:GetPlayerIndex()] = stats.DamageMult
-            playersTearsMult[player:GetPlayerIndex()] = stats.TearsMult
+            local stats, tearCap = StatMult:GetStatMultipliers(player)
+            playersDamageMult[index] = stats.DamageMult
+            playersTearsMult[index] = stats.TearsMult
+            playersTearCap[index] = tearCap
         end
         pendingMultiplierUpdate[index] = false
     end
@@ -366,7 +402,7 @@ mod:AddPriorityCallback(ModCallbacks.MC_EVALUATE_CACHE, math.huge, StatMult.Eval
 ---@param player EntityPlayer
 ---@param stat integer
 ---@return Vector
-function StatMult:GetStatRenderPos(player, stat)
+function StatMult:GetStatRenderPos(player, stat, tearCapOffset)
 
     local baseXPos = 40
     local baseYPos = 88
@@ -413,6 +449,10 @@ function StatMult:GetStatRenderPos(player, stat)
         baseYPos = baseYPos + 16
     end
 
+    if tearCapOffset then
+        baseXPos = baseXPos + tearCapOffset
+    end
+
     -- if duration <= STAT_COUNTER_MOVEMENT_DURATION then
     --     local percent = duration / STAT_COUNTER_MOVEMENT_DURATION
     --     local movementPercent = TSIL.Utils.Easings.EaseOutSine(percent)
@@ -440,9 +480,9 @@ function StatMult:GetStatRenderPos(player, stat)
 
         if i == stat then return Vector(baseXPos, baseYPos) end
 
-            if PlayerManager.IsCoopPlay() and
-            not (Isaac.GetPlayer():GetPlayerType() == PlayerType.PLAYER_JACOB
-                or Isaac.GetPlayer():GetPlayerType() == PlayerType.PLAYER_ESAU) then
+        if PlayerManager.IsCoopPlay() and
+         not (Isaac.GetPlayer():GetPlayerType() == PlayerType.PLAYER_JACOB
+         or Isaac.GetPlayer():GetPlayerType() == PlayerType.PLAYER_ESAU) then
             baseYPos = baseYPos + 14
         else
             if i == 1 and player:GetPlayerType() == PlayerType.PLAYER_JACOB then

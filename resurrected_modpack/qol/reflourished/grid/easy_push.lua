@@ -32,6 +32,8 @@ end
 
 function EasyPush:PushObject(player, collider, low)
 
+    local dropPressed = Input.GetActionValue(ButtonAction.ACTION_DROP, player.ControllerIndex) == 1.0
+    if dropPressed then return end
     if not ((collider.Type == EntityType.ENTITY_MOVABLE_TNT) or (collider.Type == EntityType.ENTITY_PICKUP and collider.Variant == PickupVariant.PICKUP_BOMBCHEST)) then return end
     if not low then return end
 
@@ -44,12 +46,12 @@ function EasyPush:PushObject(player, collider, low)
     local angle = (player.Position - tnt.Position):GetAngleDegrees()
     angle = (angle + 360) % 360
 
-    tnt.Velocity = getDir(angle):Resized(player.Velocity:Length() * 1.65)
+    tnt.Velocity = getDir(angle):Resized(player.Velocity:Length() * 1.55)
 
     local overlap = (player.Position - tnt.Position):Length() - (player.Size + tnt.Size)
 
     --print(overlap)
-    player.Velocity = player.Velocity + getDir(angle):Resized(math.max(-2, math.min(2, overlap)))
+    player.Velocity = player.Velocity + getDir(angle):Resized(math.max(-3, math.min(3, overlap)))
 
     return true
 end

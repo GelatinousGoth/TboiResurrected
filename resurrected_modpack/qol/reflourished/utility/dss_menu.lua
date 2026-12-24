@@ -23,6 +23,11 @@ IsaacReflourished.RFSettingsDefaults = {
     AccursedSameAltCurse            = 1,
     AccursedGuppysEye               = 2,
 
+    -- floor trapdoors
+    FloorTrapdoorAltDoorBossStyle = 1,
+    FloorTrapdoorAltDoorSecretExitStyle = 2,
+    FloorTrapdoorsRedEndingChest = 2,
+
     -- instant poops + fires
     OneHitRedFires                  = 1,
     OneHitRedPoops                  = 1,
@@ -49,14 +54,19 @@ IsaacReflourished.RFSettingsDefaults = {
     -- stat multiplier display
     StatMultCalcMethod              = 1,
     StatMultShowDamage              = 2,
-    StatMultShowTears               = 2,
+    StatMultShowTears               = 1,
+    StatMultShowCap                 = 2,
 
     -- i'm excited pill timer
     ExcitedTimerShowSeconds         = 1,
     ExcitedTimerDisplayPos          = 1,
+    ExcitedTimerFadeOut             = 2,
 
     -- reworked curse of the lost
     ReworkedLostCurseMapItems       = 2,
+
+    -- sleep for cracked key
+    SleepCrackedKeyRemoveConsumable = 1,
 
     -- centered fallen angels
     CenteredAngelsSpawnPos          = 1,
@@ -441,7 +451,7 @@ directory.toggles = {
             tooltip = {strset = {"adds a counter", "that tracks", "the current", "wave in", "boss rush"}}
         },
         {
-            str = "stat mult display",
+            str = "hidden stat display",
             choices = {"disabled", "enabled"},
             setting = 2,
             variable = "statMultiplierDisplayEnabled",
@@ -451,7 +461,7 @@ directory.toggles = {
             store = function (var)
                 getSaveData().Toggles.StatMultiplierDisplayEnabled = var
             end,
-            tooltip = {strset = {"holding tab", "shows your", "damage and", "tears multiplier"}}
+            tooltip = {strset = {"holding tab", "shows your", "stat multipliers", "and the", "tear cap"}}
         },
         smallSpace,
         {
@@ -672,18 +682,76 @@ directory.toggles = {
             str = "mega satan void portal",
             fsize = 2,
             choices = {"disabled", "enabled"},
-            setting = 2,
+            setting = 1,
             variable = "noMegaSatanAutoCutsceneEnabled",
             load = function ()
-                return getSaveData().Toggles.NoMegaSatanAutoCutsceneEnabled or 2
+                return getSaveData().Toggles.NoMegaSatanAutoCutsceneEnabled or 1
             end,
             store = function (var)
                 getSaveData().Toggles.NoMegaSatanAutoCutsceneEnabled = var
             end,
-            tooltip = {strset = {"the void portal", "after killing", "mega satan", "appears 50%", "of the time", "or 100% if", "hush is killed.", "cutscene wont", "auto play"
-}}
+            tooltip = {strset = {"the void portal", "after killing", "mega satan", "appears 50%", "of the time", "or 100% if", "hush is killed.", "cutscene wont", "auto play"}}
         },
-
+        smallSpace,
+        {
+            str = "max pickup protection",
+            fsize = 2,
+            choices = {"disabled", "enabled"},
+            setting = 2,
+            variable = "maxPickupEnabled",
+            load = function ()
+                return getSaveData().Toggles.MaxPickupEnabled or 2
+            end,
+            store = function (var)
+                getSaveData().Toggles.MaxPickupEnabled = var
+            end,
+            tooltip = {strset = {"prevents", "collecting", "pickups", "when at the", "pickup cap.", "override by", "holding drop"}}
+        },
+        smallSpace,
+        {
+            str = "boss rush restarts",
+            fsize = 2,
+            choices = {"disabled", "enabled"},
+            setting = 2,
+            variable = "bossRushRestartEnabled",
+            load = function ()
+                return getSaveData().Toggles.BossRushRestartEnabled or 1
+            end,
+            store = function (var)
+                getSaveData().Toggles.BossRushRestartEnabled = var
+            end,
+            tooltip = {strset = {"lets you", "reattempt", "boss rush", "if you left", "the room and", "came back", "(doesn't", "affect closing", "timer)"}}
+        },
+        smallSpace,
+        {
+            str = "enemy blood donations",
+            fsize = 2,
+            choices = {"disabled", "enabled"},
+            setting = 2,
+            variable = "enemyBloodDonationsEnabled",
+            load = function ()
+                return getSaveData().Toggles.EnemyBloodDonationsEnabled or 1
+            end,
+            store = function (var)
+                getSaveData().Toggles.EnemyBloodDonationsEnabled = var
+            end,
+            tooltip = {strset = {"enemies", "activate", "blood", "donation", "machines when", "touching them"}}
+        },
+        smallSpace,
+        {
+            str = "second angel guarantee",
+            fsize = 2,
+            choices = {"disabled", "enabled"},
+            setting = 2,
+            variable = "secondAngelGuaranteeEnabled",
+            load = function ()
+                return getSaveData().Toggles.SecondAngelGuaranteeEnabled or 1
+            end,
+            store = function (var)
+                getSaveData().Toggles.SecondAngelGuaranteeEnabled = var
+            end,
+            tooltip = {strset = {"lets you", "guarantee", "angel rooms", "by skipping", "devil deals"}}
+        },
         {
             str = "",
             nosel = true
@@ -777,6 +845,45 @@ directory.settings = {
                 getSaveData().RFSettings.AccursedGuppysEye = var
             end,
             tooltip = {strset = {"trapdoors will", "still have", "smoke when", "cursed, but", "won't show", "which curse", "without", "guppy's eye"}}
+        },
+        bigSpace,
+
+        -- floor trapdoors
+        {
+            str = "-floor trapdoors-",
+            nosel = true,
+            fsize = 2
+        },
+        smallSpace,
+        {
+            str = "alt path trapdoor style in boss rooms",
+            fsize = 1,
+            choices = {"small", "large (vanilla)"},
+            setting = IsaacReflourished.RFSettingsDefaults.FloorTrapdoorAltDoorBossStyle,
+            variable = "FloorTrapdoorAltDoorBossStyle",
+            load = function ()
+                return getSaveData().RFSettings.FloorTrapdoorAltDoorBossStyle
+                    or IsaacReflourished.RFSettingsDefaults.FloorTrapdoorAltDoorBossStyle
+            end,
+            store = function (var)
+                getSaveData().RFSettings.FloorTrapdoorAltDoorBossStyle = var
+            end,
+            tooltip = {strset = {"how trapdoors", "to the", "alt path", "look when in", "boss rooms"}}
+        },
+        {
+            str = "alt path trapdoor style in secret exits",
+            fsize = 1,
+            choices = {"small", "large (vanilla)"},
+            setting = IsaacReflourished.RFSettingsDefaults.FloorTrapdoorAltDoorSecretExitStyle,
+            variable = "FloorTrapdoorAltDoorSecretExitStyle",
+            load = function ()
+                return getSaveData().RFSettings.FloorTrapdoorAltDoorSecretExitStyle
+                    or IsaacReflourished.RFSettingsDefaults.FloorTrapdoorAltDoorSecretExitStyle
+            end,
+            store = function (var)
+                getSaveData().RFSettings.FloorTrapdoorAltDoorSecretExitStyle = var
+            end,
+            tooltip = {strset = {"how trapdoors", "to the", "alt path", "look when in", "secret exits"}}
         },
         bigSpace,
 
@@ -1001,13 +1108,13 @@ directory.settings = {
 
         -- stat multiplier display
         {
-            str = "-stat multiplier display-",
+            str = "-hidden stat display-",
             nosel = true,
             fsize = 2
         },
         smallSpace,
         {
-            str = "multiplier calculation method",
+            str = "stat calculation method",
             fsize = 1,
             choices = {"accurate", "fast"},
             setting = IsaacReflourished.RFSettingsDefaults.StatMultCalcMethod,
@@ -1051,6 +1158,21 @@ directory.settings = {
             end,
             tooltip = {strset = {"if the player's", "tear", "multiplier", "should be", "shown when", "holding the", "map button"}}
         },
+        {
+            str = "show tears cap (requires accurate)",
+            fsize = 1,
+            choices = {"disabled", "enabled"},
+            setting = IsaacReflourished.RFSettingsDefaults.StatMultShowCap,
+            variable = "StatMultShowCap",
+            load = function ()
+                return getSaveData().RFSettings.StatMultShowCap
+                    or IsaacReflourished.RFSettingsDefaults.StatMultShowCap
+            end,
+            store = function (var)
+                getSaveData().RFSettings.StatMultShowCap = var
+            end,
+            tooltip = {strset = {"show the", "tear cap when", "holding the", "map button.", "!calculation", "method must", "be set to", "accurate to", "work!"}}
+        },
         bigSpace,
 
         -- i'm excited pill timer
@@ -1090,6 +1212,21 @@ directory.settings = {
             end,
             tooltip = {strset = {"where the", "i'm excited", "pill timer icon", "should appear"}}
         },
+        {
+            str = "auto fade out timer",
+            fsize = 1,
+            choices = {"disabled", "enabled"},
+            setting = IsaacReflourished.RFSettingsDefaults.ExcitedTimerFadeOut,
+            variable = "ExcitedTimerDisplayPos",
+            load = function ()
+                return getSaveData().RFSettings.ExcitedTimerFadeOut
+                    or IsaacReflourished.RFSettingsDefaults.ExcitedTimerFadeOut
+            end,
+            store = function (var)
+                getSaveData().RFSettings.ExcitedTimerDisplayPos = var
+            end,
+            tooltip = {strset = {"only show", "timer display", "when holding", "map, or", "when close", "to activating"}}
+        },
         bigSpace,
 
         -- reworked curse of the lost
@@ -1113,6 +1250,30 @@ directory.settings = {
                 getSaveData().RFSettings.ReworkedLostCurseMapItems = var
             end,
             tooltip = {strset = {"if mapping", "items should", "still work", "during curse", "of the lost"}}
+        },
+        bigSpace,
+
+        -- sleep for cracked key
+        {
+            str = "-sleep for cracked key-",
+            nosel = true,
+            fsize = 2
+        },
+        smallSpace,
+        {
+            str = "delete held consumable when sleeping",
+            fsize = 1,
+            choices = {"disabled", "enabled"},
+            setting = IsaacReflourished.RFSettingsDefaults.SleepCrackedKeyRemoveConsumable,
+            variable = "SleepCrackedKeyRemoveConsumable",
+            load = function ()
+                return getSaveData().RFSettings.SleepCrackedKeyRemoveConsumable
+                    or IsaacReflourished.RFSettingsDefaults.SleepCrackedKeyRemoveConsumable
+            end,
+            store = function (var)
+                getSaveData().RFSettings.SleepCrackedKeyRemoveConsumable = var
+            end,
+            tooltip = {strset = {"prevents", "bringing both", "a card and", "a cracked key", "to home like", "in vanilla"}}
         },
         bigSpace,
 

@@ -18,7 +18,23 @@ local FLOOR_TO_GFX = {
     UTERO = "trapdoor_utero.png",
     SCARRED_WOMB = "trapdoor_scarredwomb.png",
     SHEOL = "trapdoor_sheol.png",
-    SHOP = "trapdoor_shop.png"
+    SHOP = "trapdoor_shop.png",
+    DOWNPOUR = "small_trapdoor_downpour.png",
+    DROSS = "small_trapdoor_dross.png",
+    MINES = "small_trapdoor_mines.png",
+    ASHPIT = "small_trapdoor_ASHPIT.png",
+    MAUSOLEUM = "small_trapdoor_mausoleum.png",
+    GEHENNA = "small_trapdoor_gehenna.png",
+    BOILER = "small_trapdoor_boiler.png",
+    GROTTO = "small_trapdoor_grotto.png",
+    BIG_DOWNPOUR = "trapdoor_downpour.png",
+    BIG_DROSS = "trapdoor_dross.png",
+    BIG_MINES = "trapdoor_mines.png",
+    BIG_ASHPIT = "trapdoor_ashpit.png",
+    BIG_MAUSOLEUM = "trapdoor_mausoleum.png",
+    BIG_GEHENNA = "trapdoor_gehenna.png",
+    BIG_BOILER = "trapdoor_boiler.png",
+    BIG_GROTTO = "trapdoor_grotto.png",
 }
 
 local FLOOR_TO_ANM2 = {
@@ -27,12 +43,21 @@ local FLOOR_TO_ANM2 = {
     DEPTHS = "trapdoor_depths.anm2",
     WOMB = "trapdoor_wombhole.anm2",
     SHEOL = "trapdoor_sheol.anm2",
+    DOWNPOUR = "small_trapdoor_downpour.anm2",
+    MINES = "small_trapdoor_mines.anm2",
+    MAUSOLEUM = "small_trapdoor_mausoleum.anm2",
+    BOILER = "small_trapdoor_boiler.anm2",
+    BIG_DOWNPOUR = "grid/trapdoor_downpour.anm2",
+    BIG_MINES = "grid/trapdoor_mines.anm2",
+    BIG_MAUSOLEUM = "grid/trapdoor_mausoleum.anm2",
 }
 
 ---@param stageID LevelStage
 ---@param stageType StageType
 function FloorTrapdoors:GetFloorGFX(stageID, stageType)
-    if stageType == StageType.STAGETYPE_REPENTANCE_B or stageType == StageType.STAGETYPE_REPENTANCE then return nil end
+
+    local inBossRoom = Game():GetRoom():GetType() == RoomType.ROOM_BOSS
+    local bigTrapdoorStyle = IsaacReflourished:GetSettingsValue("FloorTrapdoorAltDoorBossStyle") == 2
 
     if Game():IsGreedMode() then
         return FloorTrapdoors:GetGreedFloorGFX(stageID, stageType)
@@ -43,6 +68,18 @@ function FloorTrapdoors:GetFloorGFX(stageID, stageType)
             return FLOOR_TO_GFX.CELLAR
         elseif stageType == StageType.STAGETYPE_AFTERBIRTH then
             return FLOOR_TO_GFX.BURNING_BASEMENT
+        elseif stageType == StageType.STAGETYPE_REPENTANCE then
+            if inBossRoom and bigTrapdoorStyle then
+                return FLOOR_TO_GFX.BIG_DOWNPOUR, FLOOR_TO_ANM2.BIG_DOWNPOUR
+            else
+                return FLOOR_TO_GFX.DOWNPOUR, FLOOR_TO_ANM2.DOWNPOUR
+            end
+        elseif stageType == StageType.STAGETYPE_REPENTANCE_B then
+            if inBossRoom and bigTrapdoorStyle then
+                return FLOOR_TO_GFX.BIG_DROSS, FLOOR_TO_ANM2.BIG_DOWNPOUR
+            else
+                return FLOOR_TO_GFX.DROSS, FLOOR_TO_ANM2.DOWNPOUR
+            end
         end
     elseif stageID == LevelStage.STAGE2_1 or stageID == LevelStage.STAGE2_2 then
         if stageType == StageType.STAGETYPE_ORIGINAL then
@@ -51,6 +88,18 @@ function FloorTrapdoors:GetFloorGFX(stageID, stageType)
             return FLOOR_TO_GFX.CATACOMBS, FLOOR_TO_ANM2.CAVES
         elseif stageType == StageType.STAGETYPE_AFTERBIRTH then
             return FLOOR_TO_GFX.FLOODED_CAVES, FLOOR_TO_ANM2.CAVES
+        elseif stageType == StageType.STAGETYPE_REPENTANCE then
+            if inBossRoom and bigTrapdoorStyle then
+                return FLOOR_TO_GFX.BIG_MINES, FLOOR_TO_ANM2.BIG_MINES
+            else
+                return FLOOR_TO_GFX.MINES, FLOOR_TO_ANM2.MINES
+            end
+        elseif stageType == StageType.STAGETYPE_REPENTANCE_B then
+            if inBossRoom and bigTrapdoorStyle then
+                return FLOOR_TO_GFX.BIG_ASHPIT, FLOOR_TO_ANM2.BIG_MINES
+            else
+                return FLOOR_TO_GFX.ASHPIT, FLOOR_TO_ANM2.MINES
+            end
         end
     elseif stageID == LevelStage.STAGE3_1 or stageID == LevelStage.STAGE3_2 then
         if stageType == StageType.STAGETYPE_ORIGINAL then
@@ -59,6 +108,18 @@ function FloorTrapdoors:GetFloorGFX(stageID, stageType)
             return FLOOR_TO_GFX.NECROPOLIS, FLOOR_TO_ANM2.DEPTHS
         elseif stageType == StageType.STAGETYPE_AFTERBIRTH then
             return FLOOR_TO_GFX.DANK_DEPTHS, FLOOR_TO_ANM2.DEPTHS
+        elseif stageType == StageType.STAGETYPE_REPENTANCE then
+            if inBossRoom and bigTrapdoorStyle then
+                return FLOOR_TO_GFX.BIG_MAUSOLEUM, FLOOR_TO_ANM2.BIG_MAUSOLEUM
+            else
+                return FLOOR_TO_GFX.MAUSOLEUM, FLOOR_TO_ANM2.MAUSOLEUM
+            end
+        elseif stageType == StageType.STAGETYPE_REPENTANCE_B then
+            if inBossRoom and bigTrapdoorStyle then
+                return FLOOR_TO_GFX.BIG_GEHENNA, FLOOR_TO_ANM2.BIG_MAUSOLEUM
+            else
+                return FLOOR_TO_GFX.GEHENNA, FLOOR_TO_ANM2.MAUSOLEUM
+            end
         end
     elseif stageID == LevelStage.STAGE4_1 or stageID == LevelStage.STAGE4_2 then
         if stageType == StageType.STAGETYPE_ORIGINAL then
@@ -122,7 +183,9 @@ function FloorTrapdoors:TrapdoorSpawn(trapdoor)
 
     if trapdoor:GetVariant() == 1 then return end --Exclude void trapdoors
     local level = Game():GetLevel()
-    if level:GetCurrentRoomDesc().GridIndex == GridRooms.ROOM_SECRET_EXIT_IDX then return end
+    if level:GetCurrentRoomDesc().GridIndex == GridRooms.ROOM_SECRET_EXIT_IDX 
+        and IsaacReflourished:GetSettingsValue("FloorTrapdoorAltDoorSecretExitStyle") == 2 then return end
+
     if StageAPI and StageAPI:InNewStage() then return end -- StageAPI floors don't follow vanilla next stage algorithm
     local nextStage, nextStageType = utility:GetNextStage(level)
 
@@ -144,7 +207,8 @@ mod:AddCallback(ModCallbacks.MC_POST_GRID_ENTITY_SPAWN, FloorTrapdoors.TrapdoorS
 
 function FloorTrapdoors:PostNewRoom()
     local level = Game():GetLevel()
-    if level:GetCurrentRoomDesc().GridIndex == GridRooms.ROOM_SECRET_EXIT_IDX then return end
+    if level:GetCurrentRoomDesc().GridIndex == GridRooms.ROOM_SECRET_EXIT_IDX 
+        and IsaacReflourished:GetSettingsValue("FloorTrapdoorAltDoorSecretExitStyle") == 2 then return end
     if StageAPI and StageAPI:InNewStage() then return end
 
     local room = Game():GetRoom()

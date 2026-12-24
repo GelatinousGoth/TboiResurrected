@@ -289,8 +289,10 @@ function FloorAltIndicators:ReloadDoorSprites()
             if sheet then
                 local sprite = door:GetSprite()
 
-                for layer = 0, sprite:GetLayerCount()-2 do --exclude layer 4 the heart sprite
-                    sprite:ReplaceSpritesheet(layer, sheet)
+                for layer = 0, sprite:GetLayerCount()-1 do
+                    if layer ~= 4 then --Exclude layer 4, the heart/key layer
+                        sprite:ReplaceSpritesheet(layer, sheet)
+                    end
                 end
 
                 sprite:LoadGraphics()

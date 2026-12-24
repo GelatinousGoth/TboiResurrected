@@ -111,18 +111,21 @@ mod:AddCallback(ModCallbacks.MC_POST_TRIGGER_COLLECTIBLE_REMOVED, InstantPoop.ch
 ---------------------------------------------------------------------------------
 
 --Function used to destroy poops on their update  
+---@param gridEntityPoop GridEntityPoop
 function InstantPoop:onGridEntityPoopUpdate(gridEntityPoop)		--works only if there are poops in the room
-	local allowinHostileRooms = IsaacReflourished:GetSettingsValue("OneHitHostileRooms") == 2
-	if allowinHostileRooms or (Game():GetRoom():IsClear() and Game():GetRoom():GetAliveEnemiesCount() == 0 and not Isaac.GetPlayer():HasCurseMistEffect()) then
-		if gridEntityPoop.State ~= 0 and gridEntityPoop.State ~= 1000  then	--state == 0 -> non-damaged poop. state == 1000 -> destroyed poop 
-			local allowRedPoop = IsaacReflourished:GetSettingsValue("OneHitRedPoops") == 2
-			if gridEntityPoop:GetVariant() == GridPoopVariant.RED then
-				if not allowRedPoop then return end
-			end
-			InstantPoop:Destroy(gridEntityPoop, "poop", false, false)									--:Destroy(boolean Immediate)
-		end
-	end
+	local state = gridEntityPoop.State
+	if state == 1000 then return end --Destroyed
+	if state == 0 then return end	--Untouched
+	if Isaac.GetPlayer():HasCurseMistEffect() then return end
 
+	local allowinHostileRooms = IsaacReflourished:GetSettingsValue("OneHitHostileRooms") == 2
+	if allowinHostileRooms or (Game():GetRoom():IsClear() and Game():GetRoom():GetAliveEnemiesCount() == 0) then
+		local allowRedPoop = IsaacReflourished:GetSettingsValue("OneHitRedPoops") == 2
+		if gridEntityPoop:GetVariant() == GridPoopVariant.RED then
+			if not allowRedPoop then return end
+		end
+		InstantPoop:Destroy(gridEntityPoop, "poop", false, false)		--:Destroy(boolean Immediate)
+	end
 end
 
 ---------------------------------------------------------------------------------

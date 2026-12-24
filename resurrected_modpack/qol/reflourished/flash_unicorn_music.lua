@@ -156,7 +156,16 @@ function UnicornMusic:EffectRemoved(player, itemConfigItem)
 
     if not mmcTrackPlaying and not stageAPITrackPlaying then
         Isaac.CreateTimer(function()
-            Game():GetRoom():PlayMusic()
+            if Ambush.GetCurrentWave() then
+                if Game():GetRoom():GetType() == RoomType.ROOM_CHALLENGE then
+                    music:Play(Music.MUSIC_CHALLENGE_FIGHT, 0.0)
+                elseif Game():GetRoom():GetType() == RoomType.ROOM_BOSSRUSH then
+                    music:Play(Music.MUSIC_BOSS_RUSH, 0.0)
+                end
+                music:VolumeSlide(1, 0.04)
+            else
+                Game():GetRoom():PlayMusic()
+            end
             music:ResetPitch()
             --music:VolumeSlide(1, 0.04)
         end,10, 1, true)

@@ -4,9 +4,23 @@ local mod = IsaacReflourished
 IsaacReflourished.RunLogger = {}
 local RunLogger = IsaacReflourished.RunLogger
 
+local enums = IsaacReflourished.Enums
+
 local saveMan = IsaacReflourished.SaveManager
 
 local lang = Options.Language
+
+local elementToLayer = {
+    [0] = 5, --Items
+    [1] = 5, --Endings (share the same layer in the anm2)
+    [2] = 8, --Secrets
+    [3] = 3, --Bestiary
+    [4] = 13, --Online
+    [5] = 14, --Records 
+}
+if REPENTANCE_PLUS then
+    elementToLayer[4] = 13
+end
 
 
 local function framesToTime(frameCount)
@@ -24,7 +38,8 @@ local function getItemName(id)
     else
         local name = Isaac.GetItemConfig():GetCollectible(id) 
                     and Isaac.GetItemConfig():GetCollectible(id).Name
-                    and Isaac.GetLocalizedString("Items", Isaac.GetItemConfig():GetCollectible(id).Name, "en_us")
+                    and (Isaac.GetLocalizedString("Items", Isaac.GetItemConfig():GetCollectible(id).Name, lang) 
+                    or Isaac.GetLocalizedString("Items", Isaac.GetItemConfig():GetCollectible(id).Name, "en_us"))
         if name then
             return name
         else
@@ -43,6 +58,22 @@ mod:AddCallback(ModCallbacks.MC_POST_SAVESLOT_LOAD, function(_, slot, isSelected
             save.Records = {}
         end
     end
+    local page = StatsMenu.GetStatsMenuSprite()
+    if not page then return end
+    -- if page:GetFilename() == "gfx/ui/main menu/StatsMenu.anm2" or page:GetFilename() == "gfx/ui/main menu/statsmenu.anm2" then
+    --     if RunLogger.SupportedLanguages[lang] then
+    --         page:Load("gfx/ui/main menu/translations/statsmenu_" .. lang .. ".anm2", true)
+    --     else
+    --         page:Load("gfx/ui/main menu/statsmenu_new.anm2", true)
+    --     end
+    --     page:Play("Idle", true)
+    -- end
+    local records = saveMan.Utility.IsDataInitialized(true) and saveMan.GetPersistentSave() and saveMan.GetPersistentSave().Records and #saveMan.GetPersistentSave().Records > 0
+    if not records then
+        page:SetLayerFrame(elementToLayer[RunLogger.CONFIG.RecordsStatsMenuIndex], 1)
+    else
+        page:SetLayerFrame(elementToLayer[RunLogger.CONFIG.RecordsStatsMenuIndex], 0)
+    end
 end)
 
 mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, function(_, isContinued)
@@ -50,7 +81,7 @@ mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, function(_, isContinued)
     local game = Game()
     local runSave = saveMan.GetRunSave()
     local stageName = game:GetLevel():GetName()
-    if StageAPI and StageAPI.CurrentStage and StageAPI.CurrentStage:GetDisplayName() then
+    if StageAPI and StageAPI.CurrentStage and StageAPI.CurrentStage:_GetDisplayName() then
         stageName = StageAPI.CurrentStage:GetDisplayName()
     end
     runSave.RunRecord = {
@@ -129,6 +160,8 @@ function RunLogger:SaveRecord(gameOver)
 
     local itemCount = 0
 
+    local maxItemsStored = 159
+
     local realPlayers = {}
     for i = #PlayerManager.GetPlayers(), 1, -1 do
         local player = PlayerManager.GetPlayers()[i]
@@ -136,10 +169,19 @@ function RunLogger:SaveRecord(gameOver)
             itemCount = itemCount + player:GetCollectibleCount()
             realPlayers[i] = player
             for _, historyItem in pairs(player:GetHistory():GetCollectiblesHistory()) do
-                if not historyItem:IsTrinket() then
-                    local name = getItemName(historyItem:GetItemID())
+                if not historyItem:IsTrinket() and maxItemsStored > 0 then
+                    local id = historyItem:GetItemID()
+                    local name
+                    if id and id < CollectibleType.NUM_COLLECTIBLES then
+                        -- Vanilla item
+                        name = tostring(id)
+                    else
+                        -- Modded
+                        name = getItemName(id)
+                    end
                     if name ~= favoriteItem then
                         table.insert(record.items, name)
+                        maxItemsStored = maxItemsStored - 1
                     end
                 end
             end
@@ -185,10 +227,12 @@ end)
 
 
 mod:AddCallback(ModCallbacks.MC_POST_CHALLENGE_DONE, function(_, challenge)
+    if not Isaac.IsInGame() then return end
     RunLogger:SaveRecord(false)
 end)
 
 mod:AddCallback(ModCallbacks.MC_POST_COMPLETION_EVENT, function(_, mark)
+    if not Isaac.IsInGame() then return end --might not be necessary
     local runSave = saveMan.GetRunSave()
     runSave.RunRecord = runSave.RunRecord or {}
     local record = runSave.RunRecord
@@ -232,14 +276,23 @@ mod:AddCallback(ModCallbacks.MC_POST_ADD_COLLECTIBLE, function(_, item, charge, 
 end)
 
 mod:AddCallback(ModCallbacks.MC_PRE_USE_ITEM, function(_, item, rng, player, flags, slot)
+    if not item then return end
     if slot == -1 then return end
     local runSave = saveMan.GetRunSave()
     if not runSave then return end
 
-    local itemName = getItemName(item)
-    runSave.UsedItems = runSave.UsedItems or {}
-    local usedItems = runSave.UsedItems
-    usedItems[itemName] = (usedItems[itemName] or 0) + 1
+    if item < CollectibleType.NUM_COLLECTIBLES then
+        -- Vanilla item
+        local id = tostring(item)
+        runSave.UsedItems = runSave.UsedItems or {}
+        local usedItems = runSave.UsedItems
+        usedItems[id] = (usedItems[id] or 0) + 1
+    else
+        local itemName = getItemName(item)
+        runSave.UsedItems = runSave.UsedItems or {}
+        local usedItems = runSave.UsedItems
+        usedItems[itemName] = (usedItems[itemName] or 0) + 1
+    end
 end)
 
 
@@ -278,9 +331,9 @@ local COMPLETION_MARK_LAYERS = {
 RunLogger.CONFIG = {
     RecordsMenuType = 346, -- change back to 346
     RecordsStatsMenuIndex = REPENTANCE_PLUS and 5 or 4,
-    PagePosition = Vector(700, 600), --(high right, high down)
+    PagePosition = Vector(1674, 615), --(high right, high down)
     RightPageOffset = Vector(215, 0),
-    ViewportOffset = Vector(439.5, -1570), --(low moves camera right, low moves camera down)
+    ViewportOffset = Vector(331.5, -1571.8), --(low moves camera right, low moves camera down)
     LeftPage = {
         EntriesPerPage = 10,
         PageSize = Vector(215, 226),
@@ -386,6 +439,10 @@ else
 end
 recordsPageSprite:Play("Idle", true)
 
+local doodlesSprite = Sprite()
+doodlesSprite:Load("gfx/ui/main menu/records_menu_doodles.anm2", true)
+doodlesSprite:Play("Idle", true)
+
 local cursorSprite = Sprite()
 cursorSprite:Load("gfx/ui/main menu/cursor.anm2", true)
 
@@ -405,7 +462,6 @@ function RunLogger:RenderStatsMenu()
         return
     end
 
-
     if menu ~= MainMenuType.STATS then return end
     if not wasStatsMenuOpen then
         wasStatsMenuOpen = true
@@ -417,6 +473,7 @@ function RunLogger:RenderStatsMenu()
 
 
     local page = StatsMenu.GetStatsMenuSprite()
+    --StatsMenu.GetStatsMenuSprite():SetLayerFrame(14, 1)
     if page:GetFilename() == "gfx/ui/main menu/StatsMenu.anm2" or page:GetFilename() == "gfx/ui/main menu/statsmenu.anm2" then
         if RunLogger.SupportedLanguages[lang] then
             page:Load("gfx/ui/main menu/translations/statsmenu_" .. lang .. ".anm2", true)
@@ -424,6 +481,12 @@ function RunLogger:RenderStatsMenu()
             page:Load("gfx/ui/main menu/statsmenu_new.anm2", true)
         end
         page:Play("Idle", true)
+        local records = saveMan.Utility.IsDataInitialized(true) and saveMan.GetPersistentSave() and saveMan.GetPersistentSave().Records and #saveMan.GetPersistentSave().Records > 0
+        if not records then
+            page:SetLayerFrame(elementToLayer[RunLogger.CONFIG.RecordsStatsMenuIndex], 1)
+        else
+            page:SetLayerFrame(elementToLayer[RunLogger.CONFIG.RecordsStatsMenuIndex], 0)
+        end
     end
         -- local lang = "kr"
         -- if RunLogger.SupportedLanguages[lang] then
@@ -435,21 +498,52 @@ function RunLogger:RenderStatsMenu()
     MenuManager.SetInputMask(config.InputMask.StatsMenu)
 
     local selected = StatsMenu.GetSelectedElement()
-    if Input.IsActionTriggered(ButtonAction.ACTION_MENUUP, -1) or Input.IsActionTriggered(ButtonAction.ACTION_MENUDOWN, -1) then
-        local elementSetTo
-        if Input.IsActionTriggered(ButtonAction.ACTION_MENUUP, -1) then
-            elementSetTo = selected - 1
-        elseif Input.IsActionTriggered(ButtonAction.ACTION_MENUDOWN, -1) then
-            elementSetTo = selected + 1
-        end
-        if elementSetTo then
-            if elementSetTo < 0 then
-                elementSetTo = config.RecordsStatsMenuIndex
-            elseif elementSetTo > config.RecordsStatsMenuIndex then
-                elementSetTo = 0
+    local maxIndex = config.RecordsStatsMenuIndex
+
+    local function IsElementActive(index)
+        local layerID = elementToLayer[index]
+        local layer = layerID and page:GetLayer(layerID)
+        local frameData = layer and page:GetLayerFrameData(layerID)
+
+        return not frameData or frameData:GetStartFrame() <= 0
+    end
+
+    local function FindActiveElement(index, direction)
+        for _ = 0, maxIndex do
+            -- Wrap around
+            if index < 0 then
+                index = maxIndex
+            elseif index > maxIndex then
+                index = 0
             end
-            StatsMenu.SetSelectedElement(elementSetTo)
+
+            if IsElementActive(index) then
+                return index
+            end
+
+            index = index + direction
         end
+
+        return selected
+    end
+
+    -- Correct an inactive current selection
+    if not IsElementActive(selected) then
+        selected = FindActiveElement(selected + 1, 1)
+        StatsMenu.SetSelectedElement(selected)
+    end
+
+    -- Handle directional input
+    local direction
+    if Input.IsActionTriggered(ButtonAction.ACTION_MENUUP, -1) then
+        direction = -1
+    elseif Input.IsActionTriggered(ButtonAction.ACTION_MENUDOWN, -1) then
+        direction = 1
+    end
+
+    if direction then
+        local elementSetTo = FindActiveElement(selected + direction, direction)
+        StatsMenu.SetSelectedElement(elementSetTo)
     end
 
     if Input.IsActionTriggered(ButtonAction.ACTION_MENUCONFIRM, -1) and selected == config.RecordsStatsMenuIndex then
@@ -469,11 +563,13 @@ mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, RunLogger.RenderStatsMenu)
 function RunLogger:RenderRecordsMenu()
 
     local renderPos = Isaac.WorldToMenuPosition(MainMenuType.STATS, config.PagePosition)
+    doodlesSprite:Render(renderPos)
+
     recordsPageSprite:Render(renderPos)
 
     if not saveMan.Utility.IsDataInitialized(true) then return end
-    local records = saveMan.GetPersistentSave() and saveMan.GetPersistentSave().Records
-    if not records then return end
+
+    local records = saveMan.GetPersistentSave() and saveMan.GetPersistentSave().Records or {}
 
     local sel = records[selectedIndex] or records[1] or { seed = "-", time = "-", score = 0, marks = {}}
     RunLogger:RenderLeftPanel(records, renderPos)
@@ -648,7 +744,11 @@ end
 
 
 local spriteFont = Font()
-spriteFont:Load("font/teammeatfont10.fnt")
+if REPENTANCE_PLUS then
+    spriteFont:Load("font/teammeatex/teammeatex10.fnt")
+else
+    spriteFont:Load("font/teammeatfont10.fnt")
+end
 
 local difficultySprite = Sprite()
 difficultySprite:Load("gfx/ui/RFlobbymodeicons.anm2")
@@ -937,33 +1037,56 @@ function RunLogger:DrawItemSprites(items, renderPos, fav)
             ---------------------------------------------------------
             -- Draw Item Sprite
             ---------------------------------------------------------
-            local id = Isaac.GetItemIdByName(item)
-            if id and id < CollectibleType.NUM_COLLECTIBLES then
-                -- Vanilla item
+            
+            -- Vanilla items are stored as ID's, modded items are stored as their names
+            local id = tonumber(item)
+            if id and id < CollectibleType.NUM_COLLECTIBLES and id >= 0 then
                 deathSprite:SetFrame("Diary", (id or 1)-1)
                 deathSprite:Render(Vector(posX, posY))
             else
-                local modSprite = Sprite()
-                if REPENTANCE_PLUS and id then
-                    Isaac.RenderCollectionItem(id, Vector(posX, posY) + Vector(-84, 20))
+                -- backwards compat for old save data where vanilla items were still stored as names
+                id = enums.ItemIDs[item]
+                if id and id < CollectibleType.NUM_COLLECTIBLES then
+                    -- Vanilla item
+                    deathSprite:SetFrame("Diary", (id or 1)-1)
+                    deathSprite:Render(Vector(posX, posY))
                 else
-                    modSprite:Load("gfx/ui/mod_defaults.anm2", true)
-                    modSprite:SetFrame(modSprite:GetDefaultAnimationName(), 0)
-                    modSprite:Render(Vector(posX, posY) + Vector(-84, 20))
+                    -- Modded item
+                    id = Isaac.GetItemIdByName(item)
+                    local modSprite = Sprite()
+                    if id and id ~= -1 and REPENTANCE_PLUS then
+                        Isaac.RenderCollectionItem(id, Vector(posX, posY) + Vector(-84, 20))
+                    else
+                        modSprite:Load("gfx/ui/mod_defaults.anm2", true)
+                        modSprite:SetFrame(modSprite:GetDefaultAnimationName(), 0)
+                        modSprite:Render(Vector(posX, posY) + Vector(-84, 20))
+                    end
                 end
             end
 
 
             if pageIndex == selectedItem then
-                itemStringWidth = spriteFont:GetStringWidth(item)
-                spriteFont:DrawString(item, itemTextPos.X - itemStringWidth/2, itemTextPos.Y, KColor(0.12,0.06,0.06,1), itemStringWidth, true)
+
+                local itemName = item
+
+                if enums.ItemIDs[itemName] and getItemName(enums.ItemIDs[itemName]) then
+                    itemName = getItemName(enums.ItemIDs[itemName])
+                else
+                    local num = tonumber(itemName)
+                    if num and num < CollectibleType.NUM_COLLECTIBLES and num >= 0 then
+                        itemName = getItemName(num)
+                    end
+                end
+
+                itemStringWidth = spriteFont:GetStringWidth(itemName)
+                spriteFont:DrawString(itemName, itemTextPos.X - itemStringWidth/2, itemTextPos.Y, KColor(0.12,0.06,0.06,1), itemStringWidth, true)
                 cursorSprite:SetFrame("cursor", 2)
                 cursorSprite:Render(Vector(posX, posY) + config.RightPage.ItemCursorOffset)
 
                 if EID and EID.Config["RGON_ShowOnCollectionPage"] then
-                    --EID:HandleRenderingKeys()
+                    EID:HandleRenderingKeys()
                     if not EID.isHidden then
-                        if id then
+                        if id and id ~= -1 then
                             local demoDescObj = EID:getDescriptionObj(5, 100, id, nil, false)
                             EID:printDescription(demoDescObj, nil)
                         else
@@ -1151,6 +1274,41 @@ function RunLogger:ControllerTest()
         end
     end
 end
+
+
+local tabReady = false
+
+local function StartClipboardSeed()
+    local text = (Isaac.GetClipboard() or ""):upper():gsub("%s", "")
+    local seed = text:sub(1, 4) .. " " .. text:sub(5)
+    if #text ~= 8 or not Seeds.IsStringValidSeed(seed) then
+        SFXManager():Play(SoundEffect.SOUND_BOSS2INTRO_ERRORBUZZ)
+        return
+    end
+    print("Starting run with pasted seed: " .. seed)
+    SFXManager():Play(SoundEffect.SOUND_THUMBSUP)
+    Isaac.StartNewGame(CharacterMenu.GetSelectedCharacterPlayerType(), Challenge.CHALLENGE_NULL, CharacterMenu.GetDifficulty(), Seeds.String2Seed(seed), true)
+end
+
+mod:AddCallback(ModCallbacks.MC_MAIN_MENU_RENDER, function()
+    if MenuManager.GetActiveMenu() ~= MainMenuType.CHARACTER then return end
+    if CharacterMenu.GetActiveStatus() ~= CharacterMenuStatus.SEED then
+        tabReady = false
+        return
+    end
+
+    local held, pressed = false, false
+
+    held = held or Input.IsActionPressed(ButtonAction.ACTION_MENUTAB, -1)
+    pressed = pressed or Input.IsActionTriggered(ButtonAction.ACTION_MENUTAB, -1)
+
+    if not held then
+        tabReady = true
+    elseif tabReady and pressed then
+        tabReady = false
+        StartClipboardSeed()
+    end
+end)
 
 end
 return RunLoggerEnabler

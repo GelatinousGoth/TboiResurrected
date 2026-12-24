@@ -85,16 +85,20 @@ function ExcitedTimer:RenderPlayer(player)
 
     local showSeconds = IsaacReflourished:GetSettingsValue("ExcitedTimerShowSeconds") == 2
     local displayPos = IsaacReflourished:GetSettingsValue("ExcitedTimerDisplayPos")
+    local fadeOut = IsaacReflourished:GetSettingsValue("ExcitedTimerFadeOut") == 2
 
-    local fadeSpeed = 0.1  -- smaller = slower fade
-    if show then
-        fadeAlpha[index] = math.min(0.7, fadeAlpha[index] + fadeSpeed)
-    else
-        fadeAlpha[index] = math.max(0, fadeAlpha[index] - fadeSpeed)
+    if fadeOut then
+        local fadeSpeed = 0.1
+        if show then
+            fadeAlpha[index] = math.min(0.7, fadeAlpha[index] + fadeSpeed)
+        else
+            fadeAlpha[index] = math.max(0, fadeAlpha[index] - fadeSpeed)
+        end
+        if fadeAlpha[index] <= 0 then return end
     end
-    if fadeAlpha[index] <= 0 then return end
 
-    local alpha = fadeAlpha[index]
+    local alpha = fadeOut and fadeAlpha[index] or 1
+    print(alpha)
     local pos = Isaac.WorldToScreen(player.Position) + Vector(-1, -41)
     if displayPos and displayPos == 2 then
         pos = pos + Vector(-13, 45)
@@ -108,10 +112,10 @@ function ExcitedTimer:RenderPlayer(player)
     end
 
     timer:SetFrame("Default", timerFrame)
-    timer.Color = Color(1, 1, 1, alpha)  -- set icon transparency
+    timer.Color = Color(1, 1, 1, alpha)
     timer:Render(pos)
 
-    local color = KColor(1, 1, 1, alpha * 0.8)  -- slightly lower alpha for text
+    local color = KColor(1, 1, 1, alpha * 0.8)
     if showSeconds then
         font:DrawStringScaled(tostring(seconds), pos.X + 5, pos.Y + 2, 0.75, 0.75, color, 0, false)
     end

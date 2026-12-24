@@ -2,17 +2,24 @@ local function CursedTrapdoorsModEnabler()
 CursedTrapdoorsMod = {}
 
 
--- WIP: VERY IMPORTANT
--- When you actually implement DSS, there needs to be an option to enable curses on the first floor
--- Make this function return that option
---
--- By default this should be true btw
-
 local excludedChallenges = {
     [Challenge.CHALLENGE_PITCH_BLACK] = true,
     [Challenge.CHALLENGE_CURSED] = true,
     [Challenge.CHALLENGE_ULTRA_HARD] = true,
 }
+
+-- local loaded = false
+-- mod:AddCallback(ModCallbacks.MC_POST_SAVESLOT_LOAD, function()
+--     if loaded then return end
+--     if IsaacReflourished and CursedTrapdoorsMod then
+--         loaded = true
+--         local curseIcon = Sprite("gfx/ui/eclipsed_curse_icon.anm2", true)
+--         local curse = 1 << (Isaac.GetCurseIdByName("Curse Name")-1)
+--         curseIcon:Play("curses", true)
+--         curseIcon:SetFrame(1)
+--         CursedTrapdoorsMod:AddCurse(curse, curseIcon)
+--     end
+-- end)
 
 function CursedTrapdoorsMod:SpawnCursesFirstFloor()
     return IsaacReflourished:GetSettingsValue("AccursedFirstFloor") == 2
@@ -169,7 +176,24 @@ CursedTrapdoorsMod.Enums.CustomCallback = {
     --
     -- * curses - LevelCurse
     -- * curseFromTrapdoor - LevelCurse
-    POST_SET_LEVEL_CURSES = "ACCURSED_POST_SET_LEVEL_CURSES"
+    POST_SET_LEVEL_CURSES = "ACCURSED_POST_SET_LEVEL_CURSES",
+
+    --Runs just before a curse icon is drawn above a trapdoor.
+    --Lets a mod that keeps several curses behind one curse bit pick which of them
+    --this particular trapdoor is showing.
+    --Return an integer to set the sprite's frame, or a Sprite to draw instead of the
+    --registered one. Returning nothing leaves the registered sprite untouched.
+    --
+    --Params:
+    --
+    -- * curse - LevelCurse
+    -- * position - Vector (world position of the trapdoor)
+    -- * iconFrame - number (how long the icon has been fading in, not a sprite frame)
+    --
+    --Optional args:
+    --
+    -- * curse - LevelCurse
+    PRE_RENDER_CURSE_ICON = "ACCURSED_PRE_RENDER_CURSE_ICON"
 }
 
 --#endregion
@@ -323,7 +347,7 @@ end
 --#region Fiend Folio
 
 function CursedTrapdoorsMod:FiendFolioCompat()
-    if FiendFolio then
+    if FiendFolio and not FiendFolio.RELOADED then
         local BLACK_LANTERN_CURSES = {
             1 << (FiendFolio.curses.impCurse - 1),
             1 << (FiendFolio.curses.stoneCurse - 1),
@@ -401,6 +425,21 @@ function CursedTrapdoorsMod:FiendFolioCompat()
                 player:GetData().lastBlackLanternCurse = curseFromTrapdoor
             end
         )
+    end
+
+    if FiendFolio and FiendFolio.RELOADED then
+        local curseGate = 1 << (FiendFolio.curses.gateCurse - 1)
+        local veilGate = 1 << (FiendFolio.curses.veilCurse - 1)
+        local gateSprite = Sprite()
+        CurseIconsAnm2 = "gfx/ui/minimapapi/icons_ff.anm2"
+        gateSprite:Load(CurseIconsAnm2, true)
+        gateSprite:SetFrame("Curses", 8)
+        CursedTrapdoorsMod:AddCurse(curseGate, gateSprite)
+
+        local VeilSprite = Sprite()
+        VeilSprite:Load(CurseIconsAnm2, true)
+        VeilSprite:SetFrame("Curses", 7)
+        CursedTrapdoorsMod:AddCurse(veilGate, VeilSprite)
     end
 end
 
@@ -566,6 +605,20 @@ IsaacReflourished:AddPriorityCallback(
 local TrapdoorInfo = {}
 local HeavenLightInfo = {}
 
+function CursedTrapdoorsMod:ClearTrapdoorCurses()
+    TrapdoorInfo = {}
+    HeavenLightInfo = {}
+end
+
+IsaacReflourished:AddCallback(ModCallbacks.MC_POST_ADD_COLLECTIBLE, function(_, type, charge, firstTime, slot, varData, player)
+    CursedTrapdoorsMod:ClearTrapdoorCurses()
+end, CollectibleType.COLLECTIBLE_BLACK_CANDLE)
+
+IsaacReflourished:AddCallback(ModCallbacks.MC_POST_TRIGGER_COLLECTIBLE_REMOVED, function(_, player, itemID, removeFromPlayerForm, fromWispOrInnate)
+    CursedTrapdoorsMod:ClearTrapdoorCurses()
+end, CollectibleType.COLLECTIBLE_BLACK_CANDLE)
+
+
 local FINAL_TRAPDOOR_GRID_INDEX_PER_SHAPE = {
     [RoomShape.ROOMSHAPE_1x1] = 37
 }
@@ -712,6 +765,22 @@ local function RenderCurseIcon(curse, frame, basePos)
     renderPos = Vector(renderPos.X, renderPos.Y + yOffset)
     local spriteToRender = CurseDefinitions[curse].Sprite
 
+    -- Let a mod that packs several curses behind one bit say which one this trapdoor
+    -- is showing. Runs after the guards above so nothing is asked when nothing is drawn.
+    local ret = Isaac.RunCallbackWithParam(
+        CursedTrapdoorsMod.Enums.CustomCallback.PRE_RENDER_CURSE_ICON,
+        curse,
+        curse,
+        basePos,
+        frame
+    )
+
+    if type(ret) == "number" then
+        spriteToRender:SetFrame(ret)
+    elseif type(ret) == "userdata" then
+        spriteToRender = ret
+    end
+    
     spriteToRender.Color = Color(1, 1, 1, alpha)
     spriteToRender:Render(renderPos)
 end

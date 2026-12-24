@@ -40,6 +40,7 @@ local SpikedRockProjectilesEnabler = include("resurrected_modpack.qol.reflourish
 local FloorAltIndicatorsEnabler = include("resurrected_modpack.qol.reflourished.grid.floor_alt_indicators")
 local SkullsDropHostHatEnabler = include("resurrected_modpack.qol.reflourished.grid.skulls_drop_host_hat")
 local FloorTrapdoorsEnabler = include("resurrected_modpack.qol.reflourished.grid.floor_trapdoors")
+local PermanentWhiteFireplaceEnabler = include("resurrected_modpack.qol.reflourished.grid.permanent_white_fireplace")
 
 local LastChanceRerollEnabler = include("resurrected_modpack.qol.reflourished.pedestals.last_chance_reroll")
 local GlitchedCrownRespectsWaitTimeEnabler = include("resurrected_modpack.qol.reflourished.pedestals.glitched_crown_respects_wait_time")
@@ -50,6 +51,8 @@ local ChoiceLibrariesEnabler = include("resurrected_modpack.qol.reflourished.roo
 local MoreLibrariesHoldingBookEnabler = include("resurrected_modpack.qol.reflourished.rooms.more_libraries_holding_book")
 local BetterRoomPoolsEnabler = include("resurrected_modpack.qol.reflourished.rooms.better_room_pools")
 local GreedChargeEnabler = include("resurrected_modpack.qol.reflourished.rooms.greed_charge")
+local BossRushRestartEnabler = include("resurrected_modpack.qol.reflourished.rooms.boss_rush_restart")
+local SecondAngelGuaranteeEnabler = include("resurrected_modpack.qol.reflourished.rooms.second_angel_guarantee")
 
 local GreedSecretRoomFixEnabler
 if not REPENTANCE_PLUS then
@@ -69,17 +72,20 @@ local AutoSwapActiveEnabler = include("resurrected_modpack.qol.reflourished.ui.a
 local LtSkipEnabler = include("resurrected_modpack.qol.reflourished.ui.lt_skip")
 
 local SleepForCrackedKeyEnabler = include("resurrected_modpack.qol.reflourished.sleep_for_cracked_key")
+local CenteredFallenAngelsEnabler = include("resurrected_modpack.qol.reflourished.centered_fallen_angels")
 
 local MultishotKeepersFixEnabler = include("resurrected_modpack.qol.reflourished.multishot_keepers_fix")
 local BobsFuckingRottenHeadEnabler = include("resurrected_modpack.qol.reflourished.bobs_fucking_rotten_head")
 
-local FortuneMachineEightBallEnabler = include("resurrected_modpack.qol.reflourished.fortune_machine_eight_ball")
-local RedChestTeleportEnabler = include("resurrected_modpack.qol.reflourished.red_chest_teleport")
+local FortuneMachineEightBallEnabler = include("resurrected_modpack.qol.reflourished.slots.fortune_machine_eight_ball")
+local EnemyBloodDonationsEnabler = include("resurrected_modpack.qol.reflourished.slots.enemy_blood_donations")
 
 local FlashUnicornMusicEnabler = include("resurrected_modpack.qol.reflourished.flash_unicorn_music")
 local Debug10FixEnabler = include("resurrected_modpack.qol.reflourished.debug_10_fix")
-local PermanentWhiteFireplaceEnabler = include("resurrected_modpack.qol.reflourished.permanent_white_fireplace")
 local NoMegaSatanAutoCutsceneEnabler = include("resurrected_modpack.qol.reflourished.no_mega_satan_auto_cutscene")
+
+local MaxPickupEnabler = include("resurrected_modpack.qol.reflourished.pickups.max_pickup_prevention")
+local RedChestTeleportEnabler = include("resurrected_modpack.qol.reflourished.pickups.red_chest_teleport")
 
 
 IsaacReflourished:AddCallback(IsaacReflourished.SaveManager.SaveCallbacks.POST_DATA_LOAD, function()
@@ -108,6 +114,7 @@ IsaacReflourished:AddCallback(IsaacReflourished.SaveManager.SaveCallbacks.POST_D
     enableIfAllowed(toggles, "MoreLibrariesHoldingBookEnabled", MoreLibrariesHoldingBookEnabler)
     enableIfAllowed(toggles, "BetterRoomPoolsEnabled", BetterRoomPoolsEnabler)
     enableIfAllowed(toggles, "GreedChargeEnabled", GreedChargeEnabler)
+    enableIfAllowed(toggles, "BossRushRestartEnabled", BossRushRestartEnabler)
 
     if not REPENTANCE_PLUS then
         enableIfAllowed(toggles, "GreedSecretRoomFixEnabled", GreedSecretRoomFixEnabler)
@@ -126,6 +133,7 @@ IsaacReflourished:AddCallback(IsaacReflourished.SaveManager.SaveCallbacks.POST_D
     enableIfAllowed(toggles, "LtSkipEnabled", LtSkipEnabler)
 
     enableIfAllowed(toggles, "SleepForCrackedKeyEnabled", SleepForCrackedKeyEnabler)
+    enableIfAllowed(toggles, "CenteredFallenAngelsEnabled", CenteredFallenAngelsEnabler)
 
     enableIfAllowed(toggles, "MultishotKeepersFixEnabled", MultishotKeepersFixEnabler)
     enableIfAllowed(toggles, "BobsFuckingRottenHeadEnabled", BobsFuckingRottenHeadEnabler)
@@ -137,5 +145,11 @@ IsaacReflourished:AddCallback(IsaacReflourished.SaveManager.SaveCallbacks.POST_D
     enableIfAllowed(toggles, "Debug10FixEnabled", Debug10FixEnabler)
     enableIfAllowed(toggles, "PermanentWhiteFireplaceEnabled", PermanentWhiteFireplaceEnabler)
     enableIfAllowed(toggles, "NoMegaSatanAutoCutsceneEnabled", NoMegaSatanAutoCutsceneEnabler)
+
+    enableIfAllowed(toggles, "MaxPickupEnabled", MaxPickupEnabler)
+
+    enableIfAllowed(toggles, "SecondAngelGuaranteeEnabled", SecondAngelGuaranteeEnabler)
+
+
 end
 )
