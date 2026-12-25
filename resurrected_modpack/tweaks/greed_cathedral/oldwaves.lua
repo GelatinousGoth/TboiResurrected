@@ -162,35 +162,35 @@ layoutAPI:addToLayout("Unlit Fuse (old)", 82, 805, 0, 0)
 layoutAPI:addToLayout("Unlit Fuse (old)", 142, 55, 2, 0)
 
 --Boss Layouts
-layoutAPI:createBossLayout("Mega Maw (old)", 1)
+layoutAPI:createBossLayout("Mega Maw (old)", nil, 1)
 layoutAPI:addToBossLayout("Mega Maw (old)", 67, 262)
 layoutAPI:addToBossLayout("Mega Maw (old)", 48, 33, 3)
 layoutAPI:addToBossLayout("Mega Maw (old)", 56, 33, 3)
 
-layoutAPI:createBossLayout("Pin (old)", 1)
+layoutAPI:createBossLayout("Pin (old)", nil, 1)
 layoutAPI:addToBossLayout("Pin (old)", 107, 62)
 layoutAPI:addToBossLayout("Pin (old)", 117, 62)
 
-layoutAPI:createBossLayout("Mask of Infamy (old)", 2)
+layoutAPI:createBossLayout("Mask of Infamy (old)", nil, 2)
 layoutAPI:addToBossLayout("Mask of Infamy (old)", 52, 97)
 layoutAPI:addToBossLayout("Mask of Infamy (old)", 49, 93)
 layoutAPI:addToBossLayout("Mask of Infamy (old)", 55, 93)
 
-layoutAPI:createBossLayout("The Swarm (old)",2)
+layoutAPI:createBossLayout("The Swarm (old)", nil, 2)
 layoutAPI:addToBossLayout("The Swarm (old)", 52, 67)
 layoutAPI:addToBossLayout("The Swarm (old)", 172, 67)
 for i = 0, 5 do layoutAPI:addToBossLayout("The Swarm (old)", 49, 222) end
 for i = 0, 5 do layoutAPI:addToBossLayout("The Swarm (old)", 55, 868) end
 
-layoutAPI:createBossLayout("Baby Plum (old)", 1)
+layoutAPI:createBossLayout("Baby Plum (old)", nil, 1)
 layoutAPI:addToBossLayout("Baby Plum (old)", 49, 908)
 layoutAPI:addToBossLayout("Baby Plum (old)", 55, 25, 1)
 
-layoutAPI:createBossLayout("Blighted Ovum (old)", 1)
+layoutAPI:createBossLayout("Blighted Ovum (old)", nil, 1)
 layoutAPI:addToBossLayout("Blighted Ovum (old)", 49, 79, 2)
 layoutAPI:addToBossLayout("Blighted Ovum (old)", 55, 79)
 
-layoutAPI:createBossLayout("Death (old)", 2)
+layoutAPI:createBossLayout("Death (old)", nil, 2)
 layoutAPI:addToBossLayout("Death (old)", 67, 66)
 layoutAPI:addToBossLayout("Death (old)", 49, 212)
 layoutAPI:addToBossLayout("Death (old)", 55, 212)
@@ -198,42 +198,42 @@ layoutAPI:addToBossLayout("Death (old)", 167, 212)
 layoutAPI:addToBossLayout("Death (old)", 177, 212)
 layoutAPI:addToBossLayout("Death (old)", 202, 212)
 
-layoutAPI:createBossLayout("Clutch (old)", 2) --Can you tell I'm running out of ideas?
+layoutAPI:createBossLayout("Clutch (old)", nil, 2) --Can you tell I'm running out of ideas?
 layoutAPI:addToBossLayout("Clutch (old)", 67, 921)
 layoutAPI:addToBossLayout("Clutch (old)", 79, 889)
 layoutAPI:addToBossLayout("Clutch (old)", 85, 889)
 layoutAPI:addToBossLayout("Clutch (old)", 139, 889)
 layoutAPI:addToBossLayout("Clutch (old)", 145, 889)
 
-layoutAPI:createBossLayout("Rags upon Rags (old)", 2) --I can have fun with names too, they don't all have to be boring
+layoutAPI:createBossLayout("Rags upon Rags (old)", nil, 2) --I can have fun with names too, they don't all have to be boring
 layoutAPI:addToBossLayout("Rags upon Rags (old)", 82, 409)
 layoutAPI:addToBossLayout("Rags upon Rags (old)", 64, 405, 1)
 layoutAPI:addToBossLayout("Rags upon Rags (old)", 70, 405, 1)
 layoutAPI:addToBossLayout("Rags upon Rags (old)", 80, 246, 1)
 layoutAPI:addToBossLayout("Rags upon Rags (old)", 84, 246, 1)
 
-layoutAPI:createBossLayout("Apocalypse (old)", 3)
+layoutAPI:createBossLayout("Apocalypse (old)", nil, 3)
 layoutAPI:addToBossLayout("Apocalypse (old)", 67, 63)
 layoutAPI:addToBossLayout("Apocalypse (old)", 153, 64)
 layoutAPI:addToBossLayout("Apocalypse (old)", 161, 65)
 layoutAPI:addToBossLayout("Apocalypse (old)", 127, 5, 100, 526) --You're gonna need this...
 
 --Nightmare Layouts
-layoutAPI:createBossLayout("Uriel (old)", true)
+layoutAPI:createBossLayout("Uriel (old)", true, 3)
 layoutAPI:addToBossLayout("Uriel (old)", 172, 271)
 
-layoutAPI:createBossLayout("Gabriel (old)", true)
+layoutAPI:createBossLayout("Gabriel (old)", true, 3)
 layoutAPI:addToBossLayout("Gabriel (old)", 52, 272)
 
-layoutAPI:createBossLayout("Conquest (old)", true)
+layoutAPI:createBossLayout("Conquest (old)", true, 3)
 layoutAPI:addToBossLayout("Conquest (old)", 67, 65, 1)
 
-layoutAPI:createBossLayout("The Matriarch (old)", true)
+layoutAPI:createBossLayout("The Matriarch (old)", true, 3)
 layoutAPI:addToBossLayout("The Matriarch (old)", 67, 413)
 layoutAPI:addToBossLayout("The Matriarch (old)", 64, 308)
 layoutAPI:addToBossLayout("The Matriarch (old)", 70, 308)
 
-layoutAPI:createBossLayout("Brownest Poop (old)", true) --This one's hard
+layoutAPI:createBossLayout("Brownest Poop (old)", true, 3) --This one's hard
 layoutAPI:addToBossLayout("Brownest Poop (old)", 157, 261, 1)
 layoutAPI:addToBossLayout("Brownest Poop (old)", 52, 402)
 layoutAPI:addToBossLayout("Brownest Poop (old)", 108, 237, 2)
