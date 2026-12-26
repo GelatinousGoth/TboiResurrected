@@ -1,11 +1,11 @@
 local TR_Manager = require("resurrected_modpack.manager")
 
-
-local mod = TR_Manager:RegisterMod("Greed Cathedral", 1)
-gcath = mod
+gcath = TR_Manager:RegisterMod("Greed Cathedral", 1)
+local mod = gcath
 local this = {}
 local game = Game()
 local music = MusicManager()
+gcath.Waves = {}
 local layoutAPI = include('resurrected_modpack.tweaks.greed_cathedral.layout_override_api')
 local json = require "json"
 
@@ -31,6 +31,10 @@ mod:AddCallback(ModCallbacks.MC_POST_SAVESLOT_LOAD, function()
         mod:SaveData(encoded)
     end
 end)
+
+gcath.Waves.NewWaves = include("resurrected_modpack.tweaks.greed_cathedral.waves")
+gcath.Waves.FiendWaves = include("resurrected_modpack.tweaks.greed_cathedral.fiend waves")
+gcath.Waves.OldWaves = include("resurrected_modpack.tweaks.greed_cathedral.oldwaves")
 
 local function isRock(gridEntity)
   return gridEntity:GetType() == 2 or gridEntity:GetType() == 4 or gridEntity:GetType() == 5 or gridEntity:GetType() == 6 or gridEntity:GetType() == 22 or gridEntity:GetType() >= 24

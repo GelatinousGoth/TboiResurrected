@@ -1,4 +1,7 @@
 local layoutAPI = gcath.GetLayoutAPI()
+local waves = {}
+
+function waves:LoadWaves()
 
 if not gcath.sd then gcath.sd = {}
 if gcath.sd.toggleWaves == nil then gcath.sd.toggleWaves = 1 end end
@@ -1813,4 +1816,6 @@ layoutAPI:addToBossLayout("Uriel", 22, 60, 2)
 layoutAPI:addToBossLayout("Uriel", 67, 271)
 layoutAPI:addToBossLayout("Uriel", 211, 60, 2)
 layoutAPI:addToBossLayout("Uriel", 223, 60, 2)
+end
 
+return waves

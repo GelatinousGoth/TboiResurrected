@@ -3,6 +3,7 @@
 
 
 local mod = gcath
+local waves = gcath.Waves
 local game = Game()
 local sfx = SFXManager()
 local waveCount = 0
@@ -19,15 +20,15 @@ end
 mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, reset)
 mod:AddCallback(ModCallbacks.MC_POST_NEW_LEVEL, reset)
 
-mod:AddCallback(ModCallbacks.MC_POST_GAME_STARTED, function(_, isContinued)
+mod:AddPriorityCallback(ModCallbacks.MC_POST_GAME_STARTED, CallbackPriority.IMPORTANT, function(_, isContinued)
 	if isContinued then return end
   doneLayouts = {}
   doneBossLayouts = {}
   layouts = {}
   bossLayouts = {}
-	include("resurrected_modpack.tweaks.greed_cathedral.waves")
-	include("resurrected_modpack.tweaks.greed_cathedral.fiend waves")
-	include("resurrected_modpack.tweaks.greed_cathedral.oldwaves")
+  waves.FiendWaves:LoadWaves()
+  waves.NewWaves:LoadWaves()
+  waves.OldWaves:LoadWaves()
 end)
 
 local function printWarn(warning)

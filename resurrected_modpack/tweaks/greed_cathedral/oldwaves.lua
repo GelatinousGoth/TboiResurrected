@@ -1,5 +1,8 @@
 local layoutAPI = gcath.GetLayoutAPI()
 
+local waves = {}
+
+function waves:LoadWaves()
 if not gcath.sd then gcath.sd = {}
 if gcath.sd.toggleWaves == nil then gcath.sd.toggleWaves = 1 end end
 if gcath.sd.toggleWaves == 1 then return end
@@ -238,3 +241,6 @@ layoutAPI:addToBossLayout("Brownest Poop (old)", 157, 261, 1)
 layoutAPI:addToBossLayout("Brownest Poop (old)", 52, 402)
 layoutAPI:addToBossLayout("Brownest Poop (old)", 108, 237, 2)
 layoutAPI:addToBossLayout("Brownest Poop (old)", 116, 237, 2)
+end
+
+return waves

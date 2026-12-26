@@ -1,8 +1,8 @@
 local layoutAPI = gcath.GetLayoutAPI()
 
-local function deleteMe()
-  gcath:RemoveCallback(ModCallbacks.MC_INPUT_ACTION, deleteMe)
+local waves = {}
 
+function waves:LoadWaves()
   if not gcath.sd then gcath.sd = {}
   if gcath.sd.fiendWaves == nil then gcath.sd.fiendWaves = false end end
   if not gcath.sd.fiendWaves then return end
@@ -180,4 +180,5 @@ local function deleteMe()
     layoutAPI:addToLayout("More Bishop Spam", 142, 114, 16, 0)
   end
 end
-gcath:AddCallback(ModCallbacks.MC_INPUT_ACTION, deleteMe)
+
+return waves
