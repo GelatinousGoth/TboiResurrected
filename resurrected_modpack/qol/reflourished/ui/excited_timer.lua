@@ -98,7 +98,7 @@ function ExcitedTimer:RenderPlayer(player)
     end
 
     local alpha = fadeOut and fadeAlpha[index] or 1
-    print(alpha)
+    --print(alpha)
     local pos = Isaac.WorldToScreen(player.Position) + Vector(-1, -41)
     if displayPos and displayPos == 2 then
         pos = pos + Vector(-13, 45)
