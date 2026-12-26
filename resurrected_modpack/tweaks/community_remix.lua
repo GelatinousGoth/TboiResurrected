@@ -291,10 +291,13 @@ do -- gamemodes
 	    KindContained = CustomHealthAPI.Enums.HealthKinds.NONE,
 		AnimationFilename = "gfx/ui/CustomHealthAPI/hearts.anm2",
 		AnimationName = { "BrokenHeart" },
-		MaxHP = 2,
+		MaxHP = 0,
 		PrioritizeHealing = false,
 	    CanHaveHalfCapacity = false,
-	    ForceBleedingIfFilled = false
+	    ForceBleedingIfFilled = false,
+		ProtectsDealChance = true,
+		AddRemoveContainerByHP = false,
+
 	})
 
 	TRCommunityRemix:AddCallback(ModCallbacks.MC_POST_PLAYER_ADD_HEARTS, function(_, p, _, type)
