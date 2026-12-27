@@ -148,6 +148,7 @@ TR_Manager:LoadMod("resurrected_modpack.sounds.bell_chime_for_good_items")
 TR_Manager:LoadMod("resurrected_modpack.sounds.character_hit_sounds")
 TR_Manager:LoadMod("resurrected_modpack.sounds.rag_mega_sounds_like_rag_man")
 TR_Manager:LoadMod("resurrected_modpack.sounds.delirious_death")
+TR_Manager:LoadMod("resurrected_modpack.sounds.beast_laugh")
 
 TR_Manager:LoadMod("resurrected_modpack.music.unique_mega_satan_music")
 

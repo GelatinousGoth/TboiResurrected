@@ -266,4 +266,10 @@
 	<sound name="PATCHED_HEART_HEAL">
 		<sample weight="1" path="patched_heart_heal.wav" />
 	</sound>
+	
+	<sound name="BeastLaugh">
+        <sample weight="1" path="beastlaugh1.wav" />
+        <sample weight="1" path="beastlaugh2.wav" />
+        <sample weight="1" path="beastlaugh3.wav" />
+    </sound>
 </sounds>
