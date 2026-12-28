@@ -32,7 +32,6 @@ local MINIMAP_TOP_GAP = 2
 local MINIMAP_SMALL_ROOM_HEIGHT = 7
 local MINIMAP_LARGE_ROOM_HEIGHT = 15
 local MINIMAP_ROOM_BOTTOM_PADDING = 16
-local VANILLA_MAP_TAP_FRAME_LIMIT = 8
 local VANILLA_LARGE_ROOM_HEIGHT = 15
 local VANILLA_LARGE_ROOM_BOTTOM_PADDING = 16
 local VANILLA_LARGE_MAP_EXTRA_BOTTOM_PADDING = 20
@@ -74,8 +73,6 @@ local esauPendingSwallowedTrinketCounts = {}
 local esauTemporaryCollectibleCounts = {}
 local iconSprites = {}
 local whitePixelSprite = nil
-local vanillaMapHeldFrames = 0
-local vanillaMapIsLockedLarge = false
 local wasLoggingEnabled = false
 
 local function getConfigValue(key)
@@ -205,31 +202,18 @@ local function getMinimapApiBottom()
     return mapBottom
 end
 
-local function updateVanillaLargeMapState()
-    if game:IsPaused() then
-        return
-    end
-
-    local player = game:GetPlayer(0)
-    local mapPressed = Input.IsActionPressed(ButtonAction.ACTION_MAP, player.ControllerIndex)
-
-    if mapPressed then
-        vanillaMapHeldFrames = vanillaMapHeldFrames + 1
-    elseif vanillaMapHeldFrames > 0 then
-        if vanillaMapHeldFrames <= VANILLA_MAP_TAP_FRAME_LIMIT then
-            vanillaMapIsLockedLarge = not vanillaMapIsLockedLarge
-        end
-
-        vanillaMapHeldFrames = 0
-    end
-end
+local VANILLA_COLLAPSED_MINIMAP_SIZE = 47
 
 local function isVanillaLargeMapVisible()
-    return vanillaMapIsLockedLarge or vanillaMapHeldFrames > 0
+    if type(Minimap) ~= "table" or type(Minimap.GetDisplayedSize) ~= "function" then
+        return false
+    end
+
+    local size = Minimap.GetDisplayedSize()
+    return size.X ~= VANILLA_COLLAPSED_MINIMAP_SIZE or size.Y ~= VANILLA_COLLAPSED_MINIMAP_SIZE
 end
 
 local function getVanillaLargeMapBottom()
-    -- While paused, the stored map state remains in effect; only input updates are paused.
     if not isVanillaLargeMapVisible() then
         return nil
     end
@@ -599,6 +583,34 @@ local function confirmPendingSwallowedTrinkets(player, itemListForPlayer, swallo
     end
 end
 
+local function pruneRemovedItems(player, itemListForPlayer, ownedCountsForPlayer,
+        swallowedCountsForPlayer, pendingCountsForPlayer, listName)
+    local staleCollectibleIds = {}
+    for itemId, count in pairs(ownedCountsForPlayer) do
+        if count > 0 then
+            table.insert(staleCollectibleIds, itemId)
+        end
+    end
+    for _, itemId in ipairs(staleCollectibleIds) do
+        updateItemCount(player, itemListForPlayer, ownedCountsForPlayer, listName, itemId,
+            itemConfig:GetCollectible(itemId))
+    end
+
+    local trinketIds = {}
+    for trinketId, count in pairs(swallowedCountsForPlayer) do
+        if count > 0 then
+            table.insert(trinketIds, trinketId)
+        end
+    end
+    if #trinketIds > 0 then
+        local playerHasMomsBox = hasMomsBox(player)
+        for _, trinketId in ipairs(trinketIds) do
+            updateSwallowedTrinketCount(player, itemListForPlayer, swallowedCountsForPlayer,
+                pendingCountsForPlayer, listName, trinketId, playerHasMomsBox)
+        end
+    end
+end
+
 local function updatePlayerItemList(player, itemListForPlayer, ownedCountsForPlayer,
         swallowedCountsForPlayer, pendingCountsForPlayer, temporaryCountsForPlayer, listName)
     local index = 0
@@ -617,6 +629,9 @@ local function updatePlayerItemList(player, itemListForPlayer, ownedCountsForPla
                 listName, trinket:GetItemID(), playerHasMomsBox)
         end
     end
+
+    pruneRemovedItems(player, itemListForPlayer, ownedCountsForPlayer, swallowedCountsForPlayer,
+        pendingCountsForPlayer, listName)
 
     updateLemegetonItemCounts(player, itemListForPlayer, temporaryCountsForPlayer, listName)
 end
@@ -937,10 +952,6 @@ local function renderHud()
     return
     end
 
-    if not hasMinimapApi then
-        updateVanillaLargeMapState()
-    end
-
     if not game:GetHUD():IsVisible() or game:GetSeeds():HasSeedEffect(SeedEffect.SEED_NO_HUD) then
         return
     end
@@ -1025,4 +1036,3 @@ MiniExtraHud:AddCallback(ModCallbacks.MC_PRE_HISTORYHUD_RENDER, function(_)
     return false
     end
 end)
-
