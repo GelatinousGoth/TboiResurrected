@@ -340,12 +340,13 @@ local function clampScrollTarget(hudTop)
 end
 
 local function updateScrollInput(hudTop)
+    if not Input.IsButtonPressed(Keyboard.KEY_TAB, 0) then return end
     local maximumScrollOffset = getMaximumScrollOffset(hudTop)
 
-    local scrollUpKey = getConfigValue("ScrollUpKey")
-    local scrollDownKey = getConfigValue("ScrollDownKey")
-    local scrollHomeKey = getConfigValue("ScrollHomeKey")
-    local scrollEndKey = getConfigValue("ScrollEndKey")
+    local scrollUpKey = Keyboard.KEY_UP
+    local scrollDownKey = Keyboard.KEY_DOWN
+    local scrollHomeKey = Keyboard.KEY_LEFT
+    local scrollEndKey = Keyboard.KEY_RIGHT
 
     if scrollUpKey >= 0 and Input.IsButtonPressed(scrollUpKey, 0) then
         HUD_SCROLL_TARGET_OFFSET = HUD_SCROLL_TARGET_OFFSET - HUD_SCROLL_INPUT_STEP

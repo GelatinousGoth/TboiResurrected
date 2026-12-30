@@ -22,10 +22,6 @@ local strings = {
         jacobEsauItemListColumnsInfo = "The number of columns used to display each of Jacob and Esau's item lists.",
         showLemegetonItems = "Show Lemegeton Items",
         showLemegetonItemsInfo = "When enabled, displays temporary items created by Lemegeton in the item list.",
-        scrollDown = "Scroll Item List Down",
-        scrollUp = "Scroll Item List Up",
-        scrollTop = "Scroll Item List to Top",
-        scrollBottom = "Scroll Item List to Bottom",
         configuration = "Configuration",
         combineTrinkets = "Combine Trinkets",
         combineTrinketsInfo = "When enabled, identical swallowed trinkets are combined in the item list and their total multiplier is shown as a number.",
@@ -55,10 +51,6 @@ local strings = {
         jacobEsauItemListColumnsInfo = "雅各&以扫的道具表分别以多少列显示",
         showLemegetonItems = "显示所罗门魔典道具",
         showLemegetonItemsInfo = "启用后，会在道具表内显示所罗门魔典生成的临时道具",
-        scrollDown = "物品栏往下",
-        scrollUp = "物品栏往上",
-        scrollTop = "物品栏回顶",
-        scrollBottom = "物品栏置底",
         configuration = "配置",
         combineTrinkets = "合并显示饰品",
         combineTrinketsInfo = "开启后，道具表中多个相同的饰品会合并显示，并以数字呈现倍率",
@@ -123,12 +115,4 @@ return function(modName, config)
         text.showLemegetonItems, text.showLemegetonItemsInfo)
     ModConfigMenu.AddBooleanSetting(modName, text.configuration, "LoggingEnabled", config.LoggingEnabled,
         text.loggingEnabled, text.loggingEnabledInfo)
-    ModConfigMenu.AddKeyboardSetting(modName, text.keybinds, "ScrollDownKey", config.ScrollDownKey,
-        text.scrollDown, false, "")
-    ModConfigMenu.AddKeyboardSetting(modName, text.keybinds, "ScrollUpKey", config.ScrollUpKey,
-        text.scrollUp, false, "")
-    ModConfigMenu.AddKeyboardSetting(modName, text.keybinds, "ScrollHomeKey", config.ScrollHomeKey,
-        text.scrollTop, false, "")
-    ModConfigMenu.AddKeyboardSetting(modName, text.keybinds, "ScrollEndKey", config.ScrollEndKey,
-        text.scrollBottom, false, "")
 end
