@@ -91,10 +91,10 @@ function TextRenderer:Render(T, D, U, N, C, P, last) --Title, Description, Unloc
 					x = string.find(D, "%s", 45)
 					D1 = string.sub(D, 1, x)
 					D2 = string.sub(D, x+1, #D)
-					desc:DrawString(D1,55 + ScreenXAdjustment,226 + ScreenYAdjustment,KColor(1,1,1,255),0,true)
-					desc2:DrawString(D2,55 + ScreenXAdjustment,237 + ScreenYAdjustment,KColor(1,1,1,255),0,true)
+					desc:DrawString(D1,50 + ScreenXAdjustment,226 + ScreenYAdjustment,KColor(1,1,1,255),0,true)
+					desc2:DrawString(D2,50 + ScreenXAdjustment,237 + ScreenYAdjustment,KColor(1,1,1,255),0,true)
 				else
-					desc:DrawString(D,55 + ScreenXAdjustment,226 + ScreenYAdjustment,KColor(1,1,1,255),0,true)
+					desc:DrawString(D,50 + ScreenXAdjustment,226 + ScreenYAdjustment,KColor(1,1,1,255),0,true)
 				end
 			end
 		else
@@ -161,9 +161,9 @@ if ScreenY <= 252.0 or ScreenX <= 473.0 then
 
 	portCountT:DrawString(Page.." / "..Pages, 238 + ScreenXAdjustment, 185 + ScreenYAdjustment,KColor(1,1,1,255),0,true)
 else
-	counterTop:DrawString(Counter.." / "..CounterTotal, 380 + ScreenXAdjustment, 225 + ScreenYAdjustment,KColor(1,1,1,255),0,true)
+	counterTop:DrawString(Counter.." / "..CounterTotal, 350 + ScreenXAdjustment, 225 + ScreenYAdjustment,KColor(1,1,1,255),0,true)
 
-	portCountT:DrawString(Page.." / "..Pages, 380 + ScreenXAdjustment, 210 + ScreenYAdjustment,KColor(1,1,1,255),0,true)
+	portCountT:DrawString(Page.." / "..Pages, 350 + ScreenXAdjustment, 210 + ScreenYAdjustment,KColor(1,1,1,255),0,true)
 end
 
 end
