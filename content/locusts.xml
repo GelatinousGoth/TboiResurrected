@@ -22,32 +22,4 @@
 	<color name="fly_fart" r="184" g="191" b="134" or="24" og="24" ob="24"/>
 
 	<color name="fly_white_dull" r="255" g="255" b="255" or="0" og="0" ob="0"/>
-
-
-
-    <locust id="0" tearFlags="55" gfx="anm2=gauntlet/locust_olympian_zap.anm2" />
-    <locust id="1" tearFlags="55" gfx="anm2=gauntlet/locust_olympian_zap.anm2" />
-
-    <locust id="2" gfx="anm2=gauntlet/locust_olympian_fat.anm2" />
-    <locust id="2" scale="0.5" count="2" gfx="anm2=gauntlet/locust_olympian.anm2" />
-
-    <locust id="3" tearFlags="1" gfx="anm2=gauntlet/locust_olympian_drip.anm2" color="1-fly_cyan" />
-
-	<locust id="4" gfx="anm2=gauntlet/locust_olympian_glow.anm2" color="1-fly_white_dull" />
-
-	<locust id="5" tearFlags="22" procChance="0.25" tearFlags2="65" procChance2="1" tearFlags3="3" procChance3="0.25" gfx="anm2=gauntlet/locust_olympian_fire_season.anm2" />
-
-	<locust id="6" tearFlags="34" gfx="anm2=gauntlet/locust_olympian_shield.anm2" />
-
-	<locust id="7" scale="1.25" damageMultiplier2="1.2" procChance="0.5" gfx="anm2=gauntlet/locust_olympian_glow.anm2" color="1-fly_darkred" />
-
-	<locust id="8" tearFlags="13" procChance="0.5" gfx="anm2=gauntlet/locust_olympian_charm.anm2" />
-
-	<locust id="9" tearFlags="53" procChance="0.33" gfx="anm2=gauntlet/locust_olympian_gold.anm2" />
-
-	<locust id="10" scale="0.75" count="3" locustFlags="2" gfx="anm2=gauntlet/locust_olympian.anm2&spritesheet=0-gauntlet/locust_olympian_harp.png" />
-
-	<locust id="11" tearFlags="1" speed="1.3" collisionInterval="5" gfx="anm2=gauntlet/locust_olympian.anm2&spritesheet=0-gauntlet/locust_olympian_piercing.png" />
-
-	<locust id="12" speed="0.8" damageMultiplier="1.25" gfx="anm2=gauntlet/locust_olympian_confuse.anm2" />
 </locusts>
